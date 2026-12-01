@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod ReadComponent {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use serde::Serde;
@@ -15,7 +18,28 @@ mod ReadComponent {
     fn run(self: @ContractState, name: felt252, path: Span<felt252>, context: Context) -> Span<felt252> {
         let mut res: Array<felt252> = Default::default();
 
-        if name == 'Building' {
+        if name == 'BuildingModules' {
+            let value = components::get::<components::BuildingModules>(path).expect('module component not found');
+            Serde::<components::BuildingModules>::serialize(@value, ref res);
+        } else if name == 'BuildingModule' {
+            let value = components::get::<components::BuildingModule>(path).expect('module component not found');
+            Serde::<components::BuildingModule>::serialize(@value, ref res);
+        } else if name == 'ModuleInstallation' {
+            let value = components::get::<components::ModuleInstallation>(path).expect('module component not found');
+            Serde::<components::ModuleInstallation>::serialize(@value, ref res);
+        } else if name == 'LogisticsProduct' {
+            let value = components::get::<components::LogisticsProduct>(path).expect('component not found');
+            Serde::<components::LogisticsProduct>::serialize(@value, ref res);
+        } else if name == 'InventoryLogistics' {
+            let data = influence::common::logistics::read(path);
+            Serde::<components::InventoryLogistics>::serialize(@data, ref res);
+        } else if name == 'LogisticsApproval' {
+            let data = components::get::<components::LogisticsApproval>(path).expect('component not found');
+            Serde::<components::LogisticsApproval>::serialize(@data, ref res);
+        } else if name == 'PendingFood' {
+            let data = components::get::<components::PendingFood>(path).expect('component not found');
+            Serde::<components::PendingFood>::serialize(@data, ref res);
+        } else if name == 'Building' {
             let comp_data = components::get::<components::Building>(path).expect(errors::BUILDING_NOT_FOUND);
             Serde::<components::Building>::serialize(@comp_data, ref res);
         } else if name == 'BuildingType' {

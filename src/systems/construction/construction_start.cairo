@@ -3,6 +3,9 @@
 
 #[starknet::contract]
 mod ConstructionStart {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -11,7 +14,7 @@ mod ConstructionStart {
     use cubit::f64::FixedTrait;
 
     use influence::{components, config, entities::next_id};
-    use influence::common::{crew::CrewDetailsTrait, inventory, math::RoundedDivTrait, position, starter_pack};
+    use influence::common::{logistics, crew::CrewDetailsTrait, inventory, math::RoundedDivTrait, position, starter_pack};
     use influence::components::{Celestial, CelestialTrait, Control, ControlTrait, Crew, CrewTrait,
         ProcessTypeTrait, Ship, ShipTrait, Unique, UniqueTrait,
         building::{statuses as building_statuses, Building, BuildingTrait},
@@ -64,7 +67,17 @@ mod ConstructionStart {
         let mut inv_data = components::get::<Inventory>(site_path.span()).expect(errors::INVENTORY_NOT_FOUND);
 
         // Check that enough materials are present, or consume a starter-pack building entitlement.
-        let process_config = ProcessTypeTrait::by_type(config.process_type);
+        let mut process_config = ProcessTypeTrait::by_type(config.process_type);
+        if influence::common::building_modules::enabled() {
+            influence::common::logistics::assert_unencumbered(site_path.span(), context.now);
+            let (inputs, setup) = influence::common::building_modules::catalog::construction(building_data.building_type);
+            process_config.inputs = inputs;
+            process_config.setup_time = setup;
+            for item in inv_data.contents {
+                assert(*item.amount <= inputs.amount_of(*item.product), 'withdraw surplus site goods');
+            };
+            influence::common::building_modules::start_new_building(building);
+        }
 
         let mut has_required_inputs = true;
         let mut iter = 0;
@@ -78,10 +91,15 @@ mod ConstructionStart {
         };
 
         if !has_required_inputs {
+            influence::common::logistics::assert_unencumbered(site_path.span(), context.now);
             inv_data.assert_empty();
             let starter_pack = starter_pack::consume_building_allowance(caller_crew, building_data.building_type);
             starter_pack::mark_building_funded(building, caller_crew, starter_pack.restricted_until);
         }
+
+        let handling_delay = if has_required_inputs {
+            logistics::outgoing(site_path.span(), inv_data, process_config.inputs, caller_crew, context.now)
+        } else { 0 };
 
         // Lock inventory
         inv_data.disable();
@@ -111,7 +129,7 @@ mod ConstructionStart {
         );
 
         let build_time = setup_time + variable_time;
-        let finish_time = crew_data.busy_until(context.now) + crew_to_lot + build_time;
+        let finish_time = crew_data.busy_until(context.now) + crew_to_lot + handling_delay + build_time;
 
         // Distinguish successive constructions for campaign evidence.
         assert(finish_time > context.now, 'construction duration is zero');
@@ -122,7 +140,7 @@ mod ConstructionStart {
         components::set::<Building>(building.path(), building_data);
 
         // Update crew & ship
-        crew_data.add_busy(context.now, (crew_to_lot * 2) + build_time.div_ceil(8));
+        crew_data.add_busy(context.now, (crew_to_lot * 2) + handling_delay + build_time.div_ceil(8));
         components::set::<Crew>(caller_crew.path(), crew_data);
 
         let (station_ship, mut station_ship_data) = crew_details.ship();

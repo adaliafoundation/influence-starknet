@@ -195,8 +195,9 @@ fn process(a: Assignment, building: Entity, warehouse: Entity, id: u64) -> u64 {
             id,
             output.product,
             FixedTrait::ONE(),
-            warehouse,
-            2_u64,
+            array![influence::common::source_allocations::SourceAllocation {
+                inventory: warehouse, slot: 2, items: influence::systems::production::helpers::inputs(cfg.inputs, FixedTrait::ONE())
+            }].span(),
             warehouse,
             2_u64
         )
@@ -675,8 +676,9 @@ fn starter_missions_fractional_biological_batch_rejected() {
             processes::SOYBEAN_GROWING,
             product_types::SOYBEANS,
             FixedTrait::new(2147483648, false),
-            warehouse,
-            2_u64,
+            array![influence::common::source_allocations::SourceAllocation {
+                inventory: warehouse, slot: 2, items: influence::systems::production::helpers::inputs(cfg.inputs, FixedTrait::new(2147483648, false))
+            }].span(),
             warehouse,
             2_u64
         )
@@ -805,8 +807,9 @@ fn starter_missions_unwrapped_restart_cannot_reuse_evidence() {
             processes::WATER_VACUUM_EVAPORATION_DESALINATION,
             product_types::DEIONIZED_WATER,
             FixedTrait::ONE(),
-            warehouse,
-            2_u64,
+            array![influence::common::source_allocations::SourceAllocation {
+                inventory: warehouse, slot: 2, items: influence::systems::production::helpers::inputs(cfg.inputs, FixedTrait::ONE())
+            }].span(),
             warehouse,
             2_u64
         )
@@ -825,8 +828,7 @@ fn starter_missions_unwrapped_restart_cannot_reuse_evidence() {
         processes::WATER_VACUUM_EVAPORATION_DESALINATION,
         product_types::DEIONIZED_WATER,
         FixedTrait::ONE(),
-        warehouse,
-        2,
+        mocks::process_source(warehouse, 2, processes::WATER_VACUUM_EVAPORATION_DESALINATION, FixedTrait::ONE()),
         warehouse,
         2,
         a.subject,
@@ -1156,8 +1158,9 @@ fn starter_missions_recipe_change_preserves_pending_run() {
             id,
             product_types::DEIONIZED_WATER,
             FixedTrait::ONE(),
-            warehouse,
-            2_u64,
+            array![influence::common::source_allocations::SourceAllocation {
+                inventory: warehouse, slot: 2, items: influence::systems::production::helpers::inputs(cfg.inputs, FixedTrait::ONE())
+            }].span(),
             warehouse,
             2_u64
         )

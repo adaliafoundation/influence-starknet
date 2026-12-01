@@ -90,11 +90,15 @@ mod helpers {
     // @param recipe_time: in-game milliseconds required to process a single recipe
     // @param batched: whether the process is batched
     // @param process_eff: the efficiency of the crew
-    fn time(setup_time: u64, recipe_time: u64, batched: bool, mut recipes: Fixed, process_eff: Fixed) -> (u64,  u64) {
+    fn time(setup_time: u64, recipe_time: u64, batched: bool, recipes: Fixed, process_eff: Fixed) -> (u64, u64) {
+        time_with_setup_divisor(setup_time, recipe_time, batched, recipes, process_eff, 1)
+    }
+
+    fn time_with_setup_divisor(setup_time: u64, recipe_time: u64, batched: bool, mut recipes: Fixed, process_eff: Fixed, setup_divisor: u64) -> (u64, u64) {
         if batched { recipes = recipes.ceil(); }
 
         let div: u64 = config::get('TIME_ACCELERATION').try_into().unwrap() * process_eff.mag.into();
-        let setup_irl = FixedTrait::new_unscaled(setup_time.into(), false) / FixedTrait::new(div, false);
+        let setup_irl = FixedTrait::new_unscaled(setup_time.into(), false) / FixedTrait::new(div, false) / FixedTrait::new_unscaled(setup_divisor.into(), false);
         let var_num: u128 = recipes.mag.into() * recipe_time.into();
         let variable_irl: u64 = var_num.div_ceil(div.into() * 1000).try_into().unwrap();
 
@@ -305,7 +309,7 @@ mod tests {
     // Benchmark: 56k steps for start + finish (280 gas)
 
     #[test]
-    #[available_gas(46000000)]
+    #[available_gas(69000000)]
     fn test_process_products() {
         helpers::init();
         mocks::constants();
@@ -370,8 +374,7 @@ mod tests {
             process: process_types::AMMONIA_CATALYTIC_CRACKING,
             target_output: product_types::HYDROGEN,
             recipes: FixedTrait::new_unscaled(1000, false),
-            origin: warehouse,
-            origin_slot: 2,
+            sources: mocks::process_source(warehouse, 2, process_types::AMMONIA_CATALYTIC_CRACKING, FixedTrait::new_unscaled(1000, false)),
             destination: warehouse,
             destination_slot: 2,
             caller_crew: crew,
@@ -420,7 +423,13 @@ mod tests {
 
     #[test]
     #[available_gas(50000000)]
-    fn test_ship_assembly() {
+    fn test_ship_assembly() { ship_assembly_case(false); }
+
+    #[test]
+    #[available_gas(150000000)]
+    fn interactions_ship_assembly_uses_module_dock_and_multiple_sources() { ship_assembly_case(true); }
+
+    fn ship_assembly_case(multi_source: bool) {
         starknet::testing::set_contract_address(starknet::contract_address_const::<'DISPATCHER'>());
         helpers::init();
         mocks::constants();
@@ -477,14 +486,46 @@ mod tests {
         mocks::process_type(process_types::SHUTTLE_INTEGRATION);
         mocks::ship_type(ship_types::SHUTTLE);
 
+        let mut sources = mocks::process_source(warehouse, 2, process_types::SHUTTLE_INTEGRATION, FixedTrait::ONE());
+        let slot = if multi_source { 3 } else { 1 };
+        if multi_source {
+            influence::config::set('INVENTORY_V2_ENABLED', 1);
+            influence::config::set('BUILDING_MODULES_ENABLED', 1);
+            mocks::modifier_type(modifier_types::INVENTORY_MASS_CAPACITY);
+            mocks::modifier_type(modifier_types::INVENTORY_VOLUME_CAPACITY);
+            let second = mocks::public_warehouse(crew, 5);
+            components::set::<Location>(second.path(), LocationTrait::new(EntityTrait::from_position(asteroid.id, 1500)));
+            let recipe = *sources.at(0);
+            let mut first_items = array![];
+            let mut second_items = array![];
+            let mut index: u32 = 0;
+            for item in recipe.items {
+                if index < 3 { first_items.append(*item); } else { second_items.append(*item); }
+                index += 1;
+            };
+            inventory::remove(ref inventory_data, second_items.span());
+            components::set::<Inventory>(inventory_path, inventory_data);
+            let second_path = array![second.into(), 2].span();
+            let mut data = components::get::<Inventory>(second_path).unwrap();
+            inventory::add_unchecked(ref data, second_items.span());
+            components::set::<Inventory>(second_path, data);
+            sources = array![
+                influence::common::source_allocations::SourceAllocation { inventory: warehouse, slot: 2, items: first_items.span() },
+                influence::common::source_allocations::SourceAllocation { inventory: second, slot: 2, items: second_items.span() }
+            ].span();
+            influence::common::building_modules::initialize(shipyard);
+            let module = influence::components::BuildingModule { module_type: 605, recipe_version: 1, virtual: false };
+            components::set::<influence::components::BuildingModule>(array![shipyard.into(), 2].span(), module);
+            influence::common::building_modules::activate_equipment(shipyard, module, 2);
+        }
+
         let mut start_state = AssembleShipStart::contract_state_for_testing();
         AssembleShipStart::run(
             ref start_state,
             dry_dock: shipyard,
-            dry_dock_slot: 1,
+            dry_dock_slot: slot,
             ship_type: ship_types::SHUTTLE,
-            origin: warehouse,
-            origin_slot: 2,
+            sources: sources,
             caller_crew: crew,
             context: mocks::context('PLAYER')
         );
@@ -494,7 +535,7 @@ mod tests {
         assert(inventory_data.mass == 0, 'incorrect amount');
 
         // Check dry dock and ship
-        let dry_dock_path = array![shipyard.into(), 1].span();
+        let dry_dock_path = array![shipyard.into(), slot.into()].span();
         let mut dry_dock_data = components::get::<DryDock>(dry_dock_path).unwrap();
         assert(dry_dock_data.status == dry_dock_statuses::RUNNING, 'incorrect status');
 
@@ -512,7 +553,7 @@ mod tests {
         AssembleShipFinish::run(
             ref finish_state,
             dry_dock: shipyard,
-            dry_dock_slot: 1,
+            dry_dock_slot: slot,
             destination: spaceport,
             caller_crew: crew,
             context: mocks::context('PLAYER')

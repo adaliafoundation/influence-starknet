@@ -867,3 +867,10 @@ fn constants() {
     config::set('SCANNING_TIME', 86400); // - time for asteroid scans in IRL seconds
     config::set('TIME_ACCELERATION', 24); // - time acceleration factor
 }
+
+fn process_source(origin: Entity, slot: u64, process: u64, recipes: f64::Fixed) -> Span<influence::common::source_allocations::SourceAllocation> {
+    let config = influence::components::ProcessTypeTrait::by_type(process);
+    array![influence::common::source_allocations::SourceAllocation {
+        inventory: origin, slot, items: influence::systems::production::helpers::inputs(config.inputs, recipes)
+    }].span()
+}

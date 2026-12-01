@@ -21,7 +21,9 @@ const combineAbis = async ({ network }) => {
 
   config.getSystems().forEach(system => {
     const abi = contracts.abi(system);
-    if (config.config[system].isObservationPolicy) {
+    if (system === 'TypeComponent') {
+      abis[system] = abi;
+    } else if (config.config[system].isObservationPolicy) {
       for (const entrypoint of ['before', 'after']) {
         if (!abi.some(a => a.type === 'function' && a.name === entrypoint)) {
           throw new Error(`Observation policy ${system} is missing its ${entrypoint} ABI`);

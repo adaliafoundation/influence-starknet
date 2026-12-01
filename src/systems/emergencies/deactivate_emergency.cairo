@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod DeactivateEmergency {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::ContractAddress;
@@ -41,7 +44,7 @@ mod DeactivateEmergency {
         crew_details.assert_delegated_to(context.caller);
         crew_details.assert_manned();
         crew_details.assert_ready(context.now);
-        let mut _crew_data = crew_details.component;
+        let mut crew_data = crew_details.component;
 
         // Retrieve the ship and check that it's in emergency mode (and not an escape module)
         let (ship, mut ship_data) = crew_details.ship();
@@ -76,7 +79,11 @@ mod DeactivateEmergency {
             iter += 1;
         };
 
+        let handling = influence::common::logistics::outgoing(prop_path.span(), prop_inventory, to_remove.span(), caller_crew, context.now);
         inventory::remove(ref prop_inventory, to_remove.span());
+        crew_data.add_busy(context.now, handling);
+        components::set::<Crew>(caller_crew.path(), crew_data);
+        ship_data.ready_at = cmp::max(ship_data.ready_at, crew_data.ready_at);
         components::set::<Inventory>(prop_path.span(), prop_inventory);
 
         ship_data.emergency_at = 0;

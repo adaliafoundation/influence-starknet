@@ -3,6 +3,9 @@
 
 #[starknet::contract]
 mod SampleDepositStart {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use cmp::max;
     use option::OptionTrait;

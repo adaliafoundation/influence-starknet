@@ -12,11 +12,19 @@ fn count(building: Entity) -> u64 {
     }
 }
 
+fn limit(building: Entity) -> u64 {
+    if influence::common::building_modules::enabled() { 3 } else { count(building) }
+}
+
+fn active(building: Entity, slot: u64) -> bool {
+    !influence::common::building_modules::enabled() || influence::common::building_modules::active_slot(building, slot, 3)
+}
+
 fn assert_idle(lot: Entity) {
     if let Option::Some(occupied) = components::get::<Unique>(array!['LotUse', lot.into()].span()) {
         let building: Entity = occupied.unique.try_into().unwrap();
         let mut slot = 1;
-        let limit = count(building);
+        let limit = limit(building);
         loop {
             if slot > limit {
                 break;
@@ -32,14 +40,14 @@ fn assert_idle(lot: Entity) {
 
 fn assert_building_ready(building: Entity) {
     let mut slot = 1;
-    let limit = count(building);
+    let limit = limit(building);
     loop {
         if slot > limit {
             break;
         }
-        components::get::<Extractor>(array![building.into(), slot.into()].span())
-            .expect('extractor slot missing')
-            .assert_ready();
+        if active(building, slot) {
+            components::get::<Extractor>(array![building.into(), slot.into()].span()).expect('extractor slot missing').assert_ready();
+        }
         slot += 1;
     };
 }

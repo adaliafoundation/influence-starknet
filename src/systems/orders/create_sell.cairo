@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod CreateSellOrder {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use cmp::max;
     use option::OptionTrait;
@@ -7,7 +10,7 @@ mod CreateSellOrder {
     use traits::{Into, TryInto};
 
     use influence::{components, config};
-    use influence::common::{crew::CrewDetailsTrait, inventory, position};
+    use influence::common::{logistics, crew::CrewDetailsTrait, inventory, position};
     use influence::components::{Building, BuildingTrait, Celestial, Control, ControlTrait, Crew, CrewTrait, Exchange,
         Inventory, Location, Ship, ShipTrait,
         modifier_type::types as modifier_types,
@@ -38,6 +41,7 @@ mod CreateSellOrder {
     #[event]
     #[derive(Copy, Drop, starknet::Event)]
     enum Event {
+        InventoryAccountingMarked: influence::components::InventoryAccountingMarked,
         SellOrderCreated: SellOrderCreated
     }
 
@@ -87,10 +91,12 @@ mod CreateSellOrder {
         let mut origin_data = components::get::<Inventory>(origin_path.span()).expect(errors::INVENTORY_NOT_FOUND);
         let mut products: Array<InventoryItem> = Default::default();
         products.append(InventoryItemTrait::new(product, amount));
+        let handling = logistics::outgoing(origin_path.span(), origin_data, products.span(), caller_crew, context.now);
         inventory::remove(ref origin_data, products.span());
 
         // Reserve space in origin for potential cancellation
-        inventory::reserve_unchecked(ref origin_data, products.span());
+        if logistics::enabled() { logistics::add_escrow(origin_path.span(), products.span()); }
+        else { inventory::reserve_unchecked(ref origin_data, products.span()); }
         components::set::<Inventory>(origin_path.span(), origin_data);
 
         // Calculate surface transfer time for valid at
@@ -108,8 +114,6 @@ mod CreateSellOrder {
         );
 
         // Update the exchange
-        exchange_data.orders += 1;
-        components::set::<Exchange>(exchange.path(), exchange_data);
 
         // Update the crew (makers must actually travel to the marketplace)
         assert(crew_details.asteroid_id() == origin_ast, errors::DIFFERENT_ASTEROIDS);
@@ -119,7 +123,7 @@ mod CreateSellOrder {
         );
 
         // Calculate times
-        let order_readiness = max(origin_to_exchange, crew_to_marketplace);
+        let order_readiness = max(origin_to_exchange + handling, crew_to_marketplace);
         let valid_time = crew_data.busy_until(context.now) + order_readiness;
         crew_data.add_busy(context.now, order_readiness + crew_to_marketplace);
         components::set::<Crew>(caller_crew.path(), crew_data);
@@ -151,16 +155,23 @@ mod CreateSellOrder {
             maker_fee: maker_fee
         };
 
+        let mut is_new_order = true;
         // If order already exists and is open, add to it, otherwise create it
         match components::get::<Order>(order_path) {
             Option::Some(mut existing_order_data) => {
                 if existing_order_data.status == order_statuses::OPEN {
+                    assert(!logistics::enabled() || logistics::is_order_v2(order_path), 'finish legacy order first');
+                    is_new_order = false;
                     new_order_data.amount += existing_order_data.amount;
                 }
             },
             Option::None(_) => ()
         };
 
+        if is_new_order { exchange_data.orders += 1; }
+        components::set::<Exchange>(exchange.path(), exchange_data);
+
+        logistics::mark_order(order_path);
         components::set::<Order>(order_path, new_order_data);
 
         self.emit(SellOrderCreated {

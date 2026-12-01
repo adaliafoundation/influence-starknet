@@ -1,12 +1,15 @@
 #[starknet::contract]
 mod PackageDelivery {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
     use traits::Into;
 
     use influence::components;
-    use influence::common::{crew::CrewDetailsTrait, inventory, position};
+    use influence::common::{crew::CrewDetailsTrait, inventory, logistics, position};
     use influence::config::{entities, errors, permissions};
     use influence::components::{BuildingTypeTrait, Celestial, Control, ControlTrait, Inventory, InventoryTrait,
         Location, LocationTrait, Ship, ShipTrait,
@@ -127,10 +130,19 @@ mod PackageDelivery {
 
         // Delete contents in the origin inventory, and reserve the space for potential cancellation
         assert(products.len() > 0, errors::NO_PRODUCTS);
+        if logistics::enabled() {
+            let (mass, volume) = inventory::totals(products);
+            assert(mass != 0 || volume != 0, errors::NO_PRODUCTS);
+        }
+        let delay = logistics::outgoing(origin_path.span(), origin_inv, products, caller_crew, context.now);
         inventory::remove(ref origin_inv, products);
         let mass_eff = crew_details.bonus(modifier_types::INVENTORY_MASS_CAPACITY, context.now);
         let volume_eff = crew_details.bonus(modifier_types::INVENTORY_VOLUME_CAPACITY, context.now);
-        inventory::reserve(ref origin_inv, products, mass_eff, volume_eff);
+        if logistics::enabled() {
+            logistics::add_escrow(origin_path.span(), products);
+        } else {
+            inventory::reserve(ref origin_inv, products, mass_eff, volume_eff);
+        }
         components::set::<Inventory>(origin_path.span(), origin_inv);
 
         // Create delivery
@@ -141,7 +153,7 @@ mod PackageDelivery {
             origin_slot: origin_slot,
             dest: dest,
             dest_slot: dest_slot,
-            finish_time: context.now,
+            finish_time: context.now + delay,
             contents: products
         });
 

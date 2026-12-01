@@ -4,6 +4,9 @@ use influence::components::ship::ShipTrait;
 
 #[starknet::contract]
 mod ConstructionDeconstruct {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -58,6 +61,7 @@ mod ConstructionDeconstruct {
         // Check that building has correct status
         let mut building_data = components::get::<Building>(building.path()).expect(errors::BUILDING_NOT_FOUND);
         building_data.assert_operational();
+        influence::common::building_modules::assert_no_modules(building);
         starter_pack::assert_building_unrestricted(building, context.now);
 
         // Check that the crew is in the right location
@@ -73,6 +77,7 @@ mod ConstructionDeconstruct {
             path.append(2); // inventory slot
             let mut inventory = components::get::<Inventory>(path.span()).expect(errors::INVENTORY_NOT_FOUND);
             inventory.assert_ready();
+            influence::common::logistics::assert_unencumbered(path.span(), context.now);
             inventory.assert_empty(); // TODO: allow even if space is reserved
             inventory.disable();
             components::set::<Inventory>(path.span(), inventory);
@@ -103,6 +108,7 @@ mod ConstructionDeconstruct {
             path.append(2); // inventory slot
             let mut inventory = components::get::<Inventory>(path.span()).expect(errors::INVENTORY_NOT_FOUND);
             inventory.assert_ready();
+            influence::common::logistics::assert_unencumbered(path.span(), context.now);
             inventory.assert_empty();
             inventory.disable();
             components::set::<Inventory>(path.span(), inventory);
@@ -140,6 +146,7 @@ mod ConstructionDeconstruct {
             iter += 1;
         };
 
+        let handling = influence::common::logistics::outgoing(site_path.span(), inv_data, to_remove.span(), caller_crew, context.now);
         inventory::remove(ref inv_data, to_remove.span());
         components::set::<Inventory>(site_path.span(), inv_data);
 
@@ -150,7 +157,7 @@ mod ConstructionDeconstruct {
         components::set::<Building>(building.path(), building_data);
 
         // Update crew & ship
-        crew_data.add_busy(context.now, crew_to_lot * 2);
+        crew_data.add_busy(context.now, crew_to_lot * 2 + handling);
         components::set::<Crew>(caller_crew.path(), crew_data);
 
         let (station_ship, mut station_ship_data) = crew_details.ship();

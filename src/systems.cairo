@@ -47,3 +47,7 @@ fn set(name: felt252, value: ClassHash) {
     let address = starknet::storage_address_from_base_and_offset(base, 0);
     starknet::storage_write_syscall(0, address, class_hash_to_felt252(value)).unwrap_syscall();
 }
+
+mod logistics;
+
+mod building_modules;

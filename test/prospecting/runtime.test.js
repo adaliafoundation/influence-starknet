@@ -97,14 +97,14 @@ test('prospecting game systems, real Groth16 bridge, extraction and replacement 
     }
     console.log(`PASS real verifier bridge: ${n} samples`);
   }
-  const dispatcher = await deploy('Dispatcher', [admin.address], directory);
+  const dispatcher = await deploy('Dispatcher', [admin.address]);
   const system = (name, args) => call(dispatcher, 'run_system', [felt(name), args.length, ...args]);
   const names = ['WriteComponent', 'ReadComponent', 'ProspectingRuntimeSeed', 'ConfigureProspecting',
     'Abundance', 'SampleDepositStart', 'SampleDepositImprove', 'SampleDepositFinish', 'ProspectingStart', 'ProspectingSample',
     'ProspectingFinalize', 'ProspectingAbandon', 'ReadProspectingCampaign', 'ReadProspectingSample',
     'ReadProspectingRandomness', 'ReadProspectingOrigin', 'PreviewProspectingSample',
     'ExtractResourceStart', 'BaselineExtractResourceStart', 'ExtractResourceFinish', 'MissionObserver', 'ReadMissionState'];
-  for (const name of names) await invoke(admin, call(dispatcher, 'register_system', [felt(name), await declare(name, directory)]));
+  for (const name of names) await invoke(admin, call(dispatcher, 'register_system', [felt(name), await declare(name, name === 'ProspectingRuntimeSeed' ? directory : 'target/dev')]));
   await invoke(admin, system('ProspectingRuntimeSeed', [player.address, other.address]));
   await invoke(admin, system('ConfigureProspecting', [bridge]));
   const game = Prospecting.Game.createClient({ dispatcher, provider });

@@ -2,6 +2,9 @@
 
 #[starknet::contract]
 mod ConstructionAbandon {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -53,6 +56,7 @@ mod ConstructionAbandon {
         site_path.append(building.into());
         site_path.append(config.site_slot.into());
         let inv_data = components::get::<Inventory>(site_path.span()).expect(errors::INVENTORY_NOT_FOUND);
+        influence::common::logistics::assert_unencumbered(site_path.span(), context.now);
         inv_data.assert_empty();
 
         // Update building

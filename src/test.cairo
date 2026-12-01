@@ -17,3 +17,9 @@ mod mission_observer;
 mod colonization_missions;
 
 mod prospecting;
+
+mod inventory_v2;
+
+mod building_modules;
+
+mod feature_interactions;

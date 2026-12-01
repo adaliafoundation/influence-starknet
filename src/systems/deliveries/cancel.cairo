@@ -1,12 +1,15 @@
 #[starknet::contract]
 mod CancelDelivery {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
     use traits::Into;
 
     use influence::components;
-    use influence::common::{crew::CrewDetailsTrait, inventory, position};
+    use influence::common::{crew::CrewDetailsTrait, inventory, logistics, position};
     use influence::config::{entities, errors, permissions};
     use influence::components::{Building, BuildingTrait, Celestial, Control, ControlTrait, Inventory, InventoryTrait,
         Location, LocationTrait, PrivateSale, Ship, ShipTrait,
@@ -31,10 +34,19 @@ mod CancelDelivery {
         caller: ContractAddress
     }
 
+    #[derive(Copy, Drop, starknet::Event)]
+    struct DeliveryReturnStarted {
+        delivery: Entity,
+        finish_time: u64,
+        caller_crew: Entity,
+        caller: ContractAddress
+    }
+
     #[event]
     #[derive(Copy, Drop, starknet::Event)]
     enum Event {
-        DeliveryCancelled: DeliveryCancelled
+        DeliveryCancelled: DeliveryCancelled,
+        DeliveryReturnStarted: DeliveryReturnStarted
     }
 
     #[external(v0)]
@@ -45,6 +57,8 @@ mod CancelDelivery {
 
         // Get delivery data
         let mut delivery_data = components::get::<Delivery>(delivery.path()).expect(errors::DELIVERY_NOT_FOUND);
+        assert(delivery_data.status == delivery_statuses::PACKAGED || delivery_data.status == delivery_statuses::SENT,
+            errors::INCORRECT_STATUS);
         let origin = delivery_data.origin;
         let origin_slot = delivery_data.origin_slot;
         let dest = delivery_data.dest;
@@ -71,11 +85,34 @@ mod CancelDelivery {
             assert(add_to_dest || remove_from_origin, errors::ACCESS_DENIED);
 
             // Unreserve space and add products
-            inventory::unreserve(ref origin_inv, products); // unreserve space on origin
+            if logistics::new_delivery(delivery) {
+                logistics::release_escrow(origin_path.span(), products);
+            } else { inventory::unreserve(ref origin_inv, products); }
             inventory::add_unchecked(ref origin_inv, products); // add products back to origin
         } else if delivery_data.status == delivery_statuses::SENT {
             // If cancelling a sent delivery crew needs permission to remove products on the destination
             // as well as to add products on origin. It also must have already reached the destiation.
+            if logistics::new_delivery(delivery) {
+                caller_crew.assert_can(dest, permissions::REMOVE_PRODUCTS);
+                caller_crew.assert_can(origin, permissions::ADD_PRODUCTS);
+                let (dest_ast, dest_lot) = dest.to_position();
+                let (return_ast, return_lot) = origin.to_position();
+                assert(dest_ast == return_ast && return_lot != 0 && dest_lot != 0, errors::DIFFERENT_ASTEROIDS);
+                logistics::settle(dest, dest_slot, products);
+                let ast = components::get::<Celestial>(EntityTrait::new(entities::ASTEROID, return_ast).path())
+                    .expect(errors::CELESTIAL_NOT_FOUND);
+                let eff = crew_details.bonus(modifier_types::HOPPER_TRANSPORT_TIME, context.now);
+                let dist_eff = crew_details.bonus(modifier_types::FREE_TRANSPORT_DISTANCE, context.now);
+                let travel = position::hopper_travel_time(dest_lot, return_lot, ast.radius, eff, dist_eff);
+                let delay = logistics::incoming(origin, origin_slot,
+                    origin_inv, products, logistics::context(caller_crew, context.now));
+                delivery_data.finish_time = cmp::max(context.now, delivery_data.finish_time) + travel + delay;
+                delivery_data.status = delivery_statuses::RETURNING;
+                components::set::<Delivery>(delivery.path(), delivery_data);
+                self.emit(DeliveryReturnStarted { delivery, finish_time: delivery_data.finish_time,
+                    caller_crew, caller: context.caller });
+                return;
+            }
             assert(delivery_data.finish_time <= context.now, errors::DELIVERY_IN_PROGRESS);
             // TODO: either has remove products permission or the building / ship is no longer operational
             caller_crew.assert_can(dest, permissions::REMOVE_PRODUCTS);

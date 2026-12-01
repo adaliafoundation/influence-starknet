@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod ProcessProductsFinish {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{Array, ArrayTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -8,7 +11,7 @@ mod ProcessProductsFinish {
     use cubit::f64::FixedTrait;
 
     use influence::components;
-    use influence::common::{inventory, crew::CrewDetailsTrait};
+    use influence::common::{logistics, inventory, crew::CrewDetailsTrait};
     use influence::components::{BuildingTypeTrait, Celestial, Inventory, InventoryTrait, Location, LocationTrait,
         ProcessTypeTrait, Processor, ProcessorTrait, Ship, ShipTrait,
         building::{statuses as building_statuses, Building, BuildingTrait},
@@ -80,7 +83,9 @@ mod ProcessProductsFinish {
         let mut inventory_data = components::get::<Inventory>(inventory_path.span())
             .expect(errors::INVENTORY_NOT_FOUND);
 
-        inventory::unreserve(ref inventory_data, outputs);
+        if components::inventory_accounting_v2('Processor', processor_path.span()) {
+            logistics::settle(processor_data.destination, processor_data.destination_slot, outputs);
+        } else { inventory::unreserve(ref inventory_data, outputs); }
         inventory::add_unchecked(ref inventory_data, outputs);
         components::set::<Inventory>(inventory_path.span(), inventory_data);
 

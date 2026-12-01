@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod BaselineExtractResourceStart {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use influence::common::{extraction, extraction::ResourceExtractionStartedV1};
     use influence::types::{Context, Entity, EntityTrait};
     #[storage]
@@ -7,6 +10,7 @@ mod BaselineExtractResourceStart {
     #[event]
     #[derive(Copy, Drop, starknet::Event)]
     enum Event {
+        InventoryAccountingMarked: influence::components::InventoryAccountingMarked,
         ResourceExtractionStartedV1: ResourceExtractionStartedV1
     }
     #[external(v0)]

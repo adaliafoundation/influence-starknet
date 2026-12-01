@@ -1,12 +1,15 @@
 #[starknet::contract]
 mod AcceptDelivery {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
     use traits::Into;
 
     use influence::{components, contracts};
-    use influence::common::{crew::CrewDetailsTrait, inventory, position};
+    use influence::common::{crew::CrewDetailsTrait, inventory, logistics, position};
     use influence::config::{entities, errors, permissions};
     use influence::components::{Building, BuildingTrait, Celestial, Control, ControlTrait, Crew, CrewTrait,
         Inventory, InventoryTrait, Location, LocationTrait, Ship, ShipTrait,
@@ -94,7 +97,9 @@ mod AcceptDelivery {
         let mut origin_inv = components::get::<Inventory>(origin_path.span()).expect(errors::INVENTORY_NOT_FOUND);
         origin_inv.assert_ready();
 
-        inventory::unreserve(ref origin_inv, products);
+        if logistics::new_delivery(delivery) {
+            logistics::release_escrow(origin_path.span(), products);
+        } else { inventory::unreserve(ref origin_inv, products); }
         components::set::<Inventory>(origin_path.span(), origin_inv);
 
         // Retrieve destination inventory and reserve space
@@ -106,7 +111,13 @@ mod AcceptDelivery {
 
         let mass_eff = crew_details.bonus(modifier_types::INVENTORY_MASS_CAPACITY, context.now);
         let volume_eff = crew_details.bonus(modifier_types::INVENTORY_VOLUME_CAPACITY, context.now);
-        inventory::reserve(ref dest_inv, products, mass_eff, volume_eff);
+        let delay = if logistics::new_delivery(delivery) {
+            logistics::incoming(destination, destination_slot, dest_inv,
+                products, logistics::context(caller_crew, context.now))
+        } else {
+            inventory::reserve(ref dest_inv, products, mass_eff, volume_eff);
+            0
+        };
         components::set::<Inventory>(dest_path.span(), dest_inv);
 
         // Calculate transfer time
@@ -115,7 +126,10 @@ mod AcceptDelivery {
         let ast = components::get::<Celestial>(EntityTrait::new(entities::ASTEROID, origin_ast).path())
             .expect(errors::CELESTIAL_NOT_FOUND);
 
-        let finish_time = position::hopper_travel_time(origin_lot, dest_lot, ast.radius, eff, dist_eff) + context.now;
+        if logistics::new_delivery(delivery) && delivery_data.finish_time > context.now {
+            logistics::record_delay(delivery_data.finish_time - context.now);
+        }
+        let finish_time = position::hopper_travel_time(origin_lot, dest_lot, ast.radius, eff, dist_eff) + cmp::max(context.now, delivery_data.finish_time) + delay;
 
         // Update delivery
         delivery_data.status = delivery_statuses::SENT;

@@ -58,7 +58,7 @@ later change to the registered lookup cannot change its completion arithmetic.
   sample_index, block_hash]`; the low 64 bits provide the circuit entropy.
 - The next commitment or finalization resolves the previous pending draw. Read-only
   randomness queries expose the same draw without a separate resolution transaction.
-- Replacement is allowed at the latest scheduled result time +86,400 real seconds,
+- Replacement is allowed at the latest sample commitment time +86,400 real seconds,
   or creation +86,400 before the first sample. Expiry alone does not invalidate an
   unreplaced campaign. Cancellation preserves this deadline and spends no refunds.
   Replacement atomically retires the previous ID, including any pre-generated proof.
@@ -181,7 +181,9 @@ Garaga 1.1.0 permutation generator.
 beneath `temp/prospecting/runtime`; these are excluded from the production game.
 `npm run test-prospecting-runtime` owns a fresh local chain on port 5056, refuses an
 occupied port and stops its child on completion. Set `STARKNET_DEVNET_BIN` to the
-local executable. It now uses this repository's proof assets and fixed regression
+local executable (v0.8.0-rc.3 or later with block-hash system storage support;
+v0.7.2 returns zero from the future-block-hash syscall). It now uses this
+repository's proof assets and fixed regression
 transcripts, rather than the old ten-key sandbox artifacts. SDK 2.9.0-rc.2 must be
 installed in the client, or set `PROSPECTING_SDK_ROOT` to a built SDK checkout.
 `PROSPECTING_BRIDGE_COUNTS=5` narrows the proof bridge checks; the default proves all
@@ -254,6 +256,17 @@ No Sepolia deployment, registry update or activation has been performed. SDK
 Both installed bundles match the tested release, compiled contract manifest, shared
 verification key and browser asset hashes. Local simulation remains the client
 default until the Sepolia integration is deployed and explicitly activated.
+
+### Prerelease readiness check (2026-11-19)
+
+Fresh local validation passed: 178 client suites / 1,223 tests, browser worker
+proofs at 1/5/10 samples, 27 focused Cairo tests, four circuit/deployment tests,
+and ten server service/indexing tests. The full isolated-devnet workflow also
+passed using the actual client controller and server decoders for 43 native events.
+It covered real proof finalization, claim consumption, permission revocation,
+RUNNING extraction conflicts, campaign replacement and stale-proof rejection.
+Use devnet v0.8.0-rc.3 for this workflow; v0.7.2 lacks the required block-hash storage.
+Interactive wallet prompts and public retention/recovery still require live testing.
 
 ## Proof deployment command
 

@@ -253,10 +253,10 @@ fn create(
     components::set::<ProspectingOrigin>(origin.path(), ProspectingOrigin { campaign_id: id });
     (id, c, previous)
 }
-fn consume_drill(origin: Entity, slot: u64, caller_crew: Entity, asteroid: u64) -> u64 {
+fn consume_drill(origin: Entity, slot: u64, caller_crew: Entity, asteroid: u64, now: u64) -> (u64, u64) {
     if origin.is_empty() {
         starter_pack::consume_core_sample_allowance(caller_crew);
-        return 0;
+        return (0, 0);
     }
     if origin.label == entities::BUILDING {
         components::get::<Building>(origin.path())
@@ -276,9 +276,11 @@ fn consume_drill(origin: Entity, slot: u64, caller_crew: Entity, asteroid: u64) 
     assert(origin_ast == asteroid && origin_lot != 0, 'drill inventory off asteroid');
     let path = array![origin.into(), slot.into()].span();
     let mut data = components::get::<Inventory>(path).expect(errors::INVENTORY_NOT_FOUND);
-    inventory::remove(ref data, array![InventoryItemTrait::new(products::CORE_DRILL, 1)].span());
+    let items = array![InventoryItemTrait::new(products::CORE_DRILL, 1)].span();
+    let handling = influence::common::logistics::outgoing(path, data, items, caller_crew, now);
+    inventory::remove(ref data, items);
     components::set::<Inventory>(path, data);
-    origin_lot
+    (origin_lot, handling)
 }
 fn commit(
     id: u64,
@@ -318,7 +320,7 @@ fn commit(
     let crew_travel = position::hopper_travel_time(
         details.lot_id(), lot, celestial.radius, hopper, distance
     );
-    let supplies_lot = consume_drill(origin, origin_slot, caller_crew, asteroid);
+    let (supplies_lot, supply_handling) = consume_drill(origin, origin_slot, caller_crew, asteroid, context.now);
     let supply_travel = if origin.is_empty() {
         0
     } else {
@@ -333,7 +335,7 @@ fn commit(
         .try_into()
         .unwrap();
     let mut crew = details.component;
-    let ready_at = crew.busy_until(context.now) + cmp::max(crew_travel, supply_travel) + duration;
+    let ready_at = crew.busy_until(context.now) + cmp::max(crew_travel, supply_travel + supply_handling) + duration;
     crew.ready_at = ready_at + crew_travel;
     components::set::<Crew>(caller_crew.path(), crew);
     let (ship, mut data) = details.ship();
@@ -351,7 +353,7 @@ fn commit(
     };
     components::set::<ProspectingCore>(array![id.into(), c.count.into()].span(), sample);
     c.pending = true;
-    c.replaceable_at = ready_at + REPLACEMENT_DELAY;
+    c.replaceable_at = context.now + REPLACEMENT_DELAY;
     save(id, c);
     (c, sample, crew.ready_at)
 }

@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod ResupplyFood {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{Array, ArrayTrait, SpanTrait};
     use cmp::min;
     use option::OptionTrait;
@@ -9,7 +12,7 @@ mod ResupplyFood {
     use cubit::f64::FixedTrait;
     use cubit::f64::math::comp;
 
-    use influence::common::{inventory, position, starter_pack, crew::{CrewDetailsTrait, time_since_fed}};
+    use influence::common::{logistics, food_resupply, inventory, position, starter_pack, crew::{CrewDetailsTrait, time_since_fed}};
     use influence::{components, config};
     use influence::components::{Celestial, CelestialTrait, Crew, CrewTrait, Inventory, InventoryTrait, Location,
         LocationTrait, Ship, ShipTrait,
@@ -68,6 +71,7 @@ mod ResupplyFood {
 
         let mut origin_lot = crew_details.lot_id();
 
+        let mut handling_delay = 0;
         let last_fed = if origin.is_empty() {
             starter_pack::consume_food_reload_allowance(caller_crew);
             context.now
@@ -93,15 +97,20 @@ mod ResupplyFood {
             let mut inv_data = components::get::<Inventory>(origin_keys.span()).expect(errors::INVENTORY_NOT_FOUND);
             let mut items: Array<InventoryItem> = Default::default();
             items.append(InventoryItemTrait::new(product_types::FOOD, food));
+            handling_delay = logistics::outgoing(origin_keys.span(), inv_data, items.span(), caller_crew, context.now);
             inventory::remove(ref inv_data, items.span());
             components::set::<Inventory>(origin_keys.span(), inv_data);
 
-            // Calculate new last fed time
-            let num_crewmates: u64 = crew_data.roster.len().into();
-            let current_food = crew_details.current_food(context.now);
-            let new_food = (current_food * num_crewmates + food) / num_crewmates;
-            assert(new_food <= config::get('CREWMATE_FOOD_PER_YEAR').try_into().unwrap(), errors::FOOD_LIMIT_REACHED);
-            context.now - min(time_since_fed(new_food, crew_details.consume_mod()), context.now)
+            if logistics::enabled() {
+                // Food capacity is evaluated at the actual benefit time below.
+                crew_data.last_fed
+            } else {
+                let num_crewmates: u64 = crew_data.roster.len().into();
+                let current_food = crew_details.current_food(context.now);
+                let new_food = (current_food * num_crewmates + food) / num_crewmates;
+                assert(new_food <= config::get('CREWMATE_FOOD_PER_YEAR').try_into().unwrap(), errors::FOOD_LIMIT_REACHED);
+                context.now - min(time_since_fed(new_food, crew_details.consume_mod()), context.now)
+            }
         };
 
         // Calculate the crew and hopper transfer times
@@ -116,8 +125,10 @@ mod ResupplyFood {
         );
 
         // Update the crew & ship
-        crew_data.last_fed = last_fed;
-        crew_data.add_busy(context.now, crew_to_lot);
+        if logistics::enabled() && !origin.is_empty() {
+            food_resupply::schedule(caller_crew, ref crew_data, food, context.now + crew_to_lot + handling_delay);
+        } else { crew_data.last_fed = last_fed; }
+        crew_data.add_busy(context.now, if logistics::enabled() { 2 * crew_to_lot + handling_delay } else { crew_to_lot });
         components::set::<Crew>(caller_crew.path(), crew_data);
 
         let (station_ship, mut station_ship_data) = crew_details.ship();
@@ -128,7 +139,7 @@ mod ResupplyFood {
 
         self.emit(FoodSuppliedV1 {
             food: food,
-            last_fed: last_fed,
+            last_fed: crew_data.last_fed,
             origin: origin,
             origin_slot: origin_slot,
             caller_crew: caller_crew,

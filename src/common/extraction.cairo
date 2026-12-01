@@ -5,6 +5,7 @@ use traits::{Into, TryInto};
 
 use cubit::f64::{FixedTrait, ONE};
 
+use influence::common::logistics;
 use influence::{components, config};
 use influence::common::{
     mining_rate, extractor_slots, crew::CrewDetailsTrait, inventory, math::RoundedDivTrait, position
@@ -76,10 +77,11 @@ fn start(
         .expect(errors::EXTRACTOR_NOT_FOUND);
 
     extractor_data.assert_ready();
-    assert(
-        extractor_slot > 0 && extractor_slot <= extractor_slots::count(extractor),
-        'unknown extractor slot'
-    );
+    if influence::common::building_modules::enabled() {
+        influence::common::building_modules::assert_production_ready(extractor, extractor_slot, 3);
+    } else {
+        assert(extractor_slot > 0 && extractor_slot <= extractor_slots::count(extractor), 'unknown extractor slot');
+    }
 
     let deposit_data = if baseline {
         assert(mining_rate::enabled(), 'prospecting not activated');
@@ -138,8 +140,8 @@ fn start(
     let celestial_data = components::get::<Celestial>(asteroid.path())
         .expect(errors::CELESTIAL_NOT_FOUND);
     let resource_bonus = celestial_data.bonus_by_resource(resource);
-    let extract_eff = crew_details.bonus(modifier_types::EXTRACTION_TIME, context.now)
-        * resource_bonus;
+    let extract_eff = influence::common::building_modules::production_bonus(extractor,
+        crew_details.bonus(modifier_types::EXTRACTION_TIME, context.now) * resource_bonus);
     let accel: u64 = config::get('TIME_ACCELERATION').try_into().unwrap();
     let (extract_time, rate_bps, reference_abundance_ppm) = if mining_rate::enabled()
         || components::get::<Claim>(deposit.path()).is_some() {
@@ -177,7 +179,13 @@ fn start(
     reserved_items.append(InventoryItemTrait::new(resource, yield));
     let mass_eff = crew_details.bonus(modifier_types::INVENTORY_MASS_CAPACITY, context.now);
     let volume_eff = crew_details.bonus(modifier_types::INVENTORY_VOLUME_CAPACITY, context.now);
-    inventory::reserve(ref destination_data, reserved_items.span(), mass_eff, volume_eff);
+    let output_handling = if logistics::enabled() {
+        logistics::incoming(destination,
+            destination_slot, destination_data, reserved_items.span(), logistics::context(caller_crew, context.now))
+    } else {
+        inventory::reserve(ref destination_data, reserved_items.span(), mass_eff, volume_eff);
+        0
+    };
     components::set::<Inventory>(destination_path.span(), destination_data);
 
     // Update the deposit
@@ -188,7 +196,7 @@ fn start(
     }
 
     // Update the extractor
-    let finish_time = crew_data.busy_until(context.now) + crew_to_lot + extract_time + dep_to_dest;
+    let finish_time = crew_data.busy_until(context.now) + crew_to_lot + extract_time + dep_to_dest + output_handling;
     assert(yield == 0 || finish_time > context.now, 'extraction duration is zero');
     extractor_data.status = extractor_statuses::RUNNING;
     extractor_data.output_product = resource;
@@ -197,6 +205,7 @@ fn start(
     extractor_data.destination_slot = destination_slot;
     extractor_data.finish_time = finish_time;
     components::set::<Extractor>(extractor_path.span(), extractor_data);
+    if logistics::enabled() { components::mark_inventory_accounting_v2('Extractor', extractor_path.span()); }
 
     // Check that the crew has the necessary permissions given the processing time
     caller_crew.assert_can_until(extractor, permissions::EXTRACT_RESOURCES, finish_time);

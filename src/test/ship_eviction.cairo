@@ -361,3 +361,203 @@ fn test_other_crew_on_tenant_wallet_is_not_protected() {
     grant(f.asteroid, 'TENANT', permissions::USE_LOT, true);
     evict(f);
 }
+
+fn overloaded_ship() -> Fixture {
+    let f = setup();
+    influence::config::set('INVENTORY_V2_ENABLED', 1);
+    mocks::modifier_type(modifier_types::INVENTORY_MASS_CAPACITY);
+    mocks::modifier_type(modifier_types::INVENTORY_VOLUME_CAPACITY);
+    components::set::<components::inventory_type::InventoryType>(array![777].span(),
+        components::inventory_type::InventoryType {
+            mass: 1000, volume: 1000, modifiable: false, products: array![].span()
+        });
+    components::set::<components::ProductType>(array![1].span(), components::ProductType { mass: 1, volume: 1 });
+    let ship_type = ShipTypeTrait::by_type(ship_types::LIGHT_TRANSPORT);
+    components::set::<Inventory>(array![f.ship.into(), ship_type.propellant_slot.into()].span(), InventoryTrait::new(777));
+    let mut cargo = InventoryTrait::new(777);
+    influence::common::inventory::add_unchecked(ref cargo,
+        array![influence::types::InventoryItemTrait::new(1, 1500)].span());
+    components::set::<Inventory>(array![f.ship.into(), ship_type.cargo_slot.into()].span(), cargo);
+    components::set::<components::Station>(f.ship.path(), components::StationTrait::new(station_types::STANDARD_QUARTERS));
+    components::set::<Location>(f.pilot.path(), LocationTrait::new(f.ship));
+    let mut celestial = components::get::<components::Celestial>(f.asteroid.path()).unwrap();
+    celestial.scan_status = 4;
+    components::set::<components::Celestial>(f.asteroid.path(), celestial);
+    f
+}
+
+fn evict_overloaded_ship() -> Fixture {
+    let f = overloaded_ship();
+    evict(f);
+    let ship = components::get::<Ship>(f.ship.path()).unwrap();
+    testing::set_block_timestamp(ship.ready_at + 1);
+    f
+}
+
+fn land(f: Fixture, powered: bool) {
+    let mut state = influence::systems::ship::dock_ship::DockShip::contract_state_for_testing();
+    influence::systems::ship::dock_ship::DockShip::run(ref state, f.lot, powered, f.pilot, mocks::context('PILOT'));
+}
+
+fn jettison(f: Fixture, crew: Entity, caller: felt252) {
+    let slot = ShipTypeTrait::by_type(ship_types::LIGHT_TRANSPORT).cargo_slot;
+    let mut state = influence::systems::deliveries::dump::DumpDelivery::contract_state_for_testing();
+    influence::systems::deliveries::dump::DumpDelivery::run(ref state, f.ship, slot,
+        array![influence::types::InventoryItemTrait::new(1, 500)].span(), crew, mocks::context(caller));
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('ship inventory overfilled',))]
+fn inventory_v2_eviction_cannot_bypass_unpowered_landing_limit() {
+    land(evict_overloaded_ship(), false);
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('ship inventory overfilled',))]
+fn inventory_v2_eviction_cannot_bypass_powered_landing_limit() {
+    land(evict_overloaded_ship(), true);
+}
+
+#[test]
+#[available_gas(80000000)]
+fn inventory_v2_eviction_jettison_and_landing_recovery() {
+    let f = evict_overloaded_ship();
+    let info = starknet::get_tx_info().unbox();
+    components::set::<components::LogisticsApproval>(array!['Active'].span(), components::LogisticsApproval {
+        transaction_hash: info.transaction_hash, account: info.account_contract_address,
+        max_delay: 36000, delay: 0, active: true
+    });
+    let delivery_count = influence::entities::current_id('Delivery');
+    jettison(f, f.pilot, 'PILOT');
+    let slot = ShipTypeTrait::by_type(ship_types::LIGHT_TRANSPORT).cargo_slot;
+    let path = array![f.ship.into(), slot.into()].span();
+    let cargo = components::get::<Inventory>(path).unwrap();
+    assert(cargo.mass == 1000 && cargo.volume == 1000, 'excess cargo not destroyed');
+    assert(influence::entities::current_id('Delivery') == delivery_count, 'jettison created delivery');
+    let logistics = influence::common::logistics::read(path);
+    assert(logistics.incoming_mass == 0 && logistics.escrow_mass == 0, 'jettison retained goods');
+    assert(logistics.handling_ready_at == starknet::get_block_timestamp() + 36000, 'handling not charged');
+    testing::set_block_timestamp(logistics.handling_ready_at + 1);
+    land(f, false);
+    assert(components::get::<Location>(f.ship.path()).unwrap().location == f.lot, 'recovery landing failed');
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('E2002: access denied',))]
+fn inventory_v2_orbital_jettison_requires_inventory_permission() {
+    let f = evict_overloaded_ship();
+    components::set::<Location>(f.bystander.path(), LocationTrait::new(f.ship));
+    jettison(f, f.bystander, 'BYSTANDER');
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('E4003: in orbit',))]
+fn inventory_v2_orbital_jettison_requires_crew_aboard_origin() {
+    let f = evict_overloaded_ship();
+    let other = mocks::controlled_light_transport(f.pilot, 43);
+    components::set::<Location>(other.path(), LocationTrait::new(f.asteroid));
+    components::set::<Location>(f.pilot.path(), LocationTrait::new(other));
+    jettison(f, f.pilot, 'PILOT');
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('ship inventory overfilled',))]
+fn inventory_v2_volume_overfill_blocks_landing() {
+    let f = evict_overloaded_ship();
+    let slot = ShipTypeTrait::by_type(ship_types::LIGHT_TRANSPORT).cargo_slot;
+    let path = array![f.ship.into(), slot.into()].span();
+    let mut cargo = components::get::<Inventory>(path).unwrap();
+    cargo.mass = 500;
+    cargo.volume = 1500;
+    cargo.contents = array![influence::types::InventoryItemTrait::new(1, 500)].span();
+    components::set::<Inventory>(path, cargo);
+    components::set::<components::ProductType>(array![1].span(), components::ProductType { mass: 1, volume: 3 });
+    land(f, false);
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('E4003: in orbit',))]
+fn inventory_v2_orbital_jettison_requires_activation() {
+    let f = evict_overloaded_ship();
+    influence::config::set('INVENTORY_V2_ENABLED', 0);
+    jettison(f, f.pilot, 'PILOT');
+}
+
+fn fit_cargo(f: Fixture) -> Span<felt252> {
+    let slot = ShipTypeTrait::by_type(ship_types::LIGHT_TRANSPORT).cargo_slot;
+    let path = array![f.ship.into(), slot.into()].span();
+    let mut cargo = components::get::<Inventory>(path).unwrap();
+    cargo.mass = 1000;
+    cargo.volume = 1000;
+    cargo.contents = array![influence::types::InventoryItemTrait::new(1, 1000)].span();
+    components::set::<Inventory>(path, cargo);
+    path
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('ship handling pending',))]
+fn inventory_v2_pending_jettison_handling_blocks_landing() {
+    let f = evict_overloaded_ship();
+    let path = fit_cargo(f);
+    let mut state = influence::common::logistics::read(path);
+    state.handling_ready_at = starknet::get_block_timestamp() + 100;
+    components::set::<components::InventoryLogistics>(path, state);
+    land(f, false);
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('E6023: delivery in progress',))]
+fn inventory_v2_legacy_reservation_blocks_landing() {
+    let f = evict_overloaded_ship();
+    let path = fit_cargo(f);
+    let mut cargo = components::get::<Inventory>(path).unwrap();
+    cargo.reserved_mass = 100;
+    cargo.reserved_volume = 100;
+    components::set::<Inventory>(path, cargo);
+    land(f, false);
+}
+
+fn ship_with_open_buy_order() -> Fixture {
+    let f = overloaded_ship();
+    let path = fit_cargo(f);
+    influence::common::logistics::open_buy_order(path);
+    f
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('inventory buy orders pending',))]
+fn inventory_v2_open_buy_order_blocks_voluntary_launch() {
+    let f = ship_with_open_buy_order();
+    let mut state = UndockShip::contract_state_for_testing();
+    UndockShip::run(ref state, f.ship, false, f.pilot, mocks::context('PILOT'));
+}
+
+#[test]
+#[available_gas(60000000)]
+fn inventory_v2_open_buy_order_does_not_prevent_forced_eviction() {
+    let f = ship_with_open_buy_order();
+    evict(f);
+    let slot = ShipTypeTrait::by_type(ship_types::LIGHT_TRANSPORT).cargo_slot;
+    assert(influence::common::logistics::read(array![f.ship.into(), slot.into()].span()).open_buy_orders == 1,
+        'eviction erased buy restriction');
+}
+
+#[test]
+#[available_gas(60000000)]
+#[should_panic(expected: ('inventory buy orders pending',))]
+fn inventory_v2_eviction_cannot_bypass_buy_order_landing_restriction() {
+    let f = ship_with_open_buy_order();
+    evict(f);
+    let ship = components::get::<Ship>(f.ship.path()).unwrap();
+    testing::set_block_timestamp(ship.ready_at + 1);
+    land(f, false);
+}

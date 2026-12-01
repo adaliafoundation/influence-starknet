@@ -134,6 +134,7 @@ impl StoreExtractor of Store<Extractor> {
         pack_u128(ref high, packed::EXP2_80, packed::EXP2_8, value.destination_slot.into());
         pack_u128(ref low, packed::EXP2_70, packed::EXP2_36, value.finish_time.into());
 
+        low += influence::components::inventory_accounting_bit(address_domain, base, offset);
         let combined = low.into() + high.into() * packed::EXP2_128;
         return Store::<felt252>::write_at_offset(address_domain, base, offset, combined);
     }

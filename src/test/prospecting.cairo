@@ -179,7 +179,7 @@ fn prospecting_commit_consumes_one_drill_and_binds_timing_and_index() {
     let c = prospecting::campaign(id);
     assert(c.pending && c.count == 0, 'sample not pending');
     assert(s.ready_at > 100 && s.target_block == 102, 'incorrect schedule');
-    assert(c.replaceable_at == s.ready_at + 86400, 'incorrect restart deadline');
+    assert(c.replaceable_at == starknet::get_block_timestamp() + 86400, 'incorrect restart deadline');
     assert(balance(f) == 19, 'drill not consumed once');
     mature(f, id);
     let first = prospecting::randomness(id, 0, starknet::get_block_timestamp());
@@ -256,7 +256,7 @@ fn prospecting_resource_change_cannot_bypass_origin_lock() {
 }
 
 #[test]
-#[available_gas(45000000)]
+#[available_gas(50000000)]
 #[should_panic(expected: ('sample index changed',))]
 fn prospecting_stale_tab_cannot_append_another_sample() {
     let f = setup();
@@ -287,7 +287,7 @@ fn prospecting_cannot_resolve_before_hash_availability() {
 }
 
 #[test]
-#[available_gas(45000000)]
+#[available_gas(50000000)]
 #[should_panic(expected: ('origin permission required',))]
 fn prospecting_revocation_blocks_paid_continuation() {
     let f = setup();
@@ -681,4 +681,37 @@ fn prospecting_cannot_clear_running_second_slot_by_tearing_down_extractor() {
     influence::systems::construction::construction_deconstruct::ConstructionDeconstruct::run(
         ref deconstruct, f.extractor, f.crew, mocks::context('PLAYER')
     );
+}
+
+#[test]
+#[available_gas(70000000)]
+fn prospecting_storage_handling_does_not_extend_the_origin_replacement_deadline() {
+    let f = setup();
+    let id = create(f);
+    config::set('INVENTORY_V2_ENABLED', 1);
+    let committed_at = starknet::get_block_timestamp();
+    let queued_until = committed_at + 30 * 86400;
+    components::set::<components::InventoryLogistics>(array![f.warehouse.into(), 2].span(),
+        components::InventoryLogistics {
+            incoming_mass: 0, incoming_volume: 0, escrow_mass: 0, escrow_volume: 0,
+            incoming_operations: 0, handling_ready_at: queued_until, open_buy_orders: 0
+        });
+    let info = starknet::get_tx_info().unbox();
+    components::set::<components::LogisticsApproval>(array!['Active'].span(), components::LogisticsApproval {
+        transaction_hash: info.transaction_hash, account: info.account_contract_address,
+        max_delay: 40 * 86400, delay: 0, active: true
+    });
+    let core = sample(f, id, f.origin, 0);
+    assert(core.ready_at >= queued_until, 'source queue ignored');
+    assert(prospecting::campaign(id).replaceable_at == committed_at + 86400, 'queue extended replacement');
+    revoke_origin(f);
+    assert(prospecting::campaign(id).replaceable_at == committed_at + 86400, 'revocation changed deadline');
+    let next_crew = EntityTrait::new(entities::CREW, 2);
+    components::set::<Location>(next_crew.path(), components::get::<Location>(f.crew.path()).unwrap());
+    starknet::testing::set_block_timestamp(committed_at + 86400);
+    let (next_id, _, replaced) = prospecting::create(
+        f.origin, products::HYDROGEN, next_crew, mocks::context('OTHER')
+    );
+    assert(replaced == id && prospecting::active_id(f.origin) == next_id, 'pending drill blocked restart');
+    assert(prospecting::campaign(id).status == statuses::REPLACED, 'pending campaign remained valid');
 }

@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod TypeComponent {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use option::OptionTrait;
 
     use influence::components;
@@ -7,6 +10,41 @@ mod TypeComponent {
 
     #[storage]
     struct Storage {}
+
+    #[external(v0)]
+    fn getBuildingModules(self: @ContractState, path: Span<felt252>) -> components::BuildingModules {
+        components::get::<components::BuildingModules>(path).expect('component not found')
+    }
+
+    #[external(v0)]
+    fn getBuildingModule(self: @ContractState, path: Span<felt252>) -> components::BuildingModule {
+        components::get::<components::BuildingModule>(path).expect('component not found')
+    }
+
+    #[external(v0)]
+    fn getModuleInstallation(self: @ContractState, path: Span<felt252>) -> components::ModuleInstallation {
+        components::get::<components::ModuleInstallation>(path).expect('component not found')
+    }
+
+    #[external(v0)]
+    fn getLogisticsProduct(self: @ContractState, path: Span<felt252>) -> components::LogisticsProduct {
+        components::get::<components::LogisticsProduct>(path).expect('component not found')
+    }
+
+    #[external(v0)]
+    fn getInventoryLogistics(self: @ContractState, path: Span<felt252>) -> components::InventoryLogistics {
+        influence::common::logistics::read(path)
+    }
+
+    #[external(v0)]
+    fn getLogisticsApproval(self: @ContractState, path: Span<felt252>) -> components::LogisticsApproval {
+        components::get::<components::LogisticsApproval>(path).expect('component not found')
+    }
+
+    #[external(v0)]
+    fn getPendingFood(self: @ContractState, path: Span<felt252>) -> components::PendingFood {
+        components::get::<components::PendingFood>(path).expect('component not found')
+    }
 
     #[external(v0)]
     fn getMission(self: @ContractState, path: Span<felt252>) -> components::Mission {

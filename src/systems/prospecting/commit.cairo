@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod ProspectingSample {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use influence::common::prospecting;
     use influence::types::{Context, Entity};
     use starknet::ContractAddress;

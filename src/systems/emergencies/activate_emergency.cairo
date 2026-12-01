@@ -3,6 +3,9 @@
 
 #[starknet::contract]
 mod ActivateEmergency {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::ContractAddress;
@@ -64,6 +67,20 @@ mod ActivateEmergency {
         prop_path.append(ship_config.propellant_slot.into());
         let prop_inventory = components::get::<Inventory>(prop_path.span()).expect(errors::INVENTORY_NOT_FOUND);
         assert(prop_inventory.reserved_mass + prop_inventory.reserved_volume == 0, errors::DELIVERY_IN_PROGRESS);
+
+        if influence::common::logistics::enabled() {
+            let cargo = influence::common::logistics::read(cargo_path.span());
+            let prop = influence::common::logistics::read(prop_path.span());
+            assert(cargo.open_buy_orders == 0 && prop.open_buy_orders == 0, 'inventory buy orders pending');
+            assert(cargo.incoming_operations == 0 && prop.incoming_operations == 0 &&
+                cargo.escrow_mass == 0 && prop.escrow_mass == 0 && cargo.escrow_volume == 0 && prop.escrow_volume == 0,
+                errors::DELIVERY_IN_PROGRESS);
+            let handling = influence::common::logistics::outgoing(cargo_path.span(), cargo_inventory,
+                cargo_inventory.contents, caller_crew, context.now);
+            crew_data.add_busy(context.now, handling);
+            ship_data.ready_at = cmp::max(ship_data.ready_at, crew_data.ready_at);
+            components::set::<Crew>(caller_crew.path(), crew_data);
+        }
 
         // Purge ship cargo
         cargo_inventory.mass = 0;

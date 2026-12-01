@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod DumpDelivery {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -45,9 +48,12 @@ mod DumpDelivery {
         crew_details.assert_all_but_ready(context.caller, context.now);
 
         // Check that crew is on asteroid
-        let (origin_ast, _origin_lot) = origin.to_position();
+        let (origin_ast, origin_lot) = origin.to_position();
         assert(crew_details.asteroid_id() == origin_ast, errors::DIFFERENT_ASTEROIDS);
-        assert(crew_details.lot_id() != 0, errors::IN_ORBIT);
+        let orbital_jettison = influence::common::logistics::enabled()
+            && origin.label == entities::SHIP && origin_lot == 0
+            && crew_details.location() == origin;
+        assert(crew_details.lot_id() != 0 || orbital_jettison, errors::IN_ORBIT);
 
         // Check that the origin exists and is ready to send
         if origin.label == entities::BUILDING {
@@ -77,7 +83,13 @@ mod DumpDelivery {
         origin_inv.assert_ready();
 
         // Delete contents in the origin inventory
+        let handling = influence::common::logistics::outgoing(origin_keys.span(), origin_inv, products, caller_crew, context.now);
         inventory::remove(ref origin_inv, products);
+        if handling != 0 {
+            let mut crew_data = crew_details.component;
+            influence::components::CrewTrait::add_busy(ref crew_data, context.now, handling);
+            components::set::<influence::components::Crew>(caller_crew.path(), crew_data);
+        }
         components::set::<Inventory>(origin_keys.span(), origin_inv);
 
         self.emit(DeliveryDumped {

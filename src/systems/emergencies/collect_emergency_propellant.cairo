@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod CollectEmergencyPropellant {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use cmp::min;
     use option::OptionTrait;

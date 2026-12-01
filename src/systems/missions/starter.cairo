@@ -1,3 +1,4 @@
+use influence::common::source_allocations::SourceAllocation;
 use influence::common::mission_evidence::{key, hash, parse, encoded, segment};
 use influence::components::product_type::types as products;
 use influence::components::processor::types as processors;
@@ -360,9 +361,9 @@ fn pre(a: Assignment, name: felt252, args: Span<felt252>, context: Context) -> S
         );
         encoded(@data).span()
     } else if name == 'ProcessProductsStart' {
-        let (building, _slot, process, _output, recipes, _origin, _origin_slot, _dest, _dest_slot) =
+        let (building, _slot, process, _output, recipes, _sources, _dest, _dest_slot) =
             parse::<
-            (Entity, u64, u64, u64, Fixed, Entity, u64, Entity, u64)
+            (Entity, u64, u64, u64, Fixed, Span<SourceAllocation>, Entity, u64)
         >(args);
         let data = own_building(a, building);
         assert(
@@ -493,10 +494,10 @@ fn post(
         storage_received(a, data.destination, data.destination_slot);
     } else if name == 'ProcessProductsStart' {
         let (
-            building, slot, _process, _output, _recipes, _origin, _origin_slot, _dest, _dest_slot
+            building, slot, _process, _output, _recipes, _sources, _dest, _dest_slot
         ) =
             parse::<
-            (Entity, u64, u64, u64, Fixed, Entity, u64, Entity, u64)
+            (Entity, u64, u64, u64, Fixed, Span<SourceAllocation>, Entity, u64)
         >(args);
         let (downstream, inputs) = parse::<(u128, Span<InventoryItem>)>(snapshot);
         let data = components::get::<Processor>(array![building.into(), slot.into()].span())

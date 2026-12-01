@@ -14,6 +14,9 @@ mod policies;
 mod account;
 mod asteroid_sale;
 mod building;
+mod building_modules;
+mod building_module;
+mod module_installation;
 mod building_type;
 mod celestial;
 mod claim;
@@ -34,6 +37,10 @@ mod exchange;
 mod exchange_type;
 mod extractor;
 mod inventory;
+mod inventory_logistics;
+mod pending_food;
+mod logistics_product;
+mod logistics_approval;
 mod inventory_type;
 mod location;
 mod modifier_type;
@@ -82,6 +89,9 @@ use policies::public::{PublicPolicy, PublicPolicyTrait};
 use account::{Account, AccountTrait};
 use asteroid_sale::AsteroidSale;
 use building::{Building, BuildingTrait};
+use building_modules::BuildingModules;
+use building_module::BuildingModule;
+use module_installation::ModuleInstallation;
 use celestial::{Celestial, CelestialTrait};
 use claim::Claim;
 use prospecting_campaign::ProspectingCampaign;
@@ -98,6 +108,10 @@ use dry_dock::{DryDock, DryDockTrait};
 use exchange::{Exchange, ExchangeTrait};
 use extractor::{Extractor, ExtractorTrait};
 use inventory::{Inventory, InventoryTrait};
+use inventory_logistics::InventoryLogistics;
+use pending_food::PendingFood;
+use logistics_product::LogisticsProduct;
+use logistics_approval::LogisticsApproval;
 use location::{Location, LocationTrait};
 use name::{Name, NameTrait};
 use orbit::{Orbit, OrbitTrait};
@@ -174,4 +188,38 @@ fn set<
 fn resolve(name: felt252, path: Span<felt252>) -> StorageBaseAddress {
     let to_hash: Array<felt252> = array!['component', name, path.hash()];
     return starknet::storage_base_address_from_felt252(to_hash.hash());
+}
+
+// Order, Processor and Extractor leave bit 124 unused in their existing first
+// storage word. Keep the accounting discriminator there without changing Serde
+// fields, event layouts, field offsets or the number of persisted storage slots.
+const INVENTORY_ACCOUNTING_BIT: u128 = 0x10000000000000000000000000000000;
+
+fn inventory_accounting_bit(address_domain: u32, base: StorageBaseAddress, offset: u8) -> u128 {
+    let word = Store::<felt252>::read_at_offset(address_domain, base, offset).unwrap_syscall();
+    let (low, _) = influence::common::packed::split_felt252(word);
+    ((low / INVENTORY_ACCOUNTING_BIT) % 2) * INVENTORY_ACCOUNTING_BIT
+}
+
+fn inventory_accounting_v2(name: felt252, path: Span<felt252>) -> bool {
+    inventory_accounting_bit(STORAGE_STRATEGY, resolve(name, path), 0) != 0
+}
+
+fn mark_inventory_accounting_v2(name: felt252, path: Span<felt252>) {
+    let base = resolve(name, path);
+    if inventory_accounting_bit(STORAGE_STRATEGY, base, 0) == 0 {
+        let word = Store::<felt252>::read(STORAGE_STRATEGY, base).unwrap_syscall();
+        Store::<felt252>::write(STORAGE_STRATEGY, base, word + INVENTORY_ACCOUNTING_BIT.into()).unwrap_syscall();
+        let event = InventoryAccountingMarked { component: name, path };
+        let mut keys = array![selector!("InventoryAccountingMarked")];
+        let mut data = array![];
+        starknet::Event::append_keys_and_data(@event, ref keys, ref data);
+        emit_event_syscall(keys.span(), data.span()).unwrap_syscall();
+    }
+}
+
+#[derive(Copy, Drop, starknet::Event)]
+struct InventoryAccountingMarked {
+    component: felt252,
+    path: Span<felt252>
 }

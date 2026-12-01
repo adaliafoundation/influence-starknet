@@ -6,9 +6,15 @@ const prospectingSystems = Object.fromEntries([
   'ReadProspectingOrigin', 'PreviewProspectingSample', 'BaselineExtractResourceStart', 'Abundance', 'TypeComponent'
 ].map(name => [name, { isSystem: true }]));
 
+const inventorySystems = Object.fromEntries(['ConfigureInventory', 'BeginLogistics', 'EndLogistics', 'PreviewLogistics', 'ReadInventoryConfiguration', 'ReadLogisticsAccounting'].map(name => [name, { isSystem: true }]));
+
+const buildingModuleSystems = Object.fromEntries(['ModuleInstallStart', 'ModuleInstallFinish', 'ModuleInstallCancel', 'ModuleDismantle', 'ReadBuildingModules'].map(name => [name, { isSystem: true }]));
+
 // Config for both local devnets and testnets
 const testnetConfig = {
   ...prospectingSystems,
+  ...inventorySystems,
+  ...buildingModuleSystems,
   Dispatcher: { isDispatcher: true, constructorArgs: { admin: '{CALLER}' } },
   Asteroid: { isContract: true, constructorArgs: {
     name: shortString.encodeShortString('Influence Asteroids'),
@@ -192,6 +198,8 @@ export default {
   sepolia: testnetConfig,
   mainnet: {
     ...prospectingSystems,
+  ...inventorySystems,
+  ...buildingModuleSystems,
     Dispatcher: { isDispatcher: true, constructorArgs: { admin: '{CALLER}' } },
     Asteroid: { isContract: true, constructorArgs: {
       name: shortString.encodeShortString('Influence Asteroids'),

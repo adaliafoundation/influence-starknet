@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod WriteComponent {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use serde::Serde;
@@ -22,7 +25,28 @@ mod WriteComponent {
         // Check the caller is the admin
         assert(context.is_admin(), 'only admin can write');
 
-        if name == 'Building' {
+        if name == 'BuildingModules' {
+            let value = Serde::<components::BuildingModules>::deserialize(ref data).unwrap();
+            components::set::<components::BuildingModules>(path, value);
+        } else if name == 'BuildingModule' {
+            let value = Serde::<components::BuildingModule>::deserialize(ref data).unwrap();
+            components::set::<components::BuildingModule>(path, value);
+        } else if name == 'ModuleInstallation' {
+            let value = Serde::<components::ModuleInstallation>::deserialize(ref data).unwrap();
+            components::set::<components::ModuleInstallation>(path, value);
+        } else if name == 'LogisticsProduct' {
+            let value = Serde::<components::LogisticsProduct>::deserialize(ref data).unwrap();
+            components::set::<components::LogisticsProduct>(path, value);
+        } else if name == 'InventoryLogistics' {
+            let value = Serde::<components::InventoryLogistics>::deserialize(ref data).unwrap();
+            components::set::<components::InventoryLogistics>(path, value);
+        } else if name == 'LogisticsApproval' {
+            let value = Serde::<components::LogisticsApproval>::deserialize(ref data).unwrap();
+            components::set::<components::LogisticsApproval>(path, value);
+        } else if name == 'PendingFood' {
+            let value = Serde::<components::PendingFood>::deserialize(ref data).unwrap();
+            components::set::<components::PendingFood>(path, value);
+        } else if name == 'Building' {
             let comp_data = Serde::<components::Building>::deserialize(ref data).unwrap();
             components::set::<components::Building>(path, comp_data);
         } else if name == 'BuildingType' {

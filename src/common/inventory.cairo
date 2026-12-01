@@ -24,6 +24,8 @@ fn add(ref inventory: Inventory, items: Span<InventoryItem>, mass_eff: Fixed, vo
     let config = InventoryTypeTrait::by_type(inventory.inventory_type);
     _add(ref inventory, items, config);
 
+    if influence::common::logistics::enabled() { return; }
+
     if config.modifiable {
         let modified_mass: u128 = WideMul::wide_mul(config.mass, mass_eff.mag) / ONE.into();
         let modified_volume: u128 = WideMul::wide_mul(config.volume, volume_eff.mag) / ONE.into();
@@ -44,6 +46,7 @@ fn add_unchecked(ref inventory: Inventory, items: Span<InventoryItem>) {
 // Internal add function
 fn _add(ref inventory: Inventory, items: Span<InventoryItem>, config: InventoryType) {
     let has_mask = config.products.len() > 0;
+    if influence::common::logistics::enabled() { validate_items(items); }
     let mut results: Array<InventoryItem> = Default::default();
     let mut lhs = inventory.contents;
     let mut remaining = items;
@@ -87,6 +90,23 @@ fn _add(ref inventory: Inventory, items: Span<InventoryItem>, config: InventoryT
     let (new_mass, new_volume) = totals(items);
     inventory.mass += new_mass;
     inventory.volume += new_volume;
+    assert(inventory.mass <= 1125899906842623 && inventory.volume <= 1125899906842623, 'inventory total exceeded');
+}
+
+fn validate_items(items: Span<InventoryItem>) {
+    let mut index = 0;
+    loop {
+        if index >= items.len() { break; }
+        let item = *items.at(index);
+        assert(item.product > 0 && item.product < 262144 && item.amount <= 4294967295, 'invalid inventory item');
+        let mut next = index + 1;
+        loop {
+            if next >= items.len() { break; }
+            assert(item.product != *items.at(next).product, 'duplicate inventory item');
+            next += 1;
+        };
+        index += 1;
+    };
 }
 
 // Removes a set of items from the inventory
@@ -94,6 +114,7 @@ fn _add(ref inventory: Inventory, items: Span<InventoryItem>, config: InventoryT
 // @param items: the items to remove
 fn remove(ref inventory: Inventory, items: Span<InventoryItem>) {
     inventory.assert_ready();
+    if influence::common::logistics::enabled() { validate_items(items); }
 
     let mut result: Array<InventoryItem> = Default::default();
     let mut lhs = inventory.contents;
