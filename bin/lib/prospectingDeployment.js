@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { hash } from 'starknet';
 import { declareClass } from './declareClass.js';
 import { txOptions } from './dryRun.js';
+import { assertSupportedSierra } from './sierraVersion.js';
 
 export function createProofDeploymentPlan(manifest) {
   if (manifest.version !== 2 || manifest.proof?.circuit !== 'fieldwork-r7-volume150-p10-v1'
@@ -26,6 +27,7 @@ export function prepareProofDeployment(root = process.cwd()) {
   for (const descriptor of [plan.ecip, plan.verifier, plan.bridge]) {
     const file = path.join(root, descriptor.artifact);
     const bytes = fs.readFileSync(file), contract = JSON.parse(bytes);
+    assertSupportedSierra(contract, descriptor.name);
     if (createHash('sha256').update(bytes).digest('hex') !== descriptor.artifactSha256
         || hash.computeContractClassHash(contract) !== descriptor.classHash) {
       throw new Error(`Rebuild/export the proof artifacts: ${descriptor.name} changed`);

@@ -66,7 +66,7 @@ mod AcceptPrepaidAgreement {
         let (target_ast, _) = target.to_position();
         let mut asteroid = EntityTrait::new(entities::ASTEROID, target_ast);
         let empty_policy_path: Array<felt252> = Default::default();
-        let mut policy_path: Span<felt252> = empty_policy_path.span();
+        let mut selected_policy_path: Span<felt252> = empty_policy_path.span();
         let mut requires_auction = false;
         let mut starter_lot_lease = false;
 
@@ -74,7 +74,7 @@ mod AcceptPrepaidAgreement {
             assert(permission == permissions::USE_LOT, 'invalid permission');
 
             // Lot policies are all associated to the asteroid
-            policy_path = policy_path(asteroid, permission);
+            selected_policy_path = policy_path(asteroid, permission);
             controller_crew = components::get::<Control>(asteroid.path()).expect(errors::CONTROL_NOT_FOUND).controller;
 
             // Check that the lot is not already used by the asteroid controller
@@ -213,11 +213,11 @@ mod AcceptPrepaidAgreement {
             // Update unique with new lease permitted crew
             components::set::<Unique>(use_lot_path(target), Unique { unique: permitted.into() });
         } else {
-            policy_path = policy_path(target, permission);
+            selected_policy_path = policy_path(target, permission);
             controller_crew = components::get::<Control>(target.path()).expect(errors::CONTROL_NOT_FOUND).controller;
         }
 
-        let policy_data = components::get::<PrepaidPolicy>(policy_path).expect(errors::PREPAID_POLICY_NOT_FOUND);
+        let policy_data = components::get::<PrepaidPolicy>(selected_policy_path).expect(errors::PREPAID_POLICY_NOT_FOUND);
 
         // Check that the term matches the policy
         assert(term >= policy_data.initial_term, errors::INVALID_AGREEMENT);
@@ -349,10 +349,10 @@ mod tests {
         components::set::<Control>(asteroid.path(), ControlTrait::new(controller_crew));
 
         // Create prepaid policy
-        let mut policy_path: Array<felt252> = Default::default();
-        policy_path.append(asteroid.into());
-        policy_path.append(permissions::USE_LOT.into());
-        components::set::<PrepaidPolicy>(policy_path.span(), PrepaidPolicy {
+        let mut selected_policy_path: Array<felt252> = Default::default();
+        selected_policy_path.append(asteroid.into());
+        selected_policy_path.append(permissions::USE_LOT.into());
+        components::set::<PrepaidPolicy>(selected_policy_path.span(), PrepaidPolicy {
             rate: 4000000,
             initial_term: 2628000,
             notice_period: 2628000
@@ -574,10 +574,10 @@ mod tests {
         components::set::<Unique>(unique_path.span(), Unique { unique: building.into() });
 
         // Create prepaid policy
-        let mut policy_path: Array<felt252> = Default::default();
-        policy_path.append(asteroid.into());
-        policy_path.append(permissions::USE_LOT.into());
-        components::set::<PrepaidPolicy>(policy_path.span(), PrepaidPolicy {
+        let mut selected_policy_path: Array<felt252> = Default::default();
+        selected_policy_path.append(asteroid.into());
+        selected_policy_path.append(permissions::USE_LOT.into());
+        components::set::<PrepaidPolicy>(selected_policy_path.span(), PrepaidPolicy {
             rate: 1000,
             initial_term: 500 * 3600,
             notice_period: 500 * 3600
@@ -633,10 +633,10 @@ mod tests {
         components::set::<Control>(asteroid.path(), ControlTrait::new(controller_crew));
 
         // Create prepaid policy
-        let mut policy_path: Array<felt252> = Default::default();
-        policy_path.append(asteroid.into());
-        policy_path.append(permissions::USE_LOT.into());
-        components::set::<PrepaidPolicy>(policy_path.span(), PrepaidPolicy {
+        let mut selected_policy_path: Array<felt252> = Default::default();
+        selected_policy_path.append(asteroid.into());
+        selected_policy_path.append(permissions::USE_LOT.into());
+        components::set::<PrepaidPolicy>(selected_policy_path.span(), PrepaidPolicy {
             rate: 986301369,
             initial_term: 2628000,
             notice_period: 2628000
@@ -914,10 +914,10 @@ mod tests {
         components::set::<Control>(asteroid.path(), ControlTrait::new(controller_crew));
 
         // Create prepaid policy
-        let mut policy_path: Array<felt252> = Default::default();
-        policy_path.append(asteroid.into());
-        policy_path.append(permissions::USE_LOT.into());
-        components::set::<PrepaidPolicy>(policy_path.span(), PrepaidPolicy {
+        let mut selected_policy_path: Array<felt252> = Default::default();
+        selected_policy_path.append(asteroid.into());
+        selected_policy_path.append(permissions::USE_LOT.into());
+        components::set::<PrepaidPolicy>(selected_policy_path.span(), PrepaidPolicy {
             rate: 1000,
             initial_term: 3600,
             notice_period: 3600

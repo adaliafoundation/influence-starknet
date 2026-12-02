@@ -3,6 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { hash } from 'starknet';
 import configuration from '../influence.config.js';
+import { assertSupportedSierra } from './lib/sierraVersion.js';
 
 const directory = 'target/building-modules';
 fs.mkdirSync(directory, { recursive: true });
@@ -17,6 +18,7 @@ for (const name of names) {
   const artifact = `target/dev/contract_${name}.contract_class.json`;
   const bytes = fs.readFileSync(artifact);
   const contract = JSON.parse(bytes);
+  assertSupportedSierra(contract, name);
   const abi = path.join(directory, `${name}.json`);
   fs.writeFileSync(abi, `${JSON.stringify(contract.abi, null, 2)}\n`);
   contracts[name] = {

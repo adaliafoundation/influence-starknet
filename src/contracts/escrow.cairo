@@ -547,7 +547,7 @@ mod tests {
 
     #[test]
     #[available_gas(5000000)]
-    #[should_panic(expected: ('CONTRACT_NOT_DEPLOYED', ))]
+    #[should_panic(expected: ('CONTRACT_NOT_DEPLOYED', 'ENTRYPOINT_FAILED'))]
     fn test_validate_contract_no_exist() {
         let (erc20_address, _, withdraw_hook, mut deposit_hook) = default_setup();
         let erc20 = IERC20Dispatcher { contract_address: erc20_address };

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { hash } from 'starknet';
+import { assertSupportedSierra } from './lib/sierraVersion.js';
 
 const root = process.cwd();
 const source = fs.readFileSync(path.join(root, 'src/common/logistics.cairo'), 'utf8');
@@ -20,6 +21,7 @@ for (const name of names) {
   const artifact = `target/dev/contract_${name}.contract_class.json`;
   const bytes = fs.readFileSync(path.join(root, artifact));
   const contract = JSON.parse(bytes);
+  assertSupportedSierra(contract, name);
   const abi = `target/inventory/${name}.json`;
   fs.writeFileSync(path.join(root, abi), `${JSON.stringify(contract.abi, null, 2)}\n`);
   contracts[name] = { artifact, abi, artifactSha256: createHash('sha256').update(bytes).digest('hex'),

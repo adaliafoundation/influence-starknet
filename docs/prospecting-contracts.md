@@ -4,8 +4,8 @@ Implementation checkpoint: 2026-11-12. No deployment or activation has been perf
 
 ## Scope and dependencies
 
-The game remains on Cairo/Scarb 2.7.0. `proofs/fieldwork` is a separate Cairo 2.16.1
-package using Garaga 1.1.0. One padded Groth16 circuit supports every campaign
+The game and `proofs/fieldwork` use Cairo/Scarb 2.22.0 (Sierra 1.10.0), with
+Garaga 1.1.0 retained for the proof packages. One padded Groth16 circuit supports every campaign
 length from 1–10. Its immutable transcript adapter takes one verifier address,
 checks the real-length Poseidon2 digest, and delegates to that shared verifier.
 The game pins the adapter address when a prospecting campaign starts. Production trusted setup and key
@@ -169,9 +169,9 @@ it. Baseline starts can participate in the normal extraction mission observation
 
 ## Local build, tests and artifacts
 
-Main game: `scarb build`, `scarb test`, and `npm run test-prospecting` (Scarb 2.7.0).
+Main game: `scarb build`, `scarb test`, and `npm run test-prospecting` (Scarb 2.22.0).
 The proof package owns pinned Circom 2.2.0/snarkjs 0.7.6 dependencies and separate
-Scarb 2.16.1 packages for ECIP, Groth16 and the adapter. Install its npm dependencies
+Scarb 2.22.0 packages for ECIP, Groth16 and the adapter. Install its npm dependencies
 with `npm --prefix proofs/fieldwork ci`. See `proofs/fieldwork/README.md` for compiler
 selection, explicit disposable setup and asset publication. The normal build reuses
 existing keys and refuses a changed R1CS. `generate-poseidon2.py` retains the pinned

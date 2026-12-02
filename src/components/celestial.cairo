@@ -1,6 +1,6 @@
 use array::{ArrayTrait, Span, SpanTrait};
 use core::starknet::SyscallResultTrait;
-use integer::{u128_safe_divmod, u128_as_non_zero};
+use integer::{u128_safe_divmod};
 use option::OptionTrait;
 use result::ResultTrait;
 use starknet::SyscallResult;
@@ -261,7 +261,7 @@ impl StoreCelestial of Store<Celestial> {
 #[cfg(test)]
 mod tests {
     use array::{ArrayTrait, Span, SpanTrait};
-    use integer::{u128_safe_divmod, u128_as_non_zero};
+    use integer::{u128_safe_divmod};
     use option::OptionTrait;
     use result::ResultTrait;
     use starknet::{SyscallResult, SyscallResultTrait, Store, StorageBaseAddress, storage_base_address_const};

@@ -439,7 +439,7 @@ mod tests {
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use traits::{Into, TryInto};
-    use integer::{u128_safe_divmod, u128_as_non_zero};
+    use integer::{u128_safe_divmod};
 
     use influence::{config, components};
     use influence::components::crewmate::{classes, crewmate_traits, titles};

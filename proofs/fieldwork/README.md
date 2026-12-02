@@ -9,7 +9,7 @@ Record schemas, game rules and claim quantities/rates are unchanged.
 ## Build
 
 Use Node 22 and install pinned dependencies with `npm --prefix proofs/fieldwork ci`.
-Set `SCARB_2_16_BIN` to Scarb 2.16.1; the main game continues to use Scarb 2.7.0.
+Use Scarb 2.22.0 for both the game and proof packages (Sierra 1.10.0). Put its `bin` directory on `PATH`; `SCARB_BIN` can select that same executable for the proof builder. The old `SCARB_2_16_BIN` setting is no longer used.
 
 The initial **disposable development setup** additionally requires Garaga CLI 1.1.0
 (`GARAGA_BIN`) and a development powers-of-tau file (`PROSPECTING_PTAU`):

@@ -153,7 +153,7 @@ mod tests {
             InventoryItem { product: 2, amount: 4 },
             InventoryItem { product: 3, amount: 3 }
         ].span();
-        let actual = inputs(inputs, FixedTrait::new(45097156608, false)); // 10.5
+        let actual = super::helpers::inputs(inputs, FixedTrait::new(45097156608, false)); // 10.5
 
         assert(*actual.at(0).amount == 32, 'incorrect amount');
         assert(*actual.at(1).amount == 42, 'incorrect amount');
@@ -170,7 +170,7 @@ mod tests {
         ].span();
 
         let secondary_mod = FixedTrait::new(6442450944, false); // 1.5
-        let actual = outputs(outputs, 2, FixedTrait::new(45097156608, false), secondary_mod); // 10.5
+        let actual = super::helpers::outputs(outputs, 2, FixedTrait::new(45097156608, false), secondary_mod); // 10.5
 
         assert(*actual.at(0).amount == 23, 'incorrect amount');
         assert(*actual.at(1).amount == 42, 'incorrect amount');
@@ -188,7 +188,7 @@ mod tests {
         ].span();
 
         let secondary_mod = FixedTrait::new(6442450944, false); // 1.5
-        let _actual = outputs(outputs, 4, FixedTrait::new(45097156608, false), secondary_mod); // 10.5
+        let _actual = super::helpers::outputs(outputs, 4, FixedTrait::new(45097156608, false), secondary_mod); // 10.5
     }
 
     #[test]

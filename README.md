@@ -1,5 +1,9 @@
 # influence-starknet
 
+## Compiler
+
+Use Scarb 2.22.0 (Sierra 1.10.0) for game and proof builds. See [the compiler migration notes](docs/compiler-toolchain.md) for dependency and deployment details.
+
 ## License
 This project is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
 Commercial use is not permitted without a separate license from Unstoppable Games, Inc.

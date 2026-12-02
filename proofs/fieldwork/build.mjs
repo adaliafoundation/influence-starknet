@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as snarkjs from 'snarkjs';
+import { hash } from 'starknet';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const directory = resolve(root, 'target/proof');
@@ -11,14 +12,14 @@ const base = resolve(directory, 'campaign');
 const setup = process.argv.includes('--setup-development');
 const outputIndex = process.argv.indexOf('--output');
 const output = outputIndex < 0 ? null : resolve(process.argv[outputIndex + 1]);
-const scarb = process.env.SCARB_2_16_BIN || 'scarb';
+const scarb = process.env.SCARB_BIN || 'scarb';
 const run = (program, args, cwd = root) => execFileSync(program, args, { cwd, stdio: 'inherit' });
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = async file => JSON.parse(await readFile(file, 'utf8'));
 const writeJSON = (file, value) => writeFile(file, JSON.stringify(value, null, 2) + '\n');
 
-if (!execFileSync(scarb, ['--version'], { encoding: 'utf8' }).startsWith('scarb 2.16.1')) {
-  throw new Error('Set SCARB_2_16_BIN to Scarb 2.16.1; the game uses a separate compiler.');
+if (!execFileSync(scarb, ['--version'], { encoding: 'utf8' }).startsWith('scarb 2.22.0')) {
+  throw new Error('Use Scarb 2.22.0 (Sierra 1.10.0) for both game and proof contracts. Set SCARB_BIN or update PATH.');
 }
 await mkdir(directory, { recursive: true });
 run(resolve(root, 'node_modules/.bin/circom2'), [
@@ -47,7 +48,16 @@ if (setup) {
   const vk = await snarkjs.zKey.exportVerificationKey(`${base}.zkey`);
   if (JSON.stringify(vk) !== JSON.stringify(await json(`${base}.vk.json`))) throw new Error('Proving and verification keys differ.');
 }
-for (const manifest of ['ecip/Scarb.toml', 'groth16/Scarb.toml', 'Scarb.toml']) {
+run(scarb, ['--manifest-path', resolve(root, 'ecip/Scarb.toml'), 'build']);
+const ecip = await json(resolve(root, 'ecip/target/dev/universal_ecip_UniversalECIP.contract_class.json'));
+const ecipClassHash = hash.computeContractClassHash(ecip);
+const verifierSource = resolve(root, 'groth16/src/groth16_verifier.cairo');
+const verifierCode = await readFile(verifierSource, 'utf8');
+const ecipConstant = /const ECIP_OPS_CLASS_HASH: felt252\s*=\s*0x[0-9a-fA-F]+;/g;
+if ([...verifierCode.matchAll(ecipConstant)].length !== 1) throw new Error('Expected one generated ECIP class-hash constant');
+// The verifier library-calls this class; recompilation changes its hash even with the same key.
+await writeFile(verifierSource, verifierCode.replace(ecipConstant, `const ECIP_OPS_CLASS_HASH: felt252 =\n        ${ecipClassHash};`));
+for (const manifest of ['groth16/Scarb.toml', 'Scarb.toml']) {
   run(scarb, ['--manifest-path', resolve(root, manifest), 'build']);
 }
 const manifest = {

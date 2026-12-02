@@ -1,6 +1,6 @@
 use array::ArrayTrait;
 use cmp::min;
-use integer::{u256_safe_div_rem, u256_as_non_zero};
+use integer::{u256_safe_div_rem};
 use option::OptionTrait;
 use traits::{Into, TryInto};
 use zeroable::Zeroable;
