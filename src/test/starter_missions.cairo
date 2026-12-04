@@ -195,8 +195,9 @@ fn process(a: Assignment, building: Entity, warehouse: Entity, id: u64) -> u64 {
             id,
             output.product,
             FixedTrait::ONE(),
-            warehouse,
-            2_u64,
+            array![influence::common::source_allocations::SourceAllocation {
+                inventory: warehouse, slot: 2, items: influence::systems::production::helpers::inputs(cfg.inputs, FixedTrait::ONE())
+            }].span(),
             warehouse,
             2_u64
         )
@@ -675,8 +676,9 @@ fn starter_missions_fractional_biological_batch_rejected() {
             processes::SOYBEAN_GROWING,
             product_types::SOYBEANS,
             FixedTrait::new(2147483648, false),
-            warehouse,
-            2_u64,
+            array![influence::common::source_allocations::SourceAllocation {
+                inventory: warehouse, slot: 2, items: influence::systems::production::helpers::inputs(cfg.inputs, FixedTrait::new(2147483648, false))
+            }].span(),
             warehouse,
             2_u64
         )
@@ -727,6 +729,25 @@ fn starter_missions_each_sample_must_meet_threshold() {
     let state = missions::state(a, 0);
     influence::systems::missions::starter::record_sample(a, 999999);
     assert(missions::state(a, 0) == state, 'counter did not saturate');
+}
+
+#[test]
+#[available_gas(100000000)]
+fn starter_missions_prospecting_requires_one_completed_thousand_tonne_claim() {
+    let (a, _) = setup();
+    influence::systems::missions::starter::record_sample(a, 500000);
+    influence::systems::missions::starter::record_sample(a, 500000);
+    config::set('PROSPECTING_ENABLED', 1);
+    influence::systems::missions::starter::record_sample(a, 1000000);
+    assert(!influence::systems::missions::starter::earned(a, 1), 'legacy sample counted');
+    influence::systems::missions::starter::record_prospecting(a, 999999);
+    assert(!influence::systems::missions::starter::earned(a, 1), 'undersized claim counted');
+    influence::systems::missions::starter::record_prospecting(a, 1000000);
+    assert(influence::systems::missions::starter::earned(a, 1), 'single claim did not count');
+    let state = missions::state(a, 0);
+    assert((state.try_into().unwrap() / 256_u128) % 4 == 1, 'legacy counter reused');
+    influence::systems::missions::starter::record_prospecting(a, 2000000);
+    assert(missions::state(a, 0) == state, 'completed mission changed');
 }
 
 #[test]
@@ -786,8 +807,9 @@ fn starter_missions_unwrapped_restart_cannot_reuse_evidence() {
             processes::WATER_VACUUM_EVAPORATION_DESALINATION,
             product_types::DEIONIZED_WATER,
             FixedTrait::ONE(),
-            warehouse,
-            2_u64,
+            array![influence::common::source_allocations::SourceAllocation {
+                inventory: warehouse, slot: 2, items: influence::systems::production::helpers::inputs(cfg.inputs, FixedTrait::ONE())
+            }].span(),
             warehouse,
             2_u64
         )
@@ -806,8 +828,7 @@ fn starter_missions_unwrapped_restart_cannot_reuse_evidence() {
         processes::WATER_VACUUM_EVAPORATION_DESALINATION,
         product_types::DEIONIZED_WATER,
         FixedTrait::ONE(),
-        warehouse,
-        2,
+        mocks::process_source(warehouse, 2, processes::WATER_VACUUM_EVAPORATION_DESALINATION, FixedTrait::ONE()),
         warehouse,
         2,
         a.subject,
@@ -1137,8 +1158,9 @@ fn starter_missions_recipe_change_preserves_pending_run() {
             id,
             product_types::DEIONIZED_WATER,
             FixedTrait::ONE(),
-            warehouse,
-            2_u64,
+            array![influence::common::source_allocations::SourceAllocation {
+                inventory: warehouse, slot: 2, items: influence::systems::production::helpers::inputs(cfg.inputs, FixedTrait::ONE())
+            }].span(),
             warehouse,
             2_u64
         )

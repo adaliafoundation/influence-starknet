@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod DockShip {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::ArrayTrait;
     use cmp::{max, min};
     use option::OptionTrait;
@@ -56,6 +59,14 @@ mod DockShip {
         assert(ship_lot == 0, errors::NOT_IN_ORBIT);
 
         let ship_config = ShipTypeTrait::by_type(ship_data.ship_type);
+        if influence::common::logistics::enabled() {
+            for slot in array![ship_config.propellant_slot, ship_config.cargo_slot] {
+                let path = array![ship.into(), slot.into()].span();
+                if let Option::Some(inventory) = components::get::<Inventory>(path) {
+                    influence::common::logistics::assert_flight_ready(path, inventory, caller_crew, context.now);
+                }
+            };
+        }
         let mut ground_time = 0;
 
         if target.label == entities::LOT {
@@ -78,9 +89,10 @@ mod DockShip {
             );
 
             let mut dock_data = components::get::<Dock>(target.path()).expect(errors::DOCK_NOT_FOUND);
-            let dock_config = DockTypeTrait::by_type(dock_data.dock_type);
+            let mut dock_config = DockTypeTrait::by_type(dock_data.dock_type);
+            dock_config.cap = influence::common::building_modules::civic_capacity(target, dock_config.cap);
             let eff_docked_ships = dock_data.docked_ships - min(dock_data.docked_ships, dock_config.cap / 2);
-            let var_time = (eff_docked_ships * 720) / config::get('TIME_ACCELERATION').try_into().unwrap();
+            let var_time = (eff_docked_ships * 720 / influence::common::building_modules::congestion_divisor(target)) / config::get('TIME_ACCELERATION').try_into().unwrap();
             ground_time = max(context.now, dock_data.ready_at) - context.now + var_time;
 
             // Update dock data
@@ -130,6 +142,8 @@ mod DockShip {
             // Remove required propellant from propellant inventory
             let mut prop_to_remove: Array<InventoryItem> = Default::default();
             prop_to_remove.append(InventoryItemTrait::new(product_types::HYDROGEN_PROPELLANT, req_propellant.into()));
+            travel_time += influence::common::logistics::outgoing(prop_path.span(), prop_inventory,
+                prop_to_remove.span(), caller_crew, context.now);
             inventory::remove(ref prop_inventory, prop_to_remove.span());
             components::set::<Inventory>(prop_path.span(), prop_inventory);
         } else {

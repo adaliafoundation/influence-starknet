@@ -1,7 +1,20 @@
 import { shortString } from 'starknet';
 
+const prospectingSystems = Object.fromEntries([
+  'ConfigureProspecting', 'ProspectingStart', 'ProspectingSample', 'ProspectingFinalize',
+  'ProspectingAbandon', 'ReadProspectingCampaign', 'ReadProspectingSample', 'ReadProspectingRandomness',
+  'ReadProspectingOrigin', 'PreviewProspectingSample', 'BaselineExtractResourceStart', 'Abundance', 'TypeComponent'
+].map(name => [name, { isSystem: true }]));
+
+const inventorySystems = Object.fromEntries(['ConfigureInventory', 'BeginLogistics', 'EndLogistics', 'PreviewLogistics', 'ReadInventoryConfiguration', 'ReadLogisticsAccounting'].map(name => [name, { isSystem: true }]));
+
+const buildingModuleSystems = Object.fromEntries(['ModuleInstallStart', 'ModuleInstallFinish', 'ModuleInstallCancel', 'ModuleDismantle', 'ReadBuildingModules'].map(name => [name, { isSystem: true }]));
+
 // Config for both local devnets and testnets
 const testnetConfig = {
+  ...prospectingSystems,
+  ...inventorySystems,
+  ...buildingModuleSystems,
   Dispatcher: { isDispatcher: true, constructorArgs: { admin: '{CALLER}' } },
   Asteroid: { isContract: true, constructorArgs: {
     name: shortString.encodeShortString('Influence Asteroids'),
@@ -25,7 +38,7 @@ const testnetConfig = {
     symbol: shortString.encodeShortString('INFSHP'),
     admin: '{CALLER}'
   }},
-  Sway: { isContract: true, constructorArgs: {
+  Sway: { isContract: true, skipUpdateAll: true, constructorArgs: {
     name: shortString.encodeShortString('Standard Weighted Adalian Yield'),
     symbol: shortString.encodeShortString('SWAY'),
     decimals: 6n,
@@ -184,6 +197,9 @@ export default {
   testnet: testnetConfig,
   sepolia: testnetConfig,
   mainnet: {
+    ...prospectingSystems,
+  ...inventorySystems,
+  ...buildingModuleSystems,
     Dispatcher: { isDispatcher: true, constructorArgs: { admin: '{CALLER}' } },
     Asteroid: { isContract: true, constructorArgs: {
       name: shortString.encodeShortString('Influence Asteroids'),

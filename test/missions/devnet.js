@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import net from 'node:net';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -7,6 +8,11 @@ import { Account, RpcProvider, hash, config } from 'starknet';
 export const call = (contractAddress, entrypoint, calldata = []) => ({ contractAddress, entrypoint, calldata: calldata.map(String) });
 
 export async function startDevnet(t, port) {
+  await new Promise((resolve, reject) => {
+    const probe = net.connect(port, '127.0.0.1');
+    probe.once('connect', () => { probe.destroy(); reject(new Error(`Port ${port} is occupied; refusing to touch another chain`)); });
+    probe.once('error', error => error.code === 'ECONNREFUSED' ? resolve() : reject(error));
+  });
   config.set('logLevel', 'FATAL');
   const node = spawn(process.env.STARKNET_DEVNET_BIN || 'starknet-devnet', [
     '--port', String(port), '--seed', '12345', '--initial-balance', '10000000000000000000000000'

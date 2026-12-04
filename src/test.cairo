@@ -15,3 +15,12 @@ mod ship_eviction;
 
 mod mission_observer;
 mod colonization_missions;
+
+mod prospecting;
+
+mod inventory_v2;
+
+mod building_modules;
+mod module_config;
+
+mod feature_interactions;

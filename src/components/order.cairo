@@ -84,6 +84,7 @@ impl StoreOrder of Store<Order> {
         pack_u128(ref packed, packed::EXP2_36, packed::EXP2_36, value.valid_time.into());
         pack_u128(ref packed, packed::EXP2_72, packed::EXP2_16, value.maker_fee.into());
 
+        packed += influence::components::inventory_accounting_bit(address_domain, base, offset);
         return Store::<u128>::write_at_offset(address_domain, base, offset, packed);
     }
 

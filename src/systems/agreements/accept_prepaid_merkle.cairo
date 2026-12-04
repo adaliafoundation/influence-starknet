@@ -63,13 +63,13 @@ mod AcceptPrepaidMerkleAgreement {
         let (target_ast, _) = target.to_position();
         let mut asteroid = EntityTrait::new(entities::ASTEROID, target_ast);
         let empty_policy_path: Array<felt252> = Default::default();
-        let mut policy_path: Span<felt252> = empty_policy_path.span();
+        let mut selected_policy_path: Span<felt252> = empty_policy_path.span();
 
         if target.label == entities::LOT {
             assert(permission == permissions::USE_LOT, 'invalid permission');
 
             // Lot policies are all associated to the asteroid
-            policy_path = policy_path(asteroid, permission);
+            selected_policy_path = policy_path(asteroid, permission);
             controller_crew = components::get::<Control>(asteroid.path()).expect(errors::CONTROL_NOT_FOUND).controller;
 
             // Check that the lot is not already used by the asteroid controller
@@ -198,11 +198,11 @@ mod AcceptPrepaidMerkleAgreement {
             // Update unique with new lease permitted crew
             components::set::<Unique>(use_lot_path(target), Unique { unique: permitted.into() });
         } else {
-            policy_path = policy_path(target, permission);
+            selected_policy_path = policy_path(target, permission);
             controller_crew = components::get::<Control>(target.path()).expect(errors::CONTROL_NOT_FOUND).controller;
         }
 
-        let policy_data = components::get::<PrepaidMerklePolicy>(policy_path)
+        let policy_data = components::get::<PrepaidMerklePolicy>(selected_policy_path)
             .expect(errors::PREPAID_MERKLE_POLICY_NOT_FOUND);
 
         // Verify Merkle proof

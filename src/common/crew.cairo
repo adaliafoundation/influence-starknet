@@ -180,8 +180,11 @@ impl CrewDetailsImpl of CrewDetailsTrait {
 
     fn station_bonus(ref self: CrewDetails) -> Fixed {
         if self._station_bonus == FixedTrait::ZERO() {
-            let (_, station_data) = self.station();
-            self._station_bonus = _from_station(station_data);
+            let (station, station_data) = self.station();
+            let original = StationTypeTrait::by_type(station_data.station_type);
+            let cap = influence::common::building_modules::civic_capacity(station, original.cap);
+            let soft_cap = influence::common::building_modules::crowding_threshold(station, cap);
+            self._station_bonus = _from_station_with_limits(station_data, cap, soft_cap);
         }
 
         return self._station_bonus;
@@ -214,7 +217,8 @@ impl CrewDetailsImpl of CrewDetailsTrait {
     fn current_food(ref self: CrewDetails, now: u64) -> u64 {
         if self._current_food == 0 {
             let start_time: u64 = config::get('LAUNCH_TIME').try_into().unwrap();
-            let time_since_fed = int_max(now, start_time) - int_max(self.component.last_fed, start_time);
+            let last_fed = influence::common::food_resupply::effective_last_fed(self.entity, self.component.last_fed, now);
+            let time_since_fed = int_max(now, start_time) - int_max(last_fed, start_time);
             self._current_food = _current_food(time_since_fed, self.consume_mod());
         }
 
@@ -323,14 +327,17 @@ fn _to_department(title: u64) -> (felt252, u64) {
 // Computes the relative efficiency of a station based on its population cap
 fn _from_station(station: Station) -> Fixed {
     let config = StationTypeTrait::by_type(station.station_type);
-    let soft_cap = config.cap / 2;
+    _from_station_with_limits(station, config.cap, config.cap / 2)
+}
 
-    if station.population > config.cap {
+fn _from_station_with_limits(station: Station, cap: u64, soft_cap: u64) -> Fixed {
+    let config = StationTypeTrait::by_type(station.station_type);
+    if station.population >= cap {
         return FixedTrait::ONE();
     } else if station.population > soft_cap {
         let efficiency_drop = config.efficiency - FixedTrait::ONE();
         let pop_fraction = FixedTrait::new_unscaled(station.population - soft_cap, false) /
-            FixedTrait::new_unscaled(soft_cap, false);
+            FixedTrait::new_unscaled(cap - soft_cap, false);
 
         return config.efficiency - efficiency_drop * pop_fraction;
     }
@@ -432,7 +439,7 @@ mod tests {
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use traits::{Into, TryInto};
-    use integer::{u128_safe_divmod, u128_as_non_zero};
+    use integer::{u128_safe_divmod};
 
     use influence::{config, components};
     use influence::components::crewmate::{classes, crewmate_traits, titles};

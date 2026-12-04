@@ -20,3 +20,16 @@ mod mission_eligibility;
 mod lot_access;
 
 mod mission_evidence;
+
+mod abundance;
+mod mining_rate;
+mod extractor_slots;
+mod prospecting;
+mod extraction;
+
+mod logistics;
+
+mod food_resupply;
+
+mod building_modules;
+mod source_allocations;

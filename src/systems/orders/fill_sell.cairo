@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod FillSellOrder {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -8,7 +11,7 @@ mod FillSellOrder {
     use cubit::f64::{Fixed, FixedTrait, ONE};
 
     use influence::{components, config, contracts};
-    use influence::common::{crew::CrewDetailsTrait, inventory, math::RoundedDivTrait, position};
+    use influence::common::{logistics, crew::CrewDetailsTrait, inventory, math::RoundedDivTrait, position};
     use influence::components::{BuildingTypeTrait, Celestial, Control, Crew, CrewTrait, Exchange, Location,
         LocationTrait, Inventory, Ship, ShipTrait,
         building::{statuses as building_statuses, Building, BuildingTrait},
@@ -114,6 +117,9 @@ mod FillSellOrder {
         }
 
         caller_crew.assert_can(destination, permissions::ADD_PRODUCTS);
+        let (dest_ast, dest_lot) = destination.to_position();
+        let (exchange_ast, exchange_lot) = exchange.to_position();
+        assert(dest_ast == exchange_ast, errors::DIFFERENT_ASTEROIDS);
 
         // Collect crew modifiers and calculate fees
         let taker_eff = crew_details.bonus(modifier_types::MARKETPLACE_FEE_REDUCTION, context.now);
@@ -158,17 +164,16 @@ mod FillSellOrder {
         let mut origin_data = components::get::<Inventory>(origin_path.span()).expect(errors::INVENTORY_NOT_FOUND);
         let mut products: Array<InventoryItem> = Default::default();
         products.append(product_item);
-        inventory::unreserve(ref origin_data, products.span());
+        if logistics::is_order_v2(order_path) { logistics::release_escrow(origin_path.span(), products.span()); }
+        else { inventory::unreserve(ref origin_data, products.span()); }
         components::set::<Inventory>(origin_path.span(), origin_data);
 
         // Calculate surface transfer time for valid at
-        let (dest_ast, dest_lot) = destination.to_position();
         let hopper_eff = crew_details.bonus(modifier_types::HOPPER_TRANSPORT_TIME, context.now);
         let dist_eff = crew_details.bonus(modifier_types::FREE_TRANSPORT_DISTANCE, context.now);
         let ast = components::get::<Celestial>(EntityTrait::new(entities::ASTEROID, dest_ast).path())
             .expect(errors::CELESTIAL_NOT_FOUND);
 
-        let (_exchange_ast, exchange_lot) = exchange.to_position();
         let exchange_to_dest = position::hopper_travel_time(exchange_lot, dest_lot, ast.radius, hopper_eff, dist_eff);
 
         // Resreve destination inventory space and create delivery
@@ -179,17 +184,23 @@ mod FillSellOrder {
         let mut dest_data = components::get::<Inventory>(destination_path.span()).expect(errors::INVENTORY_NOT_FOUND);
         let mass_eff = crew_details.bonus(modifier_types::INVENTORY_MASS_CAPACITY, context.now);
         let volume_eff = crew_details.bonus(modifier_types::INVENTORY_VOLUME_CAPACITY, context.now);
-        inventory::reserve(ref dest_data, products.span(), mass_eff, volume_eff);
+        let delivery = EntityTrait::new(entities::DELIVERY, next_id('Delivery'));
+        let handling = if logistics::enabled() {
+            logistics::incoming(destination, destination_slot,
+                dest_data, products.span(), logistics::context(caller_crew, context.now))
+        } else {
+            inventory::reserve(ref dest_data, products.span(), mass_eff, volume_eff);
+            0
+        };
         components::set::<Inventory>(destination_path.span(), dest_data);
 
-        let delivery = EntityTrait::new(entities::DELIVERY, next_id('Delivery'));
         components::set::<Delivery>(delivery.path(), Delivery {
             status: delivery_statuses::SENT,
             origin: exchange,
             origin_slot: 0,
             dest: destination,
             dest_slot: destination_slot,
-            finish_time: context.now + exchange_to_dest,
+            finish_time: context.now + exchange_to_dest + handling,
             contents: products.span()
         });
 
@@ -218,7 +229,7 @@ mod FillSellOrder {
             dest: destination,
             dest_slot: destination_slot,
             delivery: delivery,
-            finish_time: context.now + exchange_to_dest,
+            finish_time: context.now + exchange_to_dest + handling,
             caller_crew: caller_crew,
             caller: context.caller
         });

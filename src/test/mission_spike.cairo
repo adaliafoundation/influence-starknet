@@ -321,8 +321,7 @@ use influence::systems::production::{ExtractResourceStart, ExtractResourceFinish
             process: process_types::AMMONIA_CATALYTIC_CRACKING,
             target_output: product_types::HYDROGEN,
             recipes: FixedTrait::new_unscaled(1000, false),
-            origin: warehouse,
-            origin_slot: 2,
+            sources: mocks::process_source(warehouse, 2, process_types::AMMONIA_CATALYTIC_CRACKING, FixedTrait::new_unscaled(1000, false)),
             destination: warehouse,
             destination_slot: 2,
             caller_crew: crew,
@@ -373,7 +372,7 @@ use influence::systems::production::{ExtractResourceStart, ExtractResourceFinish
         components::set::<Control>(warehouse.path(), ControlTrait::new(other));
         let mut restart = ProcessProductsStart::contract_state_for_testing();
         ProcessProductsStart::run(ref restart, refinery, 1, process_types::AMMONIA_CATALYTIC_CRACKING,
-            product_types::HYDROGEN, FixedTrait::new_unscaled(1000, false), warehouse, 2, warehouse, 2, other, mocks::context('OTHER'));
+            product_types::HYDROGEN, FixedTrait::new_unscaled(1000, false), mocks::process_source(warehouse, 2, process_types::AMMONIA_CATALYTIC_CRACKING, FixedTrait::new_unscaled(1000, false)), warehouse, 2, other, mocks::context('OTHER'));
         let replacement = components::get::<Processor>(processor_path).unwrap();
         assert(replacement.finish_time > original_finish, 'process finish reused');
         assert(replacement.running_process == process_types::AMMONIA_CATALYTIC_CRACKING, 'different recipe');

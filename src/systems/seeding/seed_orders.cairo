@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod SeedOrders {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -40,6 +43,7 @@ mod SeedOrders {
     #[event]
     #[derive(Copy, Drop, starknet::Event)]
     enum Event {
+        InventoryAccountingMarked: influence::components::InventoryAccountingMarked,
         SellOrderCreated: SellOrderCreated
     }
 
@@ -99,7 +103,9 @@ mod SeedOrders {
 
             let mut products: Array<InventoryItem> = Default::default();
             products.append(InventoryItem { product: product, amount: actual_amount });
-            inventory::reserve_unchecked(ref inventory_data, products.span());
+            if influence::common::logistics::enabled() {
+                influence::common::logistics::add_escrow(inv_path.span(), products.span());
+            } else { inventory::reserve_unchecked(ref inventory_data, products.span()); }
             components::set::<Inventory>(inv_path.span(), inventory_data);
 
             iter += 1;
@@ -141,6 +147,7 @@ mod SeedOrders {
                 maker_fee: 0
             };
 
+            influence::common::logistics::mark_order(order_path);
             components::set::<Order>(order_path, order_data);
 
             // Update the exchange

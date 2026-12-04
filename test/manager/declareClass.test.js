@@ -12,6 +12,7 @@ const fixture = () => {
     contractName: 'Example',
     classHash: '0x123',
     contracts: {
+      sierra: () => ({ sierra_program: [1, 10, 0] }),
       declare: async () => {
         calls.declarations += 1;
         return { transaction_hash: '0x456' };

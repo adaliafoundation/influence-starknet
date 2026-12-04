@@ -1,6 +1,9 @@
 
 #[starknet::contract]
 mod UndockShip {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::ArrayTrait;
     use cmp::max;
     use option::OptionTrait;
@@ -72,6 +75,9 @@ mod UndockShip {
             // Make sure crew is piloting the ship
             assert(ship_crew_details.asteroid_id() == asteroid_id, errors::DIFFERENT_ASTEROIDS);
 
+            influence::common::logistics::assert_flight_ready(prop_path.span(), prop_inventory, caller_crew, context.now);
+            influence::common::logistics::assert_flight_ready(cargo_path.span(), cargo_inventory, caller_crew, context.now);
+
             // Check that the ship has no inventory reservations
             assert(prop_inventory.reserved_mass + prop_inventory.reserved_volume == 0, errors::DELIVERY_IN_PROGRESS);
             assert(cargo_inventory.reserved_mass + cargo_inventory.reserved_volume == 0, errors::DELIVERY_IN_PROGRESS);
@@ -115,7 +121,7 @@ mod UndockShip {
             let mut dock_data = components::get::<Dock>(ship_location.path()).expect(errors::DOCK_NOT_FOUND);
 
             // Queue ground operations
-            let var_time = (dock_data.docked_ships * 720) / config::get('TIME_ACCELERATION').try_into().unwrap();
+            let var_time = (dock_data.docked_ships * 720 / influence::common::building_modules::congestion_divisor(ship_location)) / config::get('TIME_ACCELERATION').try_into().unwrap();
             ground_time = max(context.now, dock_data.ready_at) - context.now + var_time;
 
             dock_data.docked_ships -= 1;

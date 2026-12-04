@@ -18,6 +18,7 @@ mod statuses {
     const PACKAGED: u64 = 3; // packaged at origin, can be cancelled by origin controller
     const ON_HOLD: u64 = 1; // on-hold at destination (requires system to complete, ex. processor)
     const SENT: u64 = 4; // sent to destination, can be completed by anyone
+    const RETURNING: u64 = 5; // cancelled sent delivery travelling back to origin
     const COMPLETE: u64 = 2; // complete at destination
 }
 

@@ -4,6 +4,9 @@ use starknet::ContractAddress;
 // cancellation of the order (in case the depositor is trying to withdraw their funds)
 #[starknet::contract]
 mod FillBuyOrder {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -12,7 +15,7 @@ mod FillBuyOrder {
     use cubit::f64::{Fixed, FixedTrait, ONE};
 
     use influence::{components, config, contracts};
-    use influence::common::{crew::CrewDetailsTrait, inventory, position};
+    use influence::common::{logistics, crew::CrewDetailsTrait, inventory, position};
     use influence::components::{Building, BuildingTrait, Celestial, Control, Crew, CrewTrait, Exchange, Location,
         LocationTrait, Inventory, Ship, ShipTrait,
         modifier_type::types as modifier_types,
@@ -150,7 +153,8 @@ mod FillBuyOrder {
 
             let mut products: Array<InventoryItem> = Default::default();
             products.append(InventoryItemTrait::new(product, order_data.amount));
-            inventory::unreserve(ref storage_data, products.span());
+            logistics::close_buy_order(storage_path.span(), order_path);
+            if !logistics::is_order_v2(order_path) { inventory::unreserve(ref storage_data, products.span()); }
             components::set::<Inventory>(storage_path.span(), storage_data);
 
             self.emit(BuyOrderCancelled {
@@ -189,6 +193,9 @@ mod FillBuyOrder {
         }
 
         caller_crew.assert_can(origin, permissions::REMOVE_PRODUCTS);
+        if logistics::is_order_v2(order_path) {
+            buyer_crew.assert_can(storage, permissions::ADD_PRODUCTS);
+        }
 
         // Check that the destination exists and is ready to receive
         // - Don't check permission for the destination as it was created by the buy order creator
@@ -229,6 +236,7 @@ mod FillBuyOrder {
         order_data.amount -= amount;
 
         if order_data.amount == 0 {
+            logistics::close_buy_order(array![storage.into(), storage_slot.into()].span(), order_path);
             order_data.status = order_statuses::FILLED;
             assert(exchange_data.orders > 0, 'invalid order count');
             exchange_data.orders -= 1;
@@ -246,6 +254,7 @@ mod FillBuyOrder {
         let mut products: Array<InventoryItem> = Default::default();
 
         products.append(InventoryItemTrait::new(product, amount));
+        let source_handling = logistics::outgoing(origin_path.span(), origin_data, products.span(), caller_crew, context.now);
         inventory::remove(ref origin_data, products.span());
         components::set::<Inventory>(origin_path.span(), origin_data);
 
@@ -269,7 +278,17 @@ mod FillBuyOrder {
         // Create delivery
         // - Don't need to reserve space at destination because it's already reserved by the order
         let delivery = EntityTrait::new(entities::DELIVERY, next_id('Delivery'));
-        let finish_time = context.now + origin_to_exchange + exchange_to_dest; // trip via marketplace
+        let mut finish_time = context.now + origin_to_exchange + exchange_to_dest + source_handling;
+        if logistics::enabled() {
+            let dest_path = array![storage.into(), storage_slot.into()].span();
+            let mut dest_data = components::get::<Inventory>(dest_path).expect(errors::INVENTORY_NOT_FOUND);
+            if !logistics::is_order_v2(order_path) {
+                inventory::unreserve(ref dest_data, products.span());
+                components::set::<Inventory>(dest_path, dest_data);
+            }
+            finish_time += logistics::incoming(storage, storage_slot,
+                dest_data, products.span(), logistics::context(caller_crew, context.now));
+        } // trip via marketplace
         components::set::<Delivery>(delivery.path(), Delivery {
             status: delivery_statuses::SENT,
             origin: exchange,
@@ -352,6 +371,14 @@ mod tests {
     fn fill_and_cancel_buy_order(
         price: u64, initial_amount: u64, fill_amounts: Span<u64>, maker_fee: u64, refund_recipient: felt252, canceller: felt252, cancel_amount: u64
     ) {
+        exercise_buy_order(price, initial_amount, fill_amounts, maker_fee, refund_recipient, canceller, cancel_amount, 0);
+    }
+
+    // 0: legacy rules; 1: legacy order filled after activation; 2: new order.
+    fn exercise_buy_order(
+        price: u64, initial_amount: u64, fill_amounts: Span<u64>, maker_fee: u64,
+        refund_recipient: felt252, canceller: felt252, cancel_amount: u64, accounting: u8
+    ) {
         starknet::testing::set_contract_address(starknet::contract_address_const::<'DISPATCHER'>());
         helpers::init();
         mocks::constants();
@@ -392,13 +419,17 @@ mod tests {
         components::set::<Inventory>(inventory_path, inventory_data);
 
         // Setup warehouse to receive delivery
-        let destination = influence::test::mocks::public_warehouse(buyer_crew, 4);
+        let destination = if canceller == 'in_orbit' {
+            influence::test::mocks::controlled_light_transport(buyer_crew, 4)
+        } else { influence::test::mocks::public_warehouse(buyer_crew, 4) };
         components::set::<Location>(destination.path(), LocationTrait::new(EntityTrait::from_position(asteroid.id, 1500)));
         components::set::<Control>(destination.path(), ControlTrait::new(buyer_crew));
         inventory_path = array![destination.into(), 2].span();
         inventory_data = components::get::<Inventory>(inventory_path).unwrap();
         supplies = array![InventoryItemTrait::new(product_types::WATER, initial_amount)].span();
-        inventory::reserve(ref inventory_data, supplies, FixedTrait::ONE(), FixedTrait::ONE());
+        if accounting != 2 {
+            inventory::reserve(ref inventory_data, supplies, FixedTrait::ONE(), FixedTrait::ONE());
+        }
         components::set::<Inventory>(inventory_path, inventory_data);
 
         // Setup order
@@ -416,6 +447,18 @@ mod tests {
             valid_time: 0,
             maker_fee: maker_fee
         });
+
+        if accounting != 0 { config::set('INVENTORY_V2_ENABLED', 1); }
+        if accounting == 2 {
+            components::mark_inventory_accounting_v2('Order', order_path);
+            influence::common::logistics::open_buy_order(inventory_path);
+        }
+        if canceller == 'revoked' {
+            components::set::<Control>(destination.path(), ControlTrait::new(market_crew));
+        }
+        if canceller == 'in_orbit' {
+            components::set::<Location>(destination.path(), LocationTrait::new(asteroid));
+        }
 
         let (deposit, _) = required_deposit(price * initial_amount, maker_fee, FixedTrait::ONE(), FixedTrait::ONE());
         let mut balance: u256 = deposit.into();
@@ -467,11 +510,19 @@ mod tests {
             }
             remaining_amount -= *fill_amount;
             assert(components::get::<Order>(order_path).unwrap().amount == remaining_amount, 'wrong order amount');
+            let pending_orders = influence::common::logistics::read(inventory_path).open_buy_orders;
+            let expected = if accounting == 2 && remaining_amount > 0 { 1 } else { 0 };
+            assert(pending_orders == expected, 'fill released wrong restriction');
+
         };
 
         if canceller == 'shared_refund' { return; }
 
         if remaining_amount == 0 {
+            if accounting == 2 {
+                assert(influence::common::logistics::read(inventory_path).incoming_operations > 0,
+                    'full fill lost delivery lock');
+            }
             assert(components::get::<Order>(order_path).unwrap().status == order_statuses::FILLED, 'order not filled');
             assert(components::get::<Exchange>(market.path()).unwrap().orders == 0, 'wrong order count');
             return;
@@ -539,11 +590,74 @@ mod tests {
 
         let order_data = components::get::<Order>(order_path).unwrap();
         assert(order_data.status == order_statuses::CANCELLED, 'order not cancelled');
+        assert(influence::common::logistics::read(inventory_path).open_buy_orders == 0, 'cancel left buy restriction');
         assert(components::get::<Exchange>(market.path()).unwrap().orders == 0, 'wrong order count');
 
         // Make sure storage reservation is cleared (not all of it since previous delivery still pending)
         inventory_data = components::get::<Inventory>(inventory_path).unwrap();
-        assert(inventory_data.reserved_mass == (initial_amount - remaining_amount) * 1000, 'reserved mass not cleared');
+        let filled = initial_amount - remaining_amount;
+        let expected_reserved = if accounting == 0 { filled * 1000 } else { 0 };
+        assert(inventory_data.reserved_mass == expected_reserved, 'reserved mass not cleared');
+        if accounting != 0 {
+            let incoming = influence::common::logistics::read(inventory_path);
+            assert(incoming.incoming_mass == filled * 1000, 'fill lost incoming commitment');
+            assert(components::inventory_accounting_v2('Order', order_path) == (accounting == 2), 'order accounting changed');
+        }
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    fn fill_v2_buy_order_fully_releases_only_the_order_restriction() {
+        exercise_buy_order(1, 303, array![101, 202].span(), 100, 'BUYER', 'buyer', 0, 2);
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    fn storage_controller_can_cancel_v2_buy_order_and_release_restriction() {
+        exercise_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'storage', 0, 2);
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    #[should_panic(expected: ('E2002: access denied',))]
+    fn inventory_v2_new_buy_cannot_fill_after_destination_permission_revocation() {
+        exercise_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'revoked', 1, 2);
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    fn inventory_v2_legacy_buy_retains_committed_destination_after_revocation() {
+        exercise_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'revoked', 1, 1);
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    fn inventory_v2_revoked_buy_can_still_be_cancelled_without_filling() {
+        exercise_buy_order(1, 303, array![].span(), 100, 'BUYER', 'revoked', 0, 2);
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    fn inventory_v2_new_buy_can_fill_into_stationary_orbit_on_the_same_asteroid() {
+        exercise_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'in_orbit', 1, 2);
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    fn inventory_v2_legacy_buy_partial_fill_then_cancel() {
+        exercise_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'buyer', 1, 1);
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    fn inventory_v2_new_buy_partial_fill_then_cancel() {
+        exercise_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'buyer', 1, 2);
+    }
+
+    #[test]
+    #[available_gas(100000000)]
+    fn inventory_v2_new_buy_cancel_without_fill() {
+        exercise_buy_order(1, 303, array![].span(), 100, 'BUYER', 'buyer', 0, 2);
     }
 
     #[test]
@@ -553,7 +667,7 @@ mod tests {
     }
 
     #[test]
-    #[available_gas(70000000)]
+    #[available_gas(105000000)]
     fn test_legacy_cancellation_ignores_fill_amount_after_partial_fill() {
         fill_and_cancel_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'buyer', 1);
     }
@@ -577,19 +691,19 @@ mod tests {
     }
 
     #[test]
-    #[available_gas(70000000)]
+    #[available_gas(105000000)]
     fn test_shared_wallet_partial_fill_and_positive_amount_cancellation() {
         fill_and_cancel_buy_order(1, 101, array![50].span(), 0, 'PLAYER', 'shared_fill', 51);
     }
 
     #[test]
-    #[available_gas(70000000)]
+    #[available_gas(105000000)]
     fn test_marketplace_controller_can_partially_fill_zero_fee_buy_order() {
         fill_and_cancel_buy_order(1, 101, array![50].span(), 0, 'BUYER', 'market_fill', 51);
     }
 
     #[test]
-    #[available_gas(70000000)]
+    #[available_gas(105000000)]
     fn test_shared_wallet_full_fill_with_marketplace_fee() {
         fill_and_cancel_buy_order(1, 101, array![101].span(), 100, 'PLAYER', 'shared_fill', 0);
     }
@@ -602,7 +716,7 @@ mod tests {
     }
 
     #[test]
-    #[available_gas(70000000)]
+    #[available_gas(105000000)]
     fn test_marketplace_controller_can_fill_entire_zero_fee_buy_order() {
         fill_and_cancel_buy_order(1, 101, array![101].span(), 0, 'BUYER', 'market_fill', 0);
     }
@@ -614,7 +728,7 @@ mod tests {
     }
 
     #[test]
-    #[available_gas(70000000)]
+    #[available_gas(105000000)]
     fn test_marketplace_controller_cancels_buy_order() {
         fill_and_cancel_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'market', 0);
     }
@@ -634,7 +748,7 @@ mod tests {
     }
 
     #[test]
-    #[available_gas(70000000)]
+    #[available_gas(105000000)]
     fn test_fill_buy_order() {
         fill_and_cancel_buy_order(10000000, 1000, array![500].span(), 667, 'BUYER', 'buyer', 0);
     }
@@ -647,7 +761,7 @@ mod tests {
     }
 
     #[test]
-    #[available_gas(70000000)]
+    #[available_gas(105000000)]
     fn test_cancel_fractional_maker_fee_after_fill() {
         // Deposit 306 minus a fill of 102 leaves 204, not the previous refund of 205.
         fill_and_cancel_buy_order(1, 303, array![101].span(), 100, 'BUYER', 'buyer', 0);
@@ -1010,6 +1124,7 @@ mod tests {
 
         order_data = components::get::<Order>(order_path).unwrap();
         assert(order_data.status == order_statuses::CANCELLED, 'order not cancelled');
+        assert(influence::common::logistics::read(inventory_path).open_buy_orders == 0, 'cancel left buy restriction');
 
         // Make sure storage reservation is cleared (not all of it since previous delivery still pending)
         inventory_data = components::get::<Inventory>(inventory_path).unwrap();

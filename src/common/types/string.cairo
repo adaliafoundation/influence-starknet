@@ -1,7 +1,7 @@
 use array::SpanTrait;
 use debug::PrintTrait;
 use hash::LegacyHash;
-use integer::{u256_safe_div_rem, u256_as_non_zero};
+use integer::{u256_safe_div_rem};
 use option::OptionTrait;
 use traits::{Into, TryInto};
 use serde::Serde;
@@ -198,7 +198,7 @@ fn stringify_u256(mut num: u256) -> u256 {
 
     loop {
         if num == 0 { break(); }
-        let (div, char) = u256_safe_div_rem(num, u256_as_non_zero(10));
+        let (div, char) = u256_safe_div_rem(num, 10_u256.try_into().unwrap());
         num = div;
         str += (char + 48) * shift;
         shift *= 256;
@@ -209,7 +209,7 @@ fn stringify_u256(mut num: u256) -> u256 {
 
 // Returns the remaining string and the last character of the string
 fn extract_last_char(value: u256) -> (u256, u8) {
-    let (rest, char) = u256_safe_div_rem(value, u256_as_non_zero(256));
+    let (rest, char) = u256_safe_div_rem(value, 256_u256.try_into().unwrap());
     return (rest, char.try_into().unwrap());
 }
 

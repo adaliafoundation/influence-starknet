@@ -55,7 +55,8 @@ mod ConfigureExchange {
 
         // Make sure there aren't too many allowed products
         let mut exchange_data = components::get::<Exchange>(exchange.path()).expect(errors::EXCHANGE_NOT_FOUND);
-        let exchange_config = ExchangeTypeTrait::by_type(exchange_data.exchange_type);
+        let mut exchange_config = ExchangeTypeTrait::by_type(exchange_data.exchange_type);
+        exchange_config.allowed_products = influence::common::building_modules::civic_capacity(exchange, exchange_config.allowed_products);
         assert(allowed_products.len().into() <= exchange_config.allowed_products, errors::TOO_MANY_ALLOWED_PRODUCTS);
 
         // Configure the exchange

@@ -78,7 +78,7 @@ fn can(permitted: Entity, target: Entity, permission: u64) -> bool {
     let permitted_controller = controller_of(permitted).unwrap();
     let permitted_delegate = components::get::<Crew>(permitted_controller.path())
         .expect(errors::CREW_NOT_FOUND).delegated_to;
-    let account_agreement_path = agreement_path(target, permission, permitted_delegate.into());
+    let account_agreement_path = influence::systems::agreements::helpers::agreement_path(target, permission, permitted_delegate.into());
     if components::get::<WhitelistAgreement>(account_agreement_path).is_some() { return true; }
 
     // If a prepaid agreement is set and un-expired return true
@@ -121,7 +121,7 @@ fn can_until(permitted: Entity, target: Entity, permission: u64, until: u64) -> 
     let permitted_controller = controller_of(permitted).unwrap();
     let permitted_delegate = components::get::<Crew>(permitted_controller.path())
         .expect(errors::CREW_NOT_FOUND).delegated_to;
-    let account_agreement_path = agreement_path(target, permission, permitted_delegate.into());
+    let account_agreement_path = influence::systems::agreements::helpers::agreement_path(target, permission, permitted_delegate.into());
     if components::get::<WhitelistAgreement>(account_agreement_path).is_some() { return true; }
 
     // If a contract agreement is in place, call out to check the contract

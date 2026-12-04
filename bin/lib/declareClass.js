@@ -1,8 +1,10 @@
 import { estimateDeclare, isDryRun, txOptions } from './dryRun.js';
+import { assertSupportedSierra } from './sierraVersion.js';
 
 const MAX_WAIT_ATTEMPTS = 3;
 
 export const declareClass = async ({ contracts, contractName, account, options = {}, classHash }) => {
+  assertSupportedSierra(contracts.sierra(contractName), contractName);
   if (isDryRun(options)) {
     return estimateDeclare({ contracts, contractName, account, options, classHash });
   }

@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod StationCrew {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
@@ -88,7 +91,8 @@ mod StationCrew {
         // Update occupancy of stations
         let mut dest_station_data = components::get::<Station>(destination.path()).expect(errors::STATION_NOT_FOUND);
         let new_crewmates = crew_data.roster.len().into();
-        let station_config = StationTypeTrait::by_type(dest_station_data.station_type);
+        let mut station_config = StationTypeTrait::by_type(dest_station_data.station_type);
+        station_config.cap = influence::common::building_modules::civic_capacity(destination, station_config.cap);
         dest_station_data.population += new_crewmates;
         assert(dest_station_data.population <= station_config.cap, 'station is full');
         components::set::<Station>(destination.path(), dest_station_data);

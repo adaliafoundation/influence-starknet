@@ -1,12 +1,15 @@
 #[starknet::contract]
 mod SendDelivery {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
     use traits::Into;
 
     use influence::components;
-    use influence::common::{crew::CrewDetailsTrait, inventory, position};
+    use influence::common::{crew::CrewDetailsTrait, inventory, logistics, position};
     use influence::config::{entities, errors, permissions};
     use influence::components::{BuildingTypeTrait, Celestial, Control, ControlTrait, Inventory, InventoryTrait,
         Location, LocationTrait, Ship, ShipTrait,
@@ -100,6 +103,8 @@ mod SendDelivery {
             };
         }
 
+        assert(origin != dest || origin_slot != dest_slot, 'same inventory');
+
         // Ensure both inventories are accessible to crew
         caller_crew.assert_can(dest, permissions::ADD_PRODUCTS);
         caller_crew.assert_can(origin, permissions::REMOVE_PRODUCTS);
@@ -123,21 +128,31 @@ mod SendDelivery {
         let ast = components::get::<Celestial>(EntityTrait::new(entities::ASTEROID, origin_ast).path())
             .expect(errors::CELESTIAL_NOT_FOUND);
 
-        let finish_time = position::hopper_travel_time(origin_lot, dest_lot, ast.radius, eff, dist_eff) + context.now;
+        let mut finish_time = position::hopper_travel_time(origin_lot, dest_lot, ast.radius, eff, dist_eff) + context.now;
 
         // Reserve space in the destination inventory and validate space
         assert(products.len() > 0, errors::NO_PRODUCTS);
+        if logistics::enabled() {
+            let (mass, volume) = inventory::totals(products);
+            assert(mass != 0 || volume != 0, errors::NO_PRODUCTS);
+        }
         let mass_eff = crew_details.bonus(modifier_types::INVENTORY_MASS_CAPACITY, context.now);
         let volume_eff = crew_details.bonus(modifier_types::INVENTORY_VOLUME_CAPACITY, context.now);
-        inventory::reserve(ref dest_inv, products, mass_eff, volume_eff);
+        let delivery = EntityTrait::new(entities::DELIVERY, next_id('Delivery'));
+        if logistics::enabled() {
+            finish_time += logistics::outgoing(origin_keys.span(), origin_inv, products, caller_crew, context.now);
+            finish_time += logistics::incoming(dest, dest_slot, dest_inv,
+                products, logistics::context(caller_crew, context.now));
+        } else {
+            inventory::reserve(ref dest_inv, products, mass_eff, volume_eff);
+        }
         components::set::<Inventory>(dest_keys.span(), dest_inv);
 
         // Delete contents in the origin inventory
         inventory::remove(ref origin_inv, products);
         components::set::<Inventory>(origin_keys.span(), origin_inv);
 
-        // Create delivery
-        let delivery = EntityTrait::new(entities::DELIVERY, next_id('Delivery'));
+        // Goods are owned by the delivery from commitment until settlement.
         components::set::<Delivery>(delivery.path(), Delivery {
             status: delivery_statuses::SENT,
             origin: origin,

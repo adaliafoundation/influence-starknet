@@ -1,80 +1,80 @@
 {
   "influence.Dispatcher.im030d6697bi2": {
     "address": "0x517567ac7026ce129c950e6e113e437aa3c83716cd61481c6bb8c5057e6923e",
-    "classHash": "0x2487ca9e3d4bf1173ba564bdbf8febfd08c878b302add69014bd905348b91e4",
+    "classHash": "0x2332c107f2ec078e0f8ea620a6ad28dc845294f5cd2f4467ab4fc46ba997000",
     "constructorArgs": {
       "admin": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569"
     },
-    "declaredAt": 1792661703986,
-    "declareTxHash": "0x11bd6370b1eaa1aae4b21e496212b9143ad79978756f83c1580b147335d3aba",
+    "declaredAt": 1796292051385,
+    "declareTxHash": "0x1cb354e55266a1f491790a856aeb9f476d5f856b60358f5408d271723f49330",
     "deployedAt": 1704125891640,
     "deployTxHash": "0x2799ef299b71edfb67356988c332062928dd643e104737df49acd7752b36c8d",
     "deployer": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569",
     "baseline": {
-      "acceptedClassHash": "0x2487ca9e3d4bf1173ba564bdbf8febfd08c878b302add69014bd905348b91e4",
-      "classHash": "0x2487ca9e3d4bf1173ba564bdbf8febfd08c878b302add69014bd905348b91e4",
-      "updatedAt": "2026-10-22T09:35:31.702Z",
+      "acceptedClassHash": "0x2332c107f2ec078e0f8ea620a6ad28dc845294f5cd2f4467ab4fc46ba997000",
+      "classHash": "0x2332c107f2ec078e0f8ea620a6ad28dc845294f5cd2f4467ab4fc46ba997000",
+      "updatedAt": "2026-12-03T10:01:20.617Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.Asteroid.g6kdh3ma8rej4": {
     "address": "0x680710b95255a852ed9ead04d4c1ffcf4f0695e29fb5c327abe2b8cb305ba25",
-    "classHash": "0x25ab0e73e56b2c4f3290605e4152e98ca5c98118097f4be50237964d23a78d6",
+    "classHash": "0x38772d7aa585d5a9947cb3a8101f39a822f7049836f7e4bd7793a3eee17796a",
     "constructorArgs": {
       "name": "0x496e666c75656e63652041737465726f696473",
       "symbol": "0x494e46415354",
       "admin": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569"
     },
-    "declaredAt": 1708465725314,
-    "declareTxHash": "0x2dd1e5b771cee58767a9437ca8a4a2703fe6863249a63f97998ff8385808960",
+    "declaredAt": 1796292135015,
+    "declareTxHash": "0x5fef613600cf3cbbcc338738d90e5be5a21d9c327e988ee6d1995def8591321",
     "deployedAt": 1704125930476,
     "deployTxHash": "0x47b401caff939012452cecd8b6e285f7316c1abe8dba652db6ffdad73aaf439",
     "deployer": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569",
     "baseline": {
-      "acceptedClassHash": "0x25ab0e73e56b2c4f3290605e4152e98ca5c98118097f4be50237964d23a78d6",
-      "classHash": "0x43462fed89da4bc482af3106947c7f728be6499a75e43308eeb82a71282cd42",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x38772d7aa585d5a9947cb3a8101f39a822f7049836f7e4bd7793a3eee17796a",
+      "classHash": "0x38772d7aa585d5a9947cb3a8101f39a822f7049836f7e4bd7793a3eee17796a",
+      "updatedAt": "2026-12-03T10:02:41.392Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.Crew.6g29cnk9i93li": {
     "address": "0x560387d35b9b8df47a1973b7208e52b2df4f6dda579c7902678f9c1f2625215",
-    "classHash": "0xa059903fbd4119127cfc3c7c12a42a9cb26c0576dfce9906455e775306b658",
+    "classHash": "0x361e6e84fcfc3f7ca3cb56e59b40fe7ac40778b7bd0bf38f3e221444200e441",
     "constructorArgs": {
       "name": "0x496e666c75656e6365204372657773",
       "symbol": "0x494e46435257",
       "admin": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569"
     },
-    "declaredAt": 1785480410523,
-    "declareTxHash": "0xc6e782ab85e9fb9d39bd621d499ec91d3139d112debff86e7a9e27a2bd4ec5",
+    "declaredAt": 1796292165088,
+    "declareTxHash": "0x341455d746323c4e9fe7c0ea81ff37d6a0bb5efe8189972bd6723bd96deb0e9",
     "deployedAt": 1704125983270,
     "deployTxHash": "0x768f334b000ad302fc6dba17231049570862c9d78e8775b8f9b3d901867451c",
     "deployer": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569",
     "baseline": {
-      "acceptedClassHash": "0xa059903fbd4119127cfc3c7c12a42a9cb26c0576dfce9906455e775306b658",
-      "classHash": "0xa059903fbd4119127cfc3c7c12a42a9cb26c0576dfce9906455e775306b658",
-      "updatedAt": "2026-07-31T06:47:23.544Z",
+      "acceptedClassHash": "0x361e6e84fcfc3f7ca3cb56e59b40fe7ac40778b7bd0bf38f3e221444200e441",
+      "classHash": "0x361e6e84fcfc3f7ca3cb56e59b40fe7ac40778b7bd0bf38f3e221444200e441",
+      "updatedAt": "2026-12-03T10:03:09.834Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.Crewmate.62o2adjc00q1k": {
     "address": "0x26b26dc1cd021d7a1e78615cdf9f8f7d19ddbec73a4187e37af1d57f9bcfdc6",
-    "classHash": "0x23949923348a5a167c7555e6f247aeef2f217fcb2f8e45c3a521f1ddafbbc43",
+    "classHash": "0x5633d863af9d6fd7a28896454e8a36b1f3fa1fc8d8f9575ce71cc2a09c6fbf0",
     "constructorArgs": {
       "name": "0x496e666c75656e636520437265776d61746573",
       "symbol": "0x494e4643524d",
       "initial_token": 20000,
       "admin": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569"
     },
-    "declaredAt": 1785480447746,
-    "declareTxHash": "0x73a89fa22c7944f72b3d6851ea1b1fd4fe8a124da84b36a8b33dd6d645979b2",
+    "declaredAt": 1796292193592,
+    "declareTxHash": "0x766b30ae8d99277e2290e6a7dfab2247edc998176632731acb259f567452016",
     "deployedAt": 1704126037132,
     "deployTxHash": "0x705a7b90f0b66f3a0e68258dd8ddf78e97b8db400fbc294e63b7f7ebfe7ef0c",
     "deployer": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569",
     "baseline": {
-      "acceptedClassHash": "0x23949923348a5a167c7555e6f247aeef2f217fcb2f8e45c3a521f1ddafbbc43",
-      "classHash": "0x23949923348a5a167c7555e6f247aeef2f217fcb2f8e45c3a521f1ddafbbc43",
-      "updatedAt": "2026-07-31T06:47:56.099Z",
+      "acceptedClassHash": "0x5633d863af9d6fd7a28896454e8a36b1f3fa1fc8d8f9575ce71cc2a09c6fbf0",
+      "classHash": "0x5633d863af9d6fd7a28896454e8a36b1f3fa1fc8d8f9575ce71cc2a09c6fbf0",
+      "updatedAt": "2026-12-03T10:03:41.927Z",
       "reason": "updated on-chain class hash"
     }
   },
@@ -89,42 +89,43 @@
     "deployer": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569",
     "baseline": {
       "acceptedClassHash": "0x1282f25583877ffca9418d2575713001bfa661554bd27a23dd3bc894cb5018d",
-      "classHash": "0x425a668e3ca7783a3a6ec216fc79643221f8ec966ae6721883e6a667adb13e8",
+      "classHash": "0x48d2e064bc10993762abfced474cca88af4bfbd5e0a87931434e9206d4ee1a1",
       "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "reason": "Retain immutable Designate after Cairo 2.22 recompilation; deployed class and external interface verified unchanged",
+      "updatedAt": "2026-12-03T10:08:15.003Z"
     }
   },
   "influence.Ship.tr0ai25metpku": {
     "address": "0x61645ea472d543200c28291c92d54066b1088de67069c1ff0ad2c4c05ef2ed8",
-    "classHash": "0x10151e4373357fabb6af76bb0801584cb4349979d0f4dfbf2138b332158dc2e",
+    "classHash": "0x10bff99eb9e451d66bd2c4549dbdf2d7f15b143facd5b79124a4acd405581a9",
     "constructorArgs": {
       "name": "0x496e666c75656e6365205368697073",
       "symbol": "0x494e46534850",
       "admin": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569"
     },
-    "declaredAt": 1708465822492,
-    "declareTxHash": "0x40420866e3b85b7323bd31794cf94d79e1c0200de85e503ff217db0965c241d",
+    "declaredAt": 1796292524049,
+    "declareTxHash": "0x407bac4236c2a858de6a4bf58f5f015d6417759cf516c845cb3e5a36d3cb26",
     "deployedAt": 1704126148382,
     "deployTxHash": "0x73b3d1a796200d4d2cfcc4fa459b2efda27f35dedbab93e65bbb80034a7868a",
     "deployer": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569",
     "baseline": {
-      "acceptedClassHash": "0x10151e4373357fabb6af76bb0801584cb4349979d0f4dfbf2138b332158dc2e",
-      "classHash": "0x3d713a2e094190f5bf3d46e426a0a27a5a620dd1942919266d6d25bf35adeb8",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x10bff99eb9e451d66bd2c4549dbdf2d7f15b143facd5b79124a4acd405581a9",
+      "classHash": "0x10bff99eb9e451d66bd2c4549dbdf2d7f15b143facd5b79124a4acd405581a9",
+      "updatedAt": "2026-12-03T10:09:09.629Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.Sway.rq9ni9f6fkhnc": {
     "address": "0x30058f19ed447208015f6430f0102e8ab82d6c291566d7e73fe8e613c3d2ed",
-    "classHash": "0x9e6d3abd4b649e6de59bf412ab99bc9609414bbe7ba86b83e09e96dcb120",
+    "classHash": "0x27b98b024dc2aeeee2d7251add086651be0ae4774a8e578a6f77bca0f2a7f99",
     "constructorArgs": {
       "name": "0x5374616e64617264205765696768746564204164616c69616e205969656c64",
       "symbol": "0x53574159",
       "decimals": "6",
       "admin": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569"
     },
-    "declaredAt": 1718869594988,
-    "declareTxHash": "0x6a41c7e56bc2aebe92238ffd56aa82888f186b038dd7292ce1eae21d6e9ec79",
+    "declaredAt": 1796292552493,
+    "declareTxHash": "0x15123fdb5902280a331c08adeacf89dbddab8eb34c9c71472d1e8e3c14ed34b",
     "deployedAt": 1704126201048,
     "deployTxHash": "0x32960a23926df7ddbd12c9557fc0e86bbc45eb62553bd0fbb6d5017997a0397",
     "deployer": "0x5fd4befee268bf6880f955875cbed3ade8346b1f1e149cc87b317e62b6db569",
@@ -136,157 +137,157 @@
     }
   },
   "influence.AcceptContractAgreement.1rcpa6skfbegk": {
-    "declaredAt": 1785480479265,
-    "declareTxHash": "0x6a68962eb3b67361884a3faa4db9b0ff46d818f485bdfeeda486a7581bcb58c",
-    "classHash": "0x1005ee6241b849a4b0b8f188d09c5cab5398247ee1c02ef1b3ac8337cb62701",
+    "declaredAt": 1796293617827,
+    "declareTxHash": "0x34ebbfd9f758a370bb08d6696c8e2e9d32d34fa90ea0bcc0c44de35978c1f6f",
+    "classHash": "0x535edb3c3c7d40edec97a5fd664d21bad02ba6898c21ce387a43ab468a86ebe",
     "baseline": {
-      "acceptedClassHash": "0x1005ee6241b849a4b0b8f188d09c5cab5398247ee1c02ef1b3ac8337cb62701",
-      "classHash": "0x1005ee6241b849a4b0b8f188d09c5cab5398247ee1c02ef1b3ac8337cb62701",
-      "updatedAt": "2026-07-31T06:48:29.764Z",
+      "acceptedClassHash": "0x535edb3c3c7d40edec97a5fd664d21bad02ba6898c21ce387a43ab468a86ebe",
+      "classHash": "0x535edb3c3c7d40edec97a5fd664d21bad02ba6898c21ce387a43ab468a86ebe",
+      "updatedAt": "2026-12-03T10:27:24.315Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AcceptPrepaidMerkleAgreement.lqv9m545hqbl8": {
-    "declaredAt": 1785480513283,
-    "declareTxHash": "0x50c7e11016fea521a0c166f7677c5cebd370e81d8623b550f4370fb37e7b8a0",
-    "classHash": "0x38d26036668aa8ae51c89c5f3b1493bbcf8f34b6fb66b30292fd0bd5e0ee782",
+    "declaredAt": 1796293648036,
+    "declareTxHash": "0x42115738c830c1117eb70326b48403092dbedb1b09830be40d6de4c136f1ec7",
+    "classHash": "0x71c3a35a77f61fb738ab1f46ec887a6643b279a904c963c95475ac697304c01",
     "baseline": {
-      "acceptedClassHash": "0x38d26036668aa8ae51c89c5f3b1493bbcf8f34b6fb66b30292fd0bd5e0ee782",
-      "classHash": "0x38d26036668aa8ae51c89c5f3b1493bbcf8f34b6fb66b30292fd0bd5e0ee782",
-      "updatedAt": "2026-07-31T06:49:05.049Z",
+      "acceptedClassHash": "0x71c3a35a77f61fb738ab1f46ec887a6643b279a904c963c95475ac697304c01",
+      "classHash": "0x71c3a35a77f61fb738ab1f46ec887a6643b279a904c963c95475ac697304c01",
+      "updatedAt": "2026-12-03T10:27:54.293Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AcceptPrepaidAgreement.mc6kkastgo4oo": {
-    "declaredAt": 1792486375038,
-    "classHash": "0x5a176e1e90c32cfeb0136e605ccc39841ed25e754ea420fc4dace47d6a30533",
+    "declaredAt": 1796293678575,
+    "classHash": "0x5f6a9477a61f90242ccc2c1c00b5ef56830183ff23e79b3e613662eeef0f44e",
     "baseline": {
-      "acceptedClassHash": "0x5a176e1e90c32cfeb0136e605ccc39841ed25e754ea420fc4dace47d6a30533",
-      "classHash": "0x5a176e1e90c32cfeb0136e605ccc39841ed25e754ea420fc4dace47d6a30533",
-      "updatedAt": "2026-10-29T11:25:17.559Z",
+      "acceptedClassHash": "0x5f6a9477a61f90242ccc2c1c00b5ef56830183ff23e79b3e613662eeef0f44e",
+      "classHash": "0x5f6a9477a61f90242ccc2c1c00b5ef56830183ff23e79b3e613662eeef0f44e",
+      "updatedAt": "2026-12-03T10:28:26.115Z",
       "reason": "updated on-chain class hash"
     },
-    "declareTxHash": "0x20f17d5a1ce59a3143205a5f18a910e12041722382fc8bde40f4d29b1f53cb0"
+    "declareTxHash": "0xc9c348a08e7dafb9808c2844ba9b6ea8e7dc463b3502a0d33da26968dbdfd4"
   },
   "influence.ExtendPrepaidAgreement.qmbqifblb5ji6": {
-    "declaredAt": 1785480584390,
-    "declareTxHash": "0x42df0a88a66aa7aafad431ee38a5d1be77f2dbd694c86708415dc1a39f13a99",
-    "classHash": "0x59e8b56b427fd3a4bbc3ef21d881dd1afff7ec62c5b9894c3b8110434b6f984",
+    "declaredAt": 1796293708837,
+    "declareTxHash": "0x1e0b0ecb5bd7c2f776ea20c715bae4ffd987d2ce0b5cf6e04d403aac8bd7759",
+    "classHash": "0x4221c1b7d4e8f5e7d68efe12d6ea8f2b211f4044096de2328f3b2c5e27f8d7d",
     "baseline": {
-      "acceptedClassHash": "0x59e8b56b427fd3a4bbc3ef21d881dd1afff7ec62c5b9894c3b8110434b6f984",
-      "classHash": "0x59e8b56b427fd3a4bbc3ef21d881dd1afff7ec62c5b9894c3b8110434b6f984",
-      "updatedAt": "2026-07-31T06:50:16.696Z",
+      "acceptedClassHash": "0x4221c1b7d4e8f5e7d68efe12d6ea8f2b211f4044096de2328f3b2c5e27f8d7d",
+      "classHash": "0x4221c1b7d4e8f5e7d68efe12d6ea8f2b211f4044096de2328f3b2c5e27f8d7d",
+      "updatedAt": "2026-12-03T10:28:54.899Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.CancelPrepaidAgreement.lhd3u7g61ss3k": {
-    "declaredAt": 1785480618592,
-    "declareTxHash": "0x62685825fb337bff6b5c256e4ee8b5fd97c5346c1d889e45de2fa0032672ff4",
-    "classHash": "0x26404060ceb6c169dc7949d93d7f0931cc934e38d6fe677f107f384dc785db2",
+    "declaredAt": 1796293737204,
+    "declareTxHash": "0x2bceb9703c567ffdfd22ba424fe19fbd4ee9a91ef9f8181a187debbe98714bc",
+    "classHash": "0x44ee1a96d81f4d49eeddf4ad26477d66944b65675a1c62be435305b683b0adc",
     "baseline": {
-      "acceptedClassHash": "0x26404060ceb6c169dc7949d93d7f0931cc934e38d6fe677f107f384dc785db2",
-      "classHash": "0x26404060ceb6c169dc7949d93d7f0931cc934e38d6fe677f107f384dc785db2",
-      "updatedAt": "2026-07-31T06:50:47.961Z",
+      "acceptedClassHash": "0x44ee1a96d81f4d49eeddf4ad26477d66944b65675a1c62be435305b683b0adc",
+      "classHash": "0x44ee1a96d81f4d49eeddf4ad26477d66944b65675a1c62be435305b683b0adc",
+      "updatedAt": "2026-12-03T10:29:22.165Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.RemoveFromWhitelist.gublg50ldklma": {
-    "declaredAt": 1731505255747,
-    "declareTxHash": "0x71c2206cda94a97ace38f16db00a0f1ee5cbc2ea3aaf80da7ce98bdcea3a31e",
-    "classHash": "0x677a6d01e789d1f074ca0fda2d7d4007749c0dc92e3c04209d56db9775703bb",
+    "declaredAt": 1796293847470,
+    "declareTxHash": "0xc22d45986ca127498fc58aae5061d3abca9179e2186f9d0b33e87e378a48e6",
+    "classHash": "0x6be7510c900632120ca9c18ed99575cdd75a018769dc1219d03c4a516c8f838",
     "baseline": {
-      "acceptedClassHash": "0x677a6d01e789d1f074ca0fda2d7d4007749c0dc92e3c04209d56db9775703bb",
-      "classHash": "0x5721723a100eea1e7733c41da47995adc4ca8398fe01caecfe220b9c8e0eb75",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x6be7510c900632120ca9c18ed99575cdd75a018769dc1219d03c4a516c8f838",
+      "classHash": "0x6be7510c900632120ca9c18ed99575cdd75a018769dc1219d03c4a516c8f838",
+      "updatedAt": "2026-12-03T10:31:14.484Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.Whitelist.o6ve2efp3idvq": {
-    "declaredAt": 1785480682592,
-    "declareTxHash": "0x3eb7ea9b41317b4316bf60a9c06d1b3b39f62e0444af320f02ed042eeec0a9f",
-    "classHash": "0x5d74154915003c2fb27c9deb7150dba68b48d4620f86b1a2ef352f84a0d0b5e",
+    "declaredAt": 1796293931662,
+    "declareTxHash": "0x5392ba47143c0bf761e6f328abc37110d89e454cb012e8e4c9b4e33a58a065f",
+    "classHash": "0x5aec188282ac5052c45bc3aba49f263fac2a0c10d16a6c3fcfd4fbdef436bd",
     "baseline": {
-      "acceptedClassHash": "0x5d74154915003c2fb27c9deb7150dba68b48d4620f86b1a2ef352f84a0d0b5e",
-      "classHash": "0x5d74154915003c2fb27c9deb7150dba68b48d4620f86b1a2ef352f84a0d0b5e",
-      "updatedAt": "2026-07-31T06:51:53.197Z",
+      "acceptedClassHash": "0x5aec188282ac5052c45bc3aba49f263fac2a0c10d16a6c3fcfd4fbdef436bd",
+      "classHash": "0x5aec188282ac5052c45bc3aba49f263fac2a0c10d16a6c3fcfd4fbdef436bd",
+      "updatedAt": "2026-12-03T10:32:39.816Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ConstructionAbandon.7b71gfp3a7llc": {
-    "declaredAt": 1785480746539,
-    "declareTxHash": "0x7b1c771d9d12670ace30c62f3136189a084911c0de430966cda9da6b3ab8550",
-    "classHash": "0xbe234e40e1905526814a365ffa5a8e33a3ad102d8ca91b3b3543b80c24590f",
+    "declaredAt": 1796294273667,
+    "declareTxHash": "0x7516b989c226bb6e88f02cd424721bfba675588ee7158e9e8154e8c2a7411ff",
+    "classHash": "0x7360076583a003675314056e593bb9f8255fd97e5528a2ef8b20eb91877f156",
     "baseline": {
-      "acceptedClassHash": "0xbe234e40e1905526814a365ffa5a8e33a3ad102d8ca91b3b3543b80c24590f",
-      "classHash": "0xbe234e40e1905526814a365ffa5a8e33a3ad102d8ca91b3b3543b80c24590f",
-      "updatedAt": "2026-07-31T06:52:57.671Z",
+      "acceptedClassHash": "0x7360076583a003675314056e593bb9f8255fd97e5528a2ef8b20eb91877f156",
+      "classHash": "0x7360076583a003675314056e593bb9f8255fd97e5528a2ef8b20eb91877f156",
+      "updatedAt": "2026-12-03T10:38:21.586Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ConstructionFinish.btspee97r9976": {
-    "declaredAt": 1723807704919,
-    "declareTxHash": "0x13965d46793f9ba6e9e90617fc23a8e56e4aa3a5a1fad19ae168c5bdb371181",
-    "classHash": "0x60ffc005ba89e51c3e67844811d48ee7a0dade3a3ddd693124b03e38f5d9487",
+    "declaredAt": 1796294344032,
+    "declareTxHash": "0x1f4cb2337450ad8f078c27f621a801e01c76d5576905df3dfec777ade26855b",
+    "classHash": "0x5814acd2bcc56ff97176de59af31fdabf1d769457c555f0e9a4c29e2a305425",
     "baseline": {
-      "acceptedClassHash": "0x60ffc005ba89e51c3e67844811d48ee7a0dade3a3ddd693124b03e38f5d9487",
-      "classHash": "0x30c243c609bd57117d77e0693357abb23f25d42def13a8c37437b385dec255f",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x5814acd2bcc56ff97176de59af31fdabf1d769457c555f0e9a4c29e2a305425",
+      "classHash": "0x5814acd2bcc56ff97176de59af31fdabf1d769457c555f0e9a4c29e2a305425",
+      "updatedAt": "2026-12-03T10:39:30.127Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ConstructionDeconstruct.k2a65m4iuiuns": {
-    "declaredAt": 1790687944176,
-    "declareTxHash": "0x211f0c7ed8d804f51e4b2ad773a5985fb6212a62df31a6066706c764cca6d9a",
-    "classHash": "0x1ab9a6e3641ca2e885cc30d6402e33f826fdd1fb8e99d0c65f7d7527e2c2bc2",
+    "declaredAt": 1796376243906,
+    "declareTxHash": "0x5e83450330162315b1c26331fe2829c6e5aba95be4c9348bf36d8c71058316b",
+    "classHash": "0x4eec6eaf5e588f2fa24bf455b10f1dac999094c3ecf50c83e3a42e8464469b6",
     "baseline": {
-      "acceptedClassHash": "0x1ab9a6e3641ca2e885cc30d6402e33f826fdd1fb8e99d0c65f7d7527e2c2bc2",
-      "classHash": "0x1ab9a6e3641ca2e885cc30d6402e33f826fdd1fb8e99d0c65f7d7527e2c2bc2",
-      "updatedAt": "2026-09-29T13:19:33.843Z",
+      "acceptedClassHash": "0x4eec6eaf5e588f2fa24bf455b10f1dac999094c3ecf50c83e3a42e8464469b6",
+      "classHash": "0x4eec6eaf5e588f2fa24bf455b10f1dac999094c3ecf50c83e3a42e8464469b6",
+      "updatedAt": "2026-12-04T09:24:31.615Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ConstructionPlan.l6kosdt0o2r2g": {
-    "declaredAt": 1790590056974,
-    "declareTxHash": "0x5e869207e45c3c80d094e4b506a331d344116901e1042e13872946ac6d74594",
-    "classHash": "0x7389f1934ddfc65336fbd6839778011372f98efd8c8fa03c04eb117cb770293",
+    "declaredAt": 1796294373613,
+    "declareTxHash": "0x60b089ed2e36fcfc64f0168f7526297bd1ad108c2c9248001c1268aa2050943",
+    "classHash": "0x10939ff526f782d10bb8301da011c0ebe6957b1bfda882039294c722143d973",
     "baseline": {
-      "acceptedClassHash": "0x7389f1934ddfc65336fbd6839778011372f98efd8c8fa03c04eb117cb770293",
-      "classHash": "0x7389f1934ddfc65336fbd6839778011372f98efd8c8fa03c04eb117cb770293",
-      "updatedAt": "2026-09-28T10:08:06.123Z",
+      "acceptedClassHash": "0x10939ff526f782d10bb8301da011c0ebe6957b1bfda882039294c722143d973",
+      "classHash": "0x10939ff526f782d10bb8301da011c0ebe6957b1bfda882039294c722143d973",
+      "updatedAt": "2026-12-03T10:39:58.806Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ConstructionStart.c28eoo6ssunp4": {
-    "declaredAt": 1790687982022,
-    "declareTxHash": "0x5624beb3bc63c17d034f4fa3dfbf6abca71117115866e3fcd8b7267a51e3d0b",
-    "classHash": "0x7bc53f31aebc73ac44a47f6d747a9b74e66d64a179e5c067fed748c30ed7a12",
+    "declaredAt": 1796376280972,
+    "declareTxHash": "0x4eb2f93f838b8c651fa6f915713ff43daa155623dc9f92907e1140c37a87bff",
+    "classHash": "0x4b9442f010304dbe16541a73a7894027fa4b91ff6d45c451e4af637300d62a",
     "baseline": {
-      "acceptedClassHash": "0x7bc53f31aebc73ac44a47f6d747a9b74e66d64a179e5c067fed748c30ed7a12",
-      "classHash": "0x7bc53f31aebc73ac44a47f6d747a9b74e66d64a179e5c067fed748c30ed7a12",
-      "updatedAt": "2026-09-29T13:20:11.771Z",
+      "acceptedClassHash": "0x4b9442f010304dbe16541a73a7894027fa4b91ff6d45c451e4af637300d62a",
+      "classHash": "0x4b9442f010304dbe16541a73a7894027fa4b91ff6d45c451e4af637300d62a",
+      "updatedAt": "2026-12-04T09:25:10.478Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.CommandeerShip.fu48lvlq8f1sm": {
-    "declaredAt": 1713440776055,
-    "declareTxHash": "0x6e340e379035d07fdf41d9b7295a7622dee780b02dac10a993ffe2883878ba4",
-    "classHash": "0x506769c2e3cbd35b6b6260d6ba8a0d79763abd1d26a87b0d34d6fc975a49d58",
+    "declaredAt": 1796298589937,
+    "declareTxHash": "0x26d70530db07d0371bb9d2ecccef768ea0edfed3f3707aed94cf59dd726b66",
+    "classHash": "0x62fda77daec8f48d1d8b1c4d1a215740ed70317cd6a7098756d39312a5f7ffe",
     "baseline": {
-      "acceptedClassHash": "0x506769c2e3cbd35b6b6260d6ba8a0d79763abd1d26a87b0d34d6fc975a49d58",
-      "classHash": "0x1241c0bfdfee6481cc66416dff0b81a1e048e1f6dc427cc55b532ff1ceb287",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x62fda77daec8f48d1d8b1c4d1a215740ed70317cd6a7098756d39312a5f7ffe",
+      "classHash": "0x62fda77daec8f48d1d8b1c4d1a215740ed70317cd6a7098756d39312a5f7ffe",
+      "updatedAt": "2026-12-03T11:50:16.652Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ManageAsteroid.0dtm6n0pveb2q": {
-    "declaredAt": 1713440800478,
-    "declareTxHash": "0x552ee1ccf2528ccae331cfb9bbed991f2ed62062c6558877e551db44466f645",
-    "classHash": "0x4da5979d391bc87023f309e54019d3ada68044510d712b43429ff526b220dd4",
+    "declaredAt": 1796298618606,
+    "declareTxHash": "0xf2dae668df19de6d2ecfbb2ac197882e6b956d48725598c7b179366c5188c1",
+    "classHash": "0x70019bee8f1cedebb84fc12d71110b5133f10d329540782c141ff0911c6dc8b",
     "baseline": {
-      "acceptedClassHash": "0x4da5979d391bc87023f309e54019d3ada68044510d712b43429ff526b220dd4",
-      "classHash": "0x30877eb0d5b4b0b7a6c07e909f190a4b192fbb5cc47f7c8f249b4853b849bc5",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x70019bee8f1cedebb84fc12d71110b5133f10d329540782c141ff0911c6dc8b",
+      "classHash": "0x70019bee8f1cedebb84fc12d71110b5133f10d329540782c141ff0911c6dc8b",
+      "updatedAt": "2026-12-03T11:50:43.982Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ReclaimLot.p7v6gm4t5pjrk": {
@@ -295,464 +296,464 @@
     "classHash": "0x1491eeb1e6490e716d013e0bd5d0950910f3e5ebb2f7b335ebe0537ea6d3960"
   },
   "influence.RepossessBuilding.to21flibjm2je": {
-    "declaredAt": 1790683475824,
-    "declareTxHash": "0x16e7799c0beb1b0da65f045f12d40f54102fcf0505a5d39232959cd532bd525",
-    "classHash": "0x1f27cf64d93077fda7997a1b73f2938e29674f23626876bfb4b70db51668a1c",
+    "declaredAt": 1796298647075,
+    "declareTxHash": "0x1e258ab0402f0ae4ecffaf218b79d8f5e091c4eb534487ecf26f1b9aa9a224d",
+    "classHash": "0x41217a77a2bf001bb2f60a1c30f0d37f2a51bf5577412109e8f61480071484",
     "baseline": {
-      "acceptedClassHash": "0x1f27cf64d93077fda7997a1b73f2938e29674f23626876bfb4b70db51668a1c",
-      "classHash": "0x1f27cf64d93077fda7997a1b73f2938e29674f23626876bfb4b70db51668a1c",
-      "updatedAt": "2026-09-29T12:05:08.053Z",
+      "acceptedClassHash": "0x41217a77a2bf001bb2f60a1c30f0d37f2a51bf5577412109e8f61480071484",
+      "classHash": "0x41217a77a2bf001bb2f60a1c30f0d37f2a51bf5577412109e8f61480071484",
+      "updatedAt": "2026-12-03T11:51:13.942Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ArrangeCrew.s6ussrlfea8jq": {
-    "declaredAt": 1713440877016,
-    "declareTxHash": "0x7ef7478f6ddb3b6cf0a57fd40d6b24707c1a4a273970d721c0b1beb51390373",
-    "classHash": "0x18dfd769205cc836d9238c839a673692351547ab39cf93aef1d50210337876f",
+    "declaredAt": 1796298676242,
+    "declareTxHash": "0x3990952e1963354c7bde22bb150aaf90112d16db6206d59b84662dcf031c15b",
+    "classHash": "0x6adc9aaeb2e1ec3f0cf44d427aeec1115fcd97fc36a74e31551ce9665ae7dfd",
     "baseline": {
-      "acceptedClassHash": "0x18dfd769205cc836d9238c839a673692351547ab39cf93aef1d50210337876f",
-      "classHash": "0x34fdb6c072e31b323a5203b3e2f21af4702eefc72a8d3a20ec2a0a9ebdf69b3",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x6adc9aaeb2e1ec3f0cf44d427aeec1115fcd97fc36a74e31551ce9665ae7dfd",
+      "classHash": "0x6adc9aaeb2e1ec3f0cf44d427aeec1115fcd97fc36a74e31551ce9665ae7dfd",
+      "updatedAt": "2026-12-03T11:51:44.402Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.DelegateCrew.q9t1uqu4l6p94": {
-    "declaredAt": 1704133650048,
-    "declareTxHash": "0x5bccf3063f3bece2ac4042b271a5407b7f9cd990f6bad26eb069bb9146903b2",
-    "classHash": "0x2b87d50fc8af3622d2e1fa712f8b461231e6e8df8cde96272ca5880e383b54",
+    "declaredAt": 1796298706057,
+    "declareTxHash": "0x70a5f7346c1c6721b14bf96cea032d7e5f5614a14d585d920aa92d4ff82b1b2",
+    "classHash": "0x3c7012afbcb142f17e48d047468534a53e2f28f78277601b7282dad664fc423",
     "baseline": {
-      "acceptedClassHash": "0x2b87d50fc8af3622d2e1fa712f8b461231e6e8df8cde96272ca5880e383b54",
-      "classHash": "0x2581417254fb7f5797955fd0f90739d6d2b79130dc8152ce8c9a94350baf886",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x3c7012afbcb142f17e48d047468534a53e2f28f78277601b7282dad664fc423",
+      "classHash": "0x3c7012afbcb142f17e48d047468534a53e2f28f78277601b7282dad664fc423",
+      "updatedAt": "2026-12-03T11:52:10.921Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.EjectCrew.qfv6750jv6rng": {
-    "declaredAt": 1790688020517,
-    "classHash": "0x5b5324f0f69d44d0d9872caed64284a18c318920cc2dcc83fd1b1d38aa64af1",
+    "declaredAt": 1796376317933,
+    "classHash": "0x293bb76324156b9204a056368bab195e5fefa70a1ce0a973d9b192b4cafda46",
     "baseline": {
-      "acceptedClassHash": "0x5b5324f0f69d44d0d9872caed64284a18c318920cc2dcc83fd1b1d38aa64af1",
-      "classHash": "0x5b5324f0f69d44d0d9872caed64284a18c318920cc2dcc83fd1b1d38aa64af1",
-      "updatedAt": "2026-09-29T13:20:50.827Z",
+      "acceptedClassHash": "0x293bb76324156b9204a056368bab195e5fefa70a1ce0a973d9b192b4cafda46",
+      "classHash": "0x293bb76324156b9204a056368bab195e5fefa70a1ce0a973d9b192b4cafda46",
+      "updatedAt": "2026-12-04T09:25:46.000Z",
       "reason": "updated on-chain class hash"
     },
-    "declareTxHash": "0x6ad9c625184e1254ab82a1ef6cdebc3a96868fda5ae1aec75efa1a7b1e6f116"
+    "declareTxHash": "0x389dbc7d422c56004593ee3dc5318d79c397c095977db8f179172deedf45bfd"
   },
   "influence.ExchangeCrew.t50446u6r2p90": {
-    "declaredAt": 1792394467812,
-    "declareTxHash": "0x1cffd92b66f03db74b1dceb1601919c6d390c0d5162a38e2b2ddea2c956367a",
-    "classHash": "0x16a099b63fb9d2060c4986cb61f8c0979fb934cba202454bf46ae05883b631",
+    "declaredAt": 1796298773318,
+    "declareTxHash": "0x50c37b767c52436242236787773c8374a770651b9346ea39ade8e888d7b48e2",
+    "classHash": "0x1b1faf31ec06add2b80414b0a24e4dad0e3e81d40c94fdcdaed94cf74eee916",
     "baseline": {
-      "acceptedClassHash": "0x16a099b63fb9d2060c4986cb61f8c0979fb934cba202454bf46ae05883b631",
-      "classHash": "0x16a099b63fb9d2060c4986cb61f8c0979fb934cba202454bf46ae05883b631",
-      "updatedAt": "2026-10-19T07:21:34.870Z",
+      "acceptedClassHash": "0x1b1faf31ec06add2b80414b0a24e4dad0e3e81d40c94fdcdaed94cf74eee916",
+      "classHash": "0x1b1faf31ec06add2b80414b0a24e4dad0e3e81d40c94fdcdaed94cf74eee916",
+      "updatedAt": "2026-12-03T11:53:21.918Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.InitializeArvadian.oich9i046d8gg": {
-    "declaredAt": 1790064256493,
-    "declareTxHash": "0x30dcc829e1d90b76daa9f93649d0de56f28c648ecb378093c7ed182965d198d",
-    "classHash": "0x1c1185d487a7f8720de151c0814ee0ce3fd3cdadaec82857f8677c65d226de2",
+    "declaredAt": 1796298809185,
+    "declareTxHash": "0x381b190bb5dd56d36aa1f50f1106b460c905b127214fe7e442cb60594e76541",
+    "classHash": "0x46b879a36b726866d0b5eab18a5dc5b879b65b3cb6345a15ce36d68f9c3fac3",
     "baseline": {
-      "acceptedClassHash": "0x1c1185d487a7f8720de151c0814ee0ce3fd3cdadaec82857f8677c65d226de2",
-      "classHash": "0x1c1185d487a7f8720de151c0814ee0ce3fd3cdadaec82857f8677c65d226de2",
-      "updatedAt": "2026-09-22T08:04:48.663Z",
+      "acceptedClassHash": "0x46b879a36b726866d0b5eab18a5dc5b879b65b3cb6345a15ce36d68f9c3fac3",
+      "classHash": "0x46b879a36b726866d0b5eab18a5dc5b879b65b3cb6345a15ce36d68f9c3fac3",
+      "updatedAt": "2026-12-03T11:53:56.360Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.RecruitAdalian.cnkpscka882km": {
-    "declaredAt": 1788430094806,
-    "declareTxHash": "0x12bfab119ad376918978c39c12853a93142d40f48dd6840b5d71f2837dd7c17",
-    "classHash": "0x2f42b088a4cc884fe8ca2376d2070466cf453fa8c1f2eb0b22b47356a03e23d",
+    "declaredAt": 1796298842591,
+    "declareTxHash": "0x489696ee78d11cc1ad99a1153a5ac135c7cf98870be7628e135cb4af37f25a2",
+    "classHash": "0x76f816eab98119d28efe605840dc3c52ec06628a50b74f5cb77a913ae48128e",
     "baseline": {
-      "acceptedClassHash": "0x2f42b088a4cc884fe8ca2376d2070466cf453fa8c1f2eb0b22b47356a03e23d",
-      "classHash": "0x2f42b088a4cc884fe8ca2376d2070466cf453fa8c1f2eb0b22b47356a03e23d",
-      "updatedAt": "2026-09-03T10:08:44.570Z",
+      "acceptedClassHash": "0x76f816eab98119d28efe605840dc3c52ec06628a50b74f5cb77a913ae48128e",
+      "classHash": "0x76f816eab98119d28efe605840dc3c52ec06628a50b74f5cb77a913ae48128e",
+      "updatedAt": "2026-12-03T11:54:29.162Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ResupplyFood.v2kqfrrjp5ot6": {
-    "declaredAt": 1790688061617,
-    "declareTxHash": "0xb4184b203461c9acac23beb0715284c6d4c46ffdf5ea2a4fef4b2923db5a3a",
-    "classHash": "0x5a2472aa0bf223a2e15c4ae37d4dabbee4bc03dd01f5622d64263243bbec4f9",
+    "declaredAt": 1796376355113,
+    "declareTxHash": "0x85ae6065ff215657a03b9e0741a25df2603e9c865d7f165be753cd2d30033c",
+    "classHash": "0x2e03f799a7f225f90f6077f6d597de3925943f050e9b1ae9605741a4c5bea28",
     "baseline": {
-      "acceptedClassHash": "0x5a2472aa0bf223a2e15c4ae37d4dabbee4bc03dd01f5622d64263243bbec4f9",
-      "classHash": "0x5a2472aa0bf223a2e15c4ae37d4dabbee4bc03dd01f5622d64263243bbec4f9",
-      "updatedAt": "2026-09-29T13:21:30.317Z",
+      "acceptedClassHash": "0x2e03f799a7f225f90f6077f6d597de3925943f050e9b1ae9605741a4c5bea28",
+      "classHash": "0x2e03f799a7f225f90f6077f6d597de3925943f050e9b1ae9605741a4c5bea28",
+      "updatedAt": "2026-12-04T09:26:22.983Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.StationCrew.4gqg64dv00jem": {
-    "declaredAt": 1790688134989,
-    "declareTxHash": "0x549f57d5f686c11f8e7ba3e881c9bbdb237acae18c03463a15e9831af8c45e3",
-    "classHash": "0x20791be761490f4e764455cbddaf76b3ac4fa17fa6bf9763be0c102969cb487",
+    "declaredAt": 1796376429057,
+    "declareTxHash": "0x4d6dff84aaf9e194342f3b6502f232eec22acd9a3965909b04fe7bfc63e65b",
+    "classHash": "0x3212d821e8736f3cc4a9cab3f90b57b7778c69d0c95373284c8dfa67b4d4ff1",
     "baseline": {
-      "acceptedClassHash": "0x20791be761490f4e764455cbddaf76b3ac4fa17fa6bf9763be0c102969cb487",
-      "classHash": "0x20791be761490f4e764455cbddaf76b3ac4fa17fa6bf9763be0c102969cb487",
-      "updatedAt": "2026-09-29T13:22:43.988Z",
+      "acceptedClassHash": "0x3212d821e8736f3cc4a9cab3f90b57b7778c69d0c95373284c8dfa67b4d4ff1",
+      "classHash": "0x3212d821e8736f3cc4a9cab3f90b57b7778c69d0c95373284c8dfa67b4d4ff1",
+      "updatedAt": "2026-12-04T09:27:36.133Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AcceptDelivery.qpvapahe43bgq": {
-    "declaredAt": 1790688170747,
-    "classHash": "0x38227d1a6d3744089dad91325f4658f6bdd5d5b940e0c474d2d876a865900d3",
+    "declaredAt": 1796376464783,
+    "classHash": "0x16e8cd3f13d3cd44394f1f92999259d4bee6c30b61c6659bcb771449b0bc227",
     "baseline": {
-      "acceptedClassHash": "0x38227d1a6d3744089dad91325f4658f6bdd5d5b940e0c474d2d876a865900d3",
-      "classHash": "0x38227d1a6d3744089dad91325f4658f6bdd5d5b940e0c474d2d876a865900d3",
-      "updatedAt": "2026-09-29T13:23:21.772Z",
+      "acceptedClassHash": "0x16e8cd3f13d3cd44394f1f92999259d4bee6c30b61c6659bcb771449b0bc227",
+      "classHash": "0x16e8cd3f13d3cd44394f1f92999259d4bee6c30b61c6659bcb771449b0bc227",
+      "updatedAt": "2026-12-04T09:28:13.529Z",
       "reason": "updated on-chain class hash"
     },
-    "declareTxHash": "0x11f117610668036e15d5b852b1ec01cd8a4d31deac88db863c913dcdf4c4c21"
+    "declareTxHash": "0x5d47bc59aca3903c4f064db1b475c643041b6d2da102bb33c568ff03e907bfd"
   },
   "influence.CancelDelivery.qsmcj942nlk42": {
-    "declaredAt": 1731506068330,
-    "declareTxHash": "0x6b382718b19a1a6dad774642f9ddd3455b04a6ddf45feb164353b61284e3880",
-    "classHash": "0xbfeb0130bd3054384c5d5ea8f093d93a86f14ac783c25bf5ed00185b45001",
+    "declaredAt": 1796376534666,
+    "declareTxHash": "0x701dd0b9729a640324397c9cfdd1e2c40173f43a1572641b16a5321f0d56e49",
+    "classHash": "0x1e99ba1acfff3fdd82e2ff7aee3c5ffe2a9023020ac37ab105d4c7b244711b6",
     "baseline": {
-      "acceptedClassHash": "0xbfeb0130bd3054384c5d5ea8f093d93a86f14ac783c25bf5ed00185b45001",
-      "classHash": "0xf9d3e1bf8ea21f950978909d7b372d9474eb6b624ed8cbbe40d037237fcf5f",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x1e99ba1acfff3fdd82e2ff7aee3c5ffe2a9023020ac37ab105d4c7b244711b6",
+      "classHash": "0x1e99ba1acfff3fdd82e2ff7aee3c5ffe2a9023020ac37ab105d4c7b244711b6",
+      "updatedAt": "2026-12-04T09:29:22.248Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.PackageDelivery.5hat7fljb0ad8": {
-    "declaredAt": 1790683562718,
-    "declareTxHash": "0x1147ead7b4ebbb6e6e85c4b27f25f3aa072824459a266534f4d25370ce68650",
-    "classHash": "0x6e440ffd613aef504b65bebbb3e0faeb31626345888b203addbb05879496e47",
+    "declaredAt": 1796376569439,
+    "declareTxHash": "0x36ba295c87f8e55e62cb5dc69e0b66638d4073b82e92cbb0490e21731fd2589",
+    "classHash": "0x57870b72d5d492a950dbdb713406905a4e8c8d500ddec5bca5fd7d63f3fa65d",
     "baseline": {
-      "acceptedClassHash": "0x6e440ffd613aef504b65bebbb3e0faeb31626345888b203addbb05879496e47",
-      "classHash": "0x6e440ffd613aef504b65bebbb3e0faeb31626345888b203addbb05879496e47",
-      "updatedAt": "2026-09-29T12:06:33.490Z",
+      "acceptedClassHash": "0x57870b72d5d492a950dbdb713406905a4e8c8d500ddec5bca5fd7d63f3fa65d",
+      "classHash": "0x57870b72d5d492a950dbdb713406905a4e8c8d500ddec5bca5fd7d63f3fa65d",
+      "updatedAt": "2026-12-04T09:29:56.886Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ReceiveDelivery.pbrptgednulme": {
-    "declaredAt": 1716887283910,
-    "declareTxHash": "0x7e8473fab27e22c0e3f5668669370dfbe85abe7f384aec40dfbb9e22847a07a",
-    "classHash": "0x589a40e9cd8784359c066db1adaf6cf0d92322ce579fc0c19739649beae132",
+    "declaredAt": 1796299133847,
+    "declareTxHash": "0x34221f96813dbd8d413051ab659d5064da39a3e395c1e16da3ac733cb89e58a",
+    "classHash": "0x5f4ff8dba114c2b3f754f2741eaf6c0ddceaad64705e6153f6dc7e0949c6ec5",
     "baseline": {
-      "acceptedClassHash": "0x589a40e9cd8784359c066db1adaf6cf0d92322ce579fc0c19739649beae132",
-      "classHash": "0x45205c00afb341ca64fa8b155338a69da305c0a85fe56d597e87b14aa3d9f26",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x5f4ff8dba114c2b3f754f2741eaf6c0ddceaad64705e6153f6dc7e0949c6ec5",
+      "classHash": "0x5f4ff8dba114c2b3f754f2741eaf6c0ddceaad64705e6153f6dc7e0949c6ec5",
+      "updatedAt": "2026-12-03T11:59:19.029Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.SendDelivery.vb4cl0u8dame6": {
-    "declaredAt": 1790688211800,
-    "declareTxHash": "0x4de7fc83f427b9391a11a51250567d443b2b24a061add3033cff0c66f3a52b9",
-    "classHash": "0x1d3979baa5dbf63099ce7420678bdb9fec3bedd2585c538bcaadd4ad7e33dcd",
+    "declaredAt": 1796376605606,
+    "declareTxHash": "0x46cf5ae8c3428aeb71c6ef0d7a9320b0f6221701bc55db279cd34454a6f65",
+    "classHash": "0x5affdf9b7265ebf2befff86e4de479eb563773bf1986c30b085fc93ef34c2d5",
     "baseline": {
-      "acceptedClassHash": "0x1d3979baa5dbf63099ce7420678bdb9fec3bedd2585c538bcaadd4ad7e33dcd",
-      "classHash": "0x1d3979baa5dbf63099ce7420678bdb9fec3bedd2585c538bcaadd4ad7e33dcd",
-      "updatedAt": "2026-09-29T13:24:01.145Z",
+      "acceptedClassHash": "0x5affdf9b7265ebf2befff86e4de479eb563773bf1986c30b085fc93ef34c2d5",
+      "classHash": "0x5affdf9b7265ebf2befff86e4de479eb563773bf1986c30b085fc93ef34c2d5",
+      "updatedAt": "2026-12-04T09:30:35.216Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.SampleDepositStart.6bbmn0pcght0m": {
-    "declaredAt": 1792394516162,
-    "declareTxHash": "0x4a6e13cc4173197389a7be46b13b31b4d6ccb7d61ad435058605cde4d5a4276",
-    "classHash": "0x546a7c74590aebdf9411d797695391db960dae1c889b1f86b5484505fcf395b",
+    "declaredAt": 1796376643679,
+    "declareTxHash": "0x27443e80cd396a0cb3102d90247635c5de7c7230a62d49ffa5be61baaf16515",
+    "classHash": "0x29e711b272678e21d703e8af78b5a11e704b6ea1d0313b5e6281ff068d185d2",
     "baseline": {
-      "acceptedClassHash": "0x546a7c74590aebdf9411d797695391db960dae1c889b1f86b5484505fcf395b",
-      "classHash": "0x546a7c74590aebdf9411d797695391db960dae1c889b1f86b5484505fcf395b",
-      "updatedAt": "2026-10-19T07:22:24.984Z",
+      "acceptedClassHash": "0x29e711b272678e21d703e8af78b5a11e704b6ea1d0313b5e6281ff068d185d2",
+      "classHash": "0x29e711b272678e21d703e8af78b5a11e704b6ea1d0313b5e6281ff068d185d2",
+      "updatedAt": "2026-12-04T09:31:11.997Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.SampleDepositImprove.621mvdk321dre": {
-    "declaredAt": 1790688287323,
-    "classHash": "0x725c0c7693315212908faac0229ad79d8548867aab7a28b1519804fcc15b052",
+    "declaredAt": 1796376680904,
+    "classHash": "0x757514c5cef32f7fef47312558d94587882c32f6a2345ade34d995e0a155d16",
     "baseline": {
-      "acceptedClassHash": "0x725c0c7693315212908faac0229ad79d8548867aab7a28b1519804fcc15b052",
-      "classHash": "0x725c0c7693315212908faac0229ad79d8548867aab7a28b1519804fcc15b052",
-      "updatedAt": "2026-09-29T13:25:16.762Z",
+      "acceptedClassHash": "0x757514c5cef32f7fef47312558d94587882c32f6a2345ade34d995e0a155d16",
+      "classHash": "0x757514c5cef32f7fef47312558d94587882c32f6a2345ade34d995e0a155d16",
+      "updatedAt": "2026-12-04T09:31:49.903Z",
       "reason": "updated on-chain class hash"
     },
-    "declareTxHash": "0x37cabfe45dc98d8fc9404e42f9ac51df8284b556bee19864e6c9ed7d156fda5"
+    "declareTxHash": "0x3edff227d0505bedca82711e1afaf82628b627a020961fa037d3e4582f9faf0"
   },
   "influence.SampleDepositFinish.j0t7r18apj21c": {
-    "declaredAt": 1724663529276,
-    "declareTxHash": "0x5291fe87a68a4cd71fbdfbd1e032d67c0e1c0d40d7ff6b13399df3a11b4c95",
-    "classHash": "0x4247b4b4eef40ec5d47741f5cc911239c1bbd6768b86c240f4304687f70f017",
+    "declaredAt": 1796299280723,
+    "declareTxHash": "0x6c48d55617eea7ff132916ee735c39781de4e27c540d21aa6808c9d775829dd",
+    "classHash": "0x3f69f426eae24c934586aab135b54bce9e2687e902b35062ec592bebfee77a0",
     "baseline": {
-      "acceptedClassHash": "0x4247b4b4eef40ec5d47741f5cc911239c1bbd6768b86c240f4304687f70f017",
-      "classHash": "0xf901fd761ee77ab4bee2cada6c40715c6ad2956c4c4ff3ae1c0040aa5b0384",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x3f69f426eae24c934586aab135b54bce9e2687e902b35062ec592bebfee77a0",
+      "classHash": "0x3f69f426eae24c934586aab135b54bce9e2687e902b35062ec592bebfee77a0",
+      "updatedAt": "2026-12-03T12:01:49.045Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ListDepositForSale.of4178qiik4e4": {
-    "declaredAt": 1731506338891,
-    "declareTxHash": "0x1f1d59aa35534da089212b617ffbe90b150db1d697a51fa1d6f6073b5f66f84",
-    "classHash": "0x44063dc4d7b11f0fa79984d0e3a419a00654a422c181ae2609f202e3f45b118",
+    "declaredAt": 1796299311456,
+    "declareTxHash": "0x4d949b965c45736b76188a2619f9621a102dfb9dd6d864b9b89601ed4c0e2e5",
+    "classHash": "0x959ecbeb1226ed3e742b5acf615e7dc97622a83ec306ee270787fbdaa2edd3",
     "baseline": {
-      "acceptedClassHash": "0x44063dc4d7b11f0fa79984d0e3a419a00654a422c181ae2609f202e3f45b118",
-      "classHash": "0x63c0b2950012cd70d3936547c013fbc96b5d125dcc7ab73dca8d5d5bfcb3a70",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x959ecbeb1226ed3e742b5acf615e7dc97622a83ec306ee270787fbdaa2edd3",
+      "classHash": "0x959ecbeb1226ed3e742b5acf615e7dc97622a83ec306ee270787fbdaa2edd3",
+      "updatedAt": "2026-12-03T12:02:17.587Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.PurchaseDeposit.73ne7rb95fj40": {
-    "declaredAt": 1715588674778,
-    "declareTxHash": "0x37e1e1d783ded0ff7e0aae439843e920e56a505b67f9d68bb9c58fdb90b44ef",
-    "classHash": "0x7d658565e8e06adb7d129f28d2449243cdc5b95da6ccb49f6984a278abab521",
+    "declaredAt": 1796299339938,
+    "declareTxHash": "0x2117e8ab3b1565885fe18c0a02779d459c12519afde76ef57c416c994469aa0",
+    "classHash": "0x2cd71b2d0611cd1617ca85629831c280fae6662f89a5394099f7e6178b9f2d1",
     "baseline": {
-      "acceptedClassHash": "0x7d658565e8e06adb7d129f28d2449243cdc5b95da6ccb49f6984a278abab521",
-      "classHash": "0x70272de36560372a1a6b4aadbf57989b190d36c35142c756707cfd064436b10",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x2cd71b2d0611cd1617ca85629831c280fae6662f89a5394099f7e6178b9f2d1",
+      "classHash": "0x2cd71b2d0611cd1617ca85629831c280fae6662f89a5394099f7e6178b9f2d1",
+      "updatedAt": "2026-12-03T12:02:46.005Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.UnlistDepositForSale.qe5i25jnb49da": {
-    "declaredAt": 1731506367463,
-    "declareTxHash": "0x581857239f778a818c2b8ddcc65f854b62a06e32118170554f0800e66bf2c1d",
-    "classHash": "0x2c3ec7fdfbf8f7cf1bffc96b14c2dd64bbf6bb11fb64fd3140d75fdf159c281",
+    "declaredAt": 1796299368301,
+    "declareTxHash": "0x58215d77d697a5102ee2607fe62e593863ae07ca4c89ec232c6e694c2fa3e67",
+    "classHash": "0x6ce253986411d54f2a3dab17a30826ac30574ecddddd54a68b54c360eb0b9ec",
     "baseline": {
-      "acceptedClassHash": "0x2c3ec7fdfbf8f7cf1bffc96b14c2dd64bbf6bb11fb64fd3140d75fdf159c281",
-      "classHash": "0x23ebbade82846e0217a30200dc67a87721ce2637296950a7fe37807e03cae11",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x6ce253986411d54f2a3dab17a30826ac30574ecddddd54a68b54c360eb0b9ec",
+      "classHash": "0x6ce253986411d54f2a3dab17a30826ac30574ecddddd54a68b54c360eb0b9ec",
+      "updatedAt": "2026-12-03T12:03:14.967Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ActivateEmergency.th0efjs21cvqs": {
-    "declaredAt": 1731506405876,
-    "declareTxHash": "0x3e78d3e0e746dcb8c0b15fc4e37e41ecff90783a096818835f27bced9286f0e",
-    "classHash": "0xfd2fe9636e74bd21845a8a9207ad9d8b5e35b5928217deae994b4698a8723b",
+    "declaredAt": 1796376716360,
+    "declareTxHash": "0x5ff084b57d31e55e53c215663bae49192e1f9a27483ba360141707639cbf5b",
+    "classHash": "0x21d7216214e4928c91c463f03098eb39d86ddc275ca847786c93b3abfc7ea48",
     "baseline": {
-      "acceptedClassHash": "0xfd2fe9636e74bd21845a8a9207ad9d8b5e35b5928217deae994b4698a8723b",
-      "classHash": "0x5e34e674c9bd477486cca152cf44bd2b22e5d4c83f6022a4f45e8f9b5c67dda",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x21d7216214e4928c91c463f03098eb39d86ddc275ca847786c93b3abfc7ea48",
+      "classHash": "0x21d7216214e4928c91c463f03098eb39d86ddc275ca847786c93b3abfc7ea48",
+      "updatedAt": "2026-12-04T09:32:24.408Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.CollectEmergencyPropellant.gebc79fpjkrkg": {
-    "declaredAt": 1716887599375,
-    "declareTxHash": "0x79943e073bf63b9bad118d445f98478e8e1badb3ec3a568ea1ebab15bd88882",
-    "classHash": "0xd5fc613457ccaad492082abfd02937cc890d0c4bbe5348babdecfcba63392a",
+    "declaredAt": 1796376750026,
+    "declareTxHash": "0x5efba6c02d87b93cb0de71d5460182e3991fba28940209745f069ea02fc598d",
+    "classHash": "0x75939c7d4b07ad406c66d7d5dfc9a95fe817636021728d5362b4b5483eb7ca9",
     "baseline": {
-      "acceptedClassHash": "0xd5fc613457ccaad492082abfd02937cc890d0c4bbe5348babdecfcba63392a",
-      "classHash": "0x7c04e2f1190ceb252c00e28d567001cc41b8a9a2c2b08670a1f7a1301dbde12",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x75939c7d4b07ad406c66d7d5dfc9a95fe817636021728d5362b4b5483eb7ca9",
+      "classHash": "0x75939c7d4b07ad406c66d7d5dfc9a95fe817636021728d5362b4b5483eb7ca9",
+      "updatedAt": "2026-12-04T09:32:59.276Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.DeactivateEmergency.sub3fvk19hs7g": {
-    "declaredAt": 1716887637114,
-    "declareTxHash": "0x1fac801ab9db5e843e0daf5f59a3cbf9df9de4e83b58265ea33704c3d6b7537",
-    "classHash": "0x57c971a8a02de5f3d8fc0727e41973379ef7245c3f0f65e6a04656c4677616d",
+    "declaredAt": 1796376786079,
+    "declareTxHash": "0x1a19ca6786a329cce81180c3bc4ccb5ba4654ba7152612fa18999fb8f6a9611",
+    "classHash": "0x4e4685da3b8674b6600ddce96de8b35a71bcbdeaeaef036de76acda92609883",
     "baseline": {
-      "acceptedClassHash": "0x57c971a8a02de5f3d8fc0727e41973379ef7245c3f0f65e6a04656c4677616d",
-      "classHash": "0x3493622f2e653cdb0a34b71f6da1128611d6ef80c14d4ca78643433af119f42",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x4e4685da3b8674b6600ddce96de8b35a71bcbdeaeaef036de76acda92609883",
+      "classHash": "0x4e4685da3b8674b6600ddce96de8b35a71bcbdeaeaef036de76acda92609883",
+      "updatedAt": "2026-12-04T09:33:33.397Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.CreateSellOrder.bqvka5p65qp16": {
-    "declaredAt": 1790688328868,
-    "declareTxHash": "0x5b7470709b0737cbc5da77c29e4971dc694d5e8ca3a4a1722a541610ce87107",
-    "classHash": "0x2c4e5690a38103415f774f16a68787d031c5466738b1a23c090d5b8e2c9cad6",
+    "declaredAt": 1796376823291,
+    "declareTxHash": "0x3173ce9f3ee389215f5957822bff7be2fdedb5a8b968547e916a4acdff323a1",
+    "classHash": "0x1dc18afbeb12937c0e825e21b161dc9c78df3417a2d0dc96da2bb471a33e8d2",
     "baseline": {
-      "acceptedClassHash": "0x2c4e5690a38103415f774f16a68787d031c5466738b1a23c090d5b8e2c9cad6",
-      "classHash": "0x2c4e5690a38103415f774f16a68787d031c5466738b1a23c090d5b8e2c9cad6",
-      "updatedAt": "2026-09-29T13:25:59.382Z",
+      "acceptedClassHash": "0x1dc18afbeb12937c0e825e21b161dc9c78df3417a2d0dc96da2bb471a33e8d2",
+      "classHash": "0x1dc18afbeb12937c0e825e21b161dc9c78df3417a2d0dc96da2bb471a33e8d2",
+      "updatedAt": "2026-12-04T09:34:10.888Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.FillSellOrder.q5nnfn6daid4u": {
-    "declaredAt": 1790688366893,
-    "declareTxHash": "0xd81c103063afcd86e81e35ffec326556a4e9ac56c4c1a3f57f022882e4d29c",
-    "classHash": "0x345ef774c9320b8e003ad30f3a8abe18835707f99b63df14d7df64e09de444e",
+    "declaredAt": 1796376861022,
+    "declareTxHash": "0x143f03456c444ba1c20b42ac445eec1866a6b43256fad82dd1f7149195ed31a",
+    "classHash": "0x55c2b3fec5d7e333d5bba2b4550cbfab9dc998b393d0af3e9959d3511d901d9",
     "baseline": {
-      "acceptedClassHash": "0x345ef774c9320b8e003ad30f3a8abe18835707f99b63df14d7df64e09de444e",
-      "classHash": "0x345ef774c9320b8e003ad30f3a8abe18835707f99b63df14d7df64e09de444e",
-      "updatedAt": "2026-09-29T13:26:35.907Z",
+      "acceptedClassHash": "0x55c2b3fec5d7e333d5bba2b4550cbfab9dc998b393d0af3e9959d3511d901d9",
+      "classHash": "0x55c2b3fec5d7e333d5bba2b4550cbfab9dc998b393d0af3e9959d3511d901d9",
+      "updatedAt": "2026-12-04T09:34:50.523Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.CancelSellOrder.l23acv6j3lopk": {
-    "declaredAt": 1793355816790,
-    "declareTxHash": "0xb7a90c90fb1fa35ecded1092c3b0d1b27e3e37c0dc3d886b4869ddfff0a055",
-    "classHash": "0x5d839363dc23731bea46b88be5014726360047fab9447563f70c934410d58cd",
+    "declaredAt": 1796376899377,
+    "declareTxHash": "0x7a260d4485cf561af814857e1a4361a216341713aa6100361a946b5e558e787",
+    "classHash": "0x79fbe8370f75f0c3ac2e023dbef6101213687acb70f6c6724fddf933b81fe12",
     "baseline": {
-      "acceptedClassHash": "0x5d839363dc23731bea46b88be5014726360047fab9447563f70c934410d58cd",
-      "classHash": "0x5d839363dc23731bea46b88be5014726360047fab9447563f70c934410d58cd",
-      "updatedAt": "2026-10-30T10:24:03.885Z",
+      "acceptedClassHash": "0x79fbe8370f75f0c3ac2e023dbef6101213687acb70f6c6724fddf933b81fe12",
+      "classHash": "0x79fbe8370f75f0c3ac2e023dbef6101213687acb70f6c6724fddf933b81fe12",
+      "updatedAt": "2026-12-04T09:35:27.001Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.CreateBuyOrder.ggf0eqp4nrhie": {
-    "declaredAt": 1790688439691,
-    "declareTxHash": "0x60195d513e808d9f649394790b7b3125334c8742f800764a0743d4f9b3b03e3",
-    "classHash": "0x1beabf11492ea139c7c2a046bd117dff37a2648863c16798bbe50823e958c58",
+    "declaredAt": 1796376936242,
+    "declareTxHash": "0x41f842b81dd5cd3e2a21c9be4c4f004c79c741ce6111b539331089390d4ebb5",
+    "classHash": "0xf661b9507ee72fd955d8fbadff00ebd273d791281644d255d051d0d154af36",
     "baseline": {
-      "acceptedClassHash": "0x1beabf11492ea139c7c2a046bd117dff37a2648863c16798bbe50823e958c58",
-      "classHash": "0x1beabf11492ea139c7c2a046bd117dff37a2648863c16798bbe50823e958c58",
-      "updatedAt": "2026-09-29T13:27:51.729Z",
+      "acceptedClassHash": "0xf661b9507ee72fd955d8fbadff00ebd273d791281644d255d051d0d154af36",
+      "classHash": "0xf661b9507ee72fd955d8fbadff00ebd273d791281644d255d051d0d154af36",
+      "updatedAt": "2026-12-04T09:36:04.003Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.FillBuyOrder.oc1joa0in95h8": {
-    "declaredAt": 1793364089137,
-    "declareTxHash": "0x583651ff78bf92fcc1db7d9b1ed16dfacfba65c55c76f1b9685817fd6d097fa",
-    "classHash": "0x423692cb1e7d15267d7eaf85273ffbe9b70e3a21100682df3e4acb539d0dfdd",
+    "declaredAt": 1796376974027,
+    "declareTxHash": "0x5e61f89421f08b3eb0909e2b03a9d03d97734470c050d2288fd8aa65faf1279",
+    "classHash": "0x6a6897e9fbbbb8ef74086624a447a7d8cde6c9b33e4df6d21293ce90befb590",
     "baseline": {
-      "acceptedClassHash": "0x423692cb1e7d15267d7eaf85273ffbe9b70e3a21100682df3e4acb539d0dfdd",
-      "classHash": "0x423692cb1e7d15267d7eaf85273ffbe9b70e3a21100682df3e4acb539d0dfdd",
-      "updatedAt": "2026-10-30T12:41:58.982Z",
+      "acceptedClassHash": "0x6a6897e9fbbbb8ef74086624a447a7d8cde6c9b33e4df6d21293ce90befb590",
+      "classHash": "0x6a6897e9fbbbb8ef74086624a447a7d8cde6c9b33e4df6d21293ce90befb590",
+      "updatedAt": "2026-12-04T09:36:42.585Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AssignContractPolicy.ri9s6jgjltbce": {
-    "declaredAt": 1785481106022,
-    "declareTxHash": "0x4c06ec2f0ce625e8ec113eee53cdd6ffed51d4a75a1ed5b20719a0082096dd5",
-    "classHash": "0x7c2f7bb0f8fe8c2e3d13444524ba6836d0c7bb0c00d9000be12fe10903c5710",
+    "declaredAt": 1796300567426,
+    "declareTxHash": "0x76c09581d218b5c978d99a49ad1e98fd055a18094757d43b58df0b232808ef0",
+    "classHash": "0x61cdd7c3001f9ec393e55f079e4c4478a2c11eb5a4cb56eb915f35394d1cdaf",
     "baseline": {
-      "acceptedClassHash": "0x7c2f7bb0f8fe8c2e3d13444524ba6836d0c7bb0c00d9000be12fe10903c5710",
-      "classHash": "0x7c2f7bb0f8fe8c2e3d13444524ba6836d0c7bb0c00d9000be12fe10903c5710",
-      "updatedAt": "2026-07-31T06:59:02.269Z",
+      "acceptedClassHash": "0x61cdd7c3001f9ec393e55f079e4c4478a2c11eb5a4cb56eb915f35394d1cdaf",
+      "classHash": "0x61cdd7c3001f9ec393e55f079e4c4478a2c11eb5a4cb56eb915f35394d1cdaf",
+      "updatedAt": "2026-12-03T12:23:13.652Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AssignPrepaidMerklePolicy.634ia54getnka": {
-    "declaredAt": 1785481143909,
-    "declareTxHash": "0x4cf794b00e321d778b30adcc4a3079f590ecbbf934db7b7f077c4e96ca3757a",
-    "classHash": "0x3bfc6794aa3541a4597f80aabbdd1ce26f6073924da83823540fc22dff90d06",
+    "declaredAt": 1796300595894,
+    "declareTxHash": "0x66e3680f4cd699601b74672effcbd308a2349e98b22281fc59f1d719dcecc85",
+    "classHash": "0x60002552447f3638016f2429609eed39079c4671057ea92ffd01201ca1e79d2",
     "baseline": {
-      "acceptedClassHash": "0x3bfc6794aa3541a4597f80aabbdd1ce26f6073924da83823540fc22dff90d06",
-      "classHash": "0x3bfc6794aa3541a4597f80aabbdd1ce26f6073924da83823540fc22dff90d06",
-      "updatedAt": "2026-07-31T06:59:33.218Z",
+      "acceptedClassHash": "0x60002552447f3638016f2429609eed39079c4671057ea92ffd01201ca1e79d2",
+      "classHash": "0x60002552447f3638016f2429609eed39079c4671057ea92ffd01201ca1e79d2",
+      "updatedAt": "2026-12-03T12:23:42.330Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AssignPrepaidPolicy.nfq6r375o74js": {
-    "declaredAt": 1785481174856,
-    "declareTxHash": "0x23ffd629fdcacec8db3fb1c3be8daad65f1d1b708ce33b7ee059230d86ab241",
-    "classHash": "0x12ee71be24630d5054e062c54e22da6e5aa7b87619717ccc88b01de8308fa9e",
+    "declaredAt": 1796300624465,
+    "declareTxHash": "0x3716634534acf54f0dd86edad6a6b6ce1ec06a7c265794a7cc99a0e75378eea",
+    "classHash": "0x7cba243fee6d4ae1783deb8afa06066bcd17286d85718b2dfe935a2b287f12c",
     "baseline": {
-      "acceptedClassHash": "0x12ee71be24630d5054e062c54e22da6e5aa7b87619717ccc88b01de8308fa9e",
-      "classHash": "0x12ee71be24630d5054e062c54e22da6e5aa7b87619717ccc88b01de8308fa9e",
-      "updatedAt": "2026-07-31T07:00:03.960Z",
+      "acceptedClassHash": "0x7cba243fee6d4ae1783deb8afa06066bcd17286d85718b2dfe935a2b287f12c",
+      "classHash": "0x7cba243fee6d4ae1783deb8afa06066bcd17286d85718b2dfe935a2b287f12c",
+      "updatedAt": "2026-12-03T12:24:12.565Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AssignPublicPolicy.hmdtshgvcihuc": {
-    "declaredAt": 1785481205477,
-    "declareTxHash": "0x24552b36afb743df48d8a7b1d73523784ad5ee48b8ba48b2774e035b89d4916",
-    "classHash": "0x18bc4f730753a3bb7ea27e23c7b342e25e2209f19bae1179f4a8fa2ecc1b0ea",
+    "declaredAt": 1796300654542,
+    "declareTxHash": "0xe0c01c3c149647e844de6ab52c157fa76147afdbb2bc53b4de99d1eee2d7f6",
+    "classHash": "0x443e76b07554a26d9051fdd68f5822071e1473bc85f16cea43aae6e65f24cc7",
     "baseline": {
-      "acceptedClassHash": "0x18bc4f730753a3bb7ea27e23c7b342e25e2209f19bae1179f4a8fa2ecc1b0ea",
-      "classHash": "0x18bc4f730753a3bb7ea27e23c7b342e25e2209f19bae1179f4a8fa2ecc1b0ea",
-      "updatedAt": "2026-07-31T07:00:35.906Z",
+      "acceptedClassHash": "0x443e76b07554a26d9051fdd68f5822071e1473bc85f16cea43aae6e65f24cc7",
+      "classHash": "0x443e76b07554a26d9051fdd68f5822071e1473bc85f16cea43aae6e65f24cc7",
+      "updatedAt": "2026-12-03T12:24:41.042Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.RemoveContractPolicy.o8c09f4qdgr8o": {
-    "declaredAt": 1731506831629,
-    "declareTxHash": "0x1b78adb42b1cc7869b0fc1959388f12079355eb541fb303d0487f7ef6315a9",
-    "classHash": "0x51c9d6116d59de31d80d5f70090a925df3f79e024b50837a0f42e5cdf50d7d7",
+    "declaredAt": 1796300682787,
+    "declareTxHash": "0xc1e30015b47d012435cd0d0b5881ef018b425bf281157d02d478a018724e05",
+    "classHash": "0x636f52281d5d6b71aca46273ac4d87d2677c4a609bb5d654857dc3b5ef5d796",
     "baseline": {
-      "acceptedClassHash": "0x51c9d6116d59de31d80d5f70090a925df3f79e024b50837a0f42e5cdf50d7d7",
-      "classHash": "0x10f8eb985efdccf0b688b1742dac3f945799c7dcd983139fc6d6635e3afdaa4",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x636f52281d5d6b71aca46273ac4d87d2677c4a609bb5d654857dc3b5ef5d796",
+      "classHash": "0x636f52281d5d6b71aca46273ac4d87d2677c4a609bb5d654857dc3b5ef5d796",
+      "updatedAt": "2026-12-03T12:25:08.071Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.RemovePrepaidPolicy.g7p2knc1hbf5a": {
-    "declaredAt": 1731506862757,
-    "declareTxHash": "0x1db79c55f8531062ecae03c2e5b5603c7057cbd831a9241a7b066263d4110e5",
-    "classHash": "0x7db26f6e0c613957005459cc9a2bed3597e0a9fcaaf83d010f43d6cb8c7f170",
+    "declaredAt": 1796300709959,
+    "declareTxHash": "0x3fb6b28852fec439b7e19eac3228603803c9d255dc786fa872eed33f1a0adbf",
+    "classHash": "0x7ed5009db96b0d96c355f8b870728cc7e5c3eb804332000b73f5be605fb649e",
     "baseline": {
-      "acceptedClassHash": "0x7db26f6e0c613957005459cc9a2bed3597e0a9fcaaf83d010f43d6cb8c7f170",
-      "classHash": "0x75bc00ecb76ff343abb4c0de6b5025b72c54ddccdd12e5d918e0bc33c42af4",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x7ed5009db96b0d96c355f8b870728cc7e5c3eb804332000b73f5be605fb649e",
+      "classHash": "0x7ed5009db96b0d96c355f8b870728cc7e5c3eb804332000b73f5be605fb649e",
+      "updatedAt": "2026-12-03T12:25:36.324Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.RemovePrepaidMerklePolicy.8og1kccvne80c": {
-    "declaredAt": 1731506893999,
-    "declareTxHash": "0x22349e1296bbe6063146b84f1212545d664e95663d47f8a45a2311e6de17935",
-    "classHash": "0xdcd7bb941cfe72283493eb5497f08c76a3eb198f8ba612265590ff516f078c",
+    "declaredAt": 1796300738046,
+    "declareTxHash": "0x6093afc901dc751437ae75f32fb2d513d1b4e66b0a09e7c333b0f8d6cb833cc",
+    "classHash": "0x7886edf225ee0e356c9fa127c1a404a2d5009e7db90d833434ab87acd6c2ef",
     "baseline": {
-      "acceptedClassHash": "0xdcd7bb941cfe72283493eb5497f08c76a3eb198f8ba612265590ff516f078c",
-      "classHash": "0x3b571e8e0605d6919bff2d65fe57f09fce75078666730e80041a5165e265c3c",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x7886edf225ee0e356c9fa127c1a404a2d5009e7db90d833434ab87acd6c2ef",
+      "classHash": "0x7886edf225ee0e356c9fa127c1a404a2d5009e7db90d833434ab87acd6c2ef",
+      "updatedAt": "2026-12-03T12:26:05.358Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.RemovePublicPolicy.f4c6au6sotmvu": {
-    "declaredAt": 1731506924427,
-    "declareTxHash": "0x46f691cff64a1c6b4912899dde2ff6258ed6a349e2cf9758d53614a2a9b9060",
-    "classHash": "0x551b87e4172db7041d5ca5029820b0df9ed22be02f93da8202dc0526d6bc386",
+    "declaredAt": 1796300766902,
+    "declareTxHash": "0x202f227caee5055ee4e04a6a5247608beece3923cb3b8b9ae3777e2b7ca765c",
+    "classHash": "0x131622db727ee9c7e206d7667fbb52f7d7a312efc7c3bc16d64b556e24ab05b",
     "baseline": {
-      "acceptedClassHash": "0x551b87e4172db7041d5ca5029820b0df9ed22be02f93da8202dc0526d6bc386",
-      "classHash": "0x29160846c5e68e34ce7ec93048fd9f3a1a2a660dfbcf6b6146047a814945fc",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x131622db727ee9c7e206d7667fbb52f7d7a312efc7c3bc16d64b556e24ab05b",
+      "classHash": "0x131622db727ee9c7e206d7667fbb52f7d7a312efc7c3bc16d64b556e24ab05b",
+      "updatedAt": "2026-12-03T12:26:32.523Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.AssembleShipFinish.7p54hvdf6umk8": {
-    "declaredAt": 1790688516766,
-    "declareTxHash": "0x978cd9025d00a1a417b7a4b59f55ac724e7235c048d0047672e9ecfe98e46c",
-    "classHash": "0x17cf7966ac2beb09fbd78de194d3e4968ecffa94dee1af2e049fe34d2cfead5",
+    "declaredAt": 1796377009928,
+    "declareTxHash": "0x3dcab006b20a6621e3ff77e175052fb0790b5b91f929ae344521618f9af9c53",
+    "classHash": "0x20c766ccb7f280a0a9dea49a1e2259407e7463c73beaa9425391cd5ca23549d",
     "baseline": {
-      "acceptedClassHash": "0x17cf7966ac2beb09fbd78de194d3e4968ecffa94dee1af2e049fe34d2cfead5",
-      "classHash": "0x17cf7966ac2beb09fbd78de194d3e4968ecffa94dee1af2e049fe34d2cfead5",
-      "updatedAt": "2026-09-29T13:29:06.472Z",
+      "acceptedClassHash": "0x20c766ccb7f280a0a9dea49a1e2259407e7463c73beaa9425391cd5ca23549d",
+      "classHash": "0x20c766ccb7f280a0a9dea49a1e2259407e7463c73beaa9425391cd5ca23549d",
+      "updatedAt": "2026-12-04T09:37:16.937Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AssembleShipStart.nau4kbqdcnn2c": {
-    "declaredAt": 1792394569411,
-    "declareTxHash": "0x788b9f05d698353e222412bdda2763628693b65c9bd3557cba033b6af84cd1e",
-    "classHash": "0x2372a72c1d9f6da4858208a789fd081200615c45bc026af913a02d4860429af",
+    "declaredAt": 1796377047540,
+    "declareTxHash": "0x14badb8459d21c3451c2ce57c08e1d800a0a9435bfd68cefdbc9a4705893919",
+    "classHash": "0x61bd1d6c959d8a12043fa28f846a95e9be21be9b17044827639677c91c2eac4",
     "baseline": {
-      "acceptedClassHash": "0x2372a72c1d9f6da4858208a789fd081200615c45bc026af913a02d4860429af",
-      "classHash": "0x2372a72c1d9f6da4858208a789fd081200615c45bc026af913a02d4860429af",
-      "updatedAt": "2026-10-19T07:23:17.915Z",
+      "acceptedClassHash": "0x61bd1d6c959d8a12043fa28f846a95e9be21be9b17044827639677c91c2eac4",
+      "classHash": "0x61bd1d6c959d8a12043fa28f846a95e9be21be9b17044827639677c91c2eac4",
+      "updatedAt": "2026-12-04T09:37:56.672Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ExtractResourceFinish.8gd6p6pl57pto": {
-    "declaredAt": 1719945296200,
-    "declareTxHash": "0xb6e0d5af272e61eb7e2a209fdcc7d9e74dce0598fd055eef4c0a003433b708",
-    "classHash": "0x2286f9ed18df5560900eec530c414ce7ba9703790ad7dfb7a1a1ce656e95061",
+    "declaredAt": 1796300869561,
+    "declareTxHash": "0x4c74a1d9b2ca338dc728ec6c021ad339e302116a32355a98c51a2271c765f0d",
+    "classHash": "0x37ae780e27877854a16463886d62d3a522499734a92a76b03bbc44655fb222f",
     "baseline": {
-      "acceptedClassHash": "0x2286f9ed18df5560900eec530c414ce7ba9703790ad7dfb7a1a1ce656e95061",
-      "classHash": "0x4e43783d453d478db4951ecba0f1f633481c90942618184d4ad25c87b0b77d6",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x37ae780e27877854a16463886d62d3a522499734a92a76b03bbc44655fb222f",
+      "classHash": "0x37ae780e27877854a16463886d62d3a522499734a92a76b03bbc44655fb222f",
+      "updatedAt": "2026-12-03T12:28:14.583Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ExtractResourceStart.t63uor93nvd0o": {
-    "declaredAt": 1792394606468,
-    "declareTxHash": "0x670c7a76b6a57ca851cb1f9aee1458922a5868ed03a165be3e38bc1c65728b4",
-    "classHash": "0x174f97e2a74d8e1ad464e85302dc5b593c4bdcb7304fa944c9c1bf6c21dab0b",
+    "declaredAt": 1796377087737,
+    "declareTxHash": "0x32faa0a198d57b8e5a11b2afeeea55c6179ba6e161d1096d6f38697e07c77f4",
+    "classHash": "0x583128b4e9e05b8e2b5a40dcc8d1ee63514c390242d837c18646e5079b3ca5c",
     "baseline": {
-      "acceptedClassHash": "0x174f97e2a74d8e1ad464e85302dc5b593c4bdcb7304fa944c9c1bf6c21dab0b",
-      "classHash": "0x174f97e2a74d8e1ad464e85302dc5b593c4bdcb7304fa944c9c1bf6c21dab0b",
-      "updatedAt": "2026-10-19T07:23:55.855Z",
+      "acceptedClassHash": "0x583128b4e9e05b8e2b5a40dcc8d1ee63514c390242d837c18646e5079b3ca5c",
+      "classHash": "0x583128b4e9e05b8e2b5a40dcc8d1ee63514c390242d837c18646e5079b3ca5c",
+      "updatedAt": "2026-12-04T09:38:37.466Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ProcessProductsFinish.hleq9se560a94": {
-    "declaredAt": 1721134643937,
-    "declareTxHash": "0x3cdb7cb5541ab35077412e56e26f32f71eb26cc1b63498c1acf5d2826372e13",
-    "classHash": "0x3a350cc2540d8c608feafe3d337291776a1f02a3a640fc3a4e4a6160a608a0e",
+    "declaredAt": 1796300940489,
+    "declareTxHash": "0x72b20391712d2cb21ccae552c0a6f08d4d286cc9051d10106c85ad952eba1f4",
+    "classHash": "0x6fb15f38c0ebf2cf106d4fef28c3e10bdce8e46c67d10732eabee60dbcbfc24",
     "baseline": {
-      "acceptedClassHash": "0x3a350cc2540d8c608feafe3d337291776a1f02a3a640fc3a4e4a6160a608a0e",
-      "classHash": "0x4b3bf5c38e18a03153e5959339b8451fc818fd1bb04e0485420247c42ffacd6",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x6fb15f38c0ebf2cf106d4fef28c3e10bdce8e46c67d10732eabee60dbcbfc24",
+      "classHash": "0x6fb15f38c0ebf2cf106d4fef28c3e10bdce8e46c67d10732eabee60dbcbfc24",
+      "updatedAt": "2026-12-03T12:29:27.597Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ProcessProductsStart.20o03un79i5ua": {
-    "declaredAt": 1792394644836,
-    "declareTxHash": "0x507c4856331956f393da20c7a980f8b296c5d6ee664f1d2690c54701453efd8",
-    "classHash": "0x31257fe78feaef0bdd3cbcfef6535a1f724ddc05caafac7ed182419d5fdb3ed",
+    "declaredAt": 1796377128961,
+    "declareTxHash": "0x2a3955c04bcd64fa6dd9648f33320bb8e335e8b45fbe0938a566728cab23d4a",
+    "classHash": "0x51b96c8fafe10d96f5bab81745a4fb603c1c4a01d712eac7b8d54329e2e279c",
     "baseline": {
-      "acceptedClassHash": "0x31257fe78feaef0bdd3cbcfef6535a1f724ddc05caafac7ed182419d5fdb3ed",
-      "classHash": "0x31257fe78feaef0bdd3cbcfef6535a1f724ddc05caafac7ed182419d5fdb3ed",
-      "updatedAt": "2026-10-19T07:24:33.184Z",
+      "acceptedClassHash": "0x51b96c8fafe10d96f5bab81745a4fb603c1c4a01d712eac7b8d54329e2e279c",
+      "classHash": "0x51b96c8fafe10d96f5bab81745a4fb603c1c4a01d712eac7b8d54329e2e279c",
+      "updatedAt": "2026-12-04T09:39:19.917Z",
       "reason": "updated on-chain class hash"
     }
   },
@@ -768,101 +769,101 @@
     }
   },
   "influence.PurchaseAdalian.pjihh1oa45lgq": {
-    "declaredAt": 1717576634091,
-    "declareTxHash": "0x350008ac9e9afea12890bb24f224d4580f7ed4f472d5d49434a067e3b46b5d9",
-    "classHash": "0x7bf346527eaf8159977b40b74553bfe898530953ebcc2e9375c9427cd993265",
+    "declaredAt": 1796305970419,
+    "declareTxHash": "0x5e55841f21ba256ca50e3eadb45e82c2bacfb7b85bfb3463e64c2f95f9e517",
+    "classHash": "0x5a6e3d1fe4f97db8a9ad4be3989e49395ee61136ec657efd3982612c70c2484",
     "baseline": {
-      "acceptedClassHash": "0x7bf346527eaf8159977b40b74553bfe898530953ebcc2e9375c9427cd993265",
-      "classHash": "0x22a97042f26885f0bd1f610f085e5af1705c78e6d3604da0b51db339305c67f",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x5a6e3d1fe4f97db8a9ad4be3989e49395ee61136ec657efd3982612c70c2484",
+      "classHash": "0x5a6e3d1fe4f97db8a9ad4be3989e49395ee61136ec657efd3982612c70c2484",
+      "updatedAt": "2026-12-03T13:53:16.962Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.PurchaseAsteroid.4q3pphuerbqbg": {
-    "declaredAt": 1717575578998,
-    "declareTxHash": "0x5ce5bbbd1ad7bcb16511be75ca0bab2406fd352dd699fb564cbf21907071f5d",
-    "classHash": "0xd4593bc9c25d42f6a14b2f73ef2980c8120fabb74eede452589f464c00a143",
+    "declaredAt": 1796305999170,
+    "declareTxHash": "0x43ad03f7b5344ce6046cb7256e05ea48131bb4528fbe0ea6408aa3431b5f82e",
+    "classHash": "0x2ceb49b4c5c1527f4288bd59fb636bcdf43a8cff99e8fa676a917c807e570f8",
     "baseline": {
-      "acceptedClassHash": "0xd4593bc9c25d42f6a14b2f73ef2980c8120fabb74eede452589f464c00a143",
-      "classHash": "0x4c51657add9804187d2e4aa1e400a7cb165285479845cff78e8e04e096a280f",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x2ceb49b4c5c1527f4288bd59fb636bcdf43a8cff99e8fa676a917c807e570f8",
+      "classHash": "0x2ceb49b4c5c1527f4288bd59fb636bcdf43a8cff99e8fa676a917c807e570f8",
+      "updatedAt": "2026-12-03T13:53:45.567Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ScanResourcesFinish.8u43riaeju4eq": {
-    "declaredAt": 1731507251758,
-    "declareTxHash": "0x37d6bf7e30aca8993a7bf7df9f251a2164e97a45e3ef242cf78a7ec4947e8af",
-    "classHash": "0x3a9b8b4c8772a1b015570ccfa506ee9bfe92286bdd9b25a9b6e80295b8e8f7",
+    "declaredAt": 1796306028149,
+    "declareTxHash": "0x6e8f2a36506c044d05146a0e210a6d77a0ea67fa83f15ca7c8704541379b23e",
+    "classHash": "0x71f1a5a3181ca73175566fcb4f151a97a14ac7fc35f643051477b71e21d4704",
     "baseline": {
-      "acceptedClassHash": "0x3a9b8b4c8772a1b015570ccfa506ee9bfe92286bdd9b25a9b6e80295b8e8f7",
-      "classHash": "0x34ee53d00f5d9c238ee580fe7d8203d0803521149ed1a71ec5b298692a81bf3",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x71f1a5a3181ca73175566fcb4f151a97a14ac7fc35f643051477b71e21d4704",
+      "classHash": "0x71f1a5a3181ca73175566fcb4f151a97a14ac7fc35f643051477b71e21d4704",
+      "updatedAt": "2026-12-03T13:54:15.644Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ScanResourcesStart.cpr38es4evgq6": {
-    "declaredAt": 1731507288339,
-    "declareTxHash": "0x7f32cb3e418500e37d8020a960632235129eb283dc757553b62a20f20318505",
-    "classHash": "0x16a6b4291715add980f018dfaa05f2ad75acbf524f7c89f4dabec97a30ecb7a",
+    "declaredAt": 1796306058460,
+    "declareTxHash": "0x19e0d59cba71be99de5adcb59dbed17b04f2cfdfc50b7c4ca4c58a3d8389a9c",
+    "classHash": "0x6c2d7149817d297fc91b4f15679f8586caacac528d961509b5033315427d276",
     "baseline": {
-      "acceptedClassHash": "0x16a6b4291715add980f018dfaa05f2ad75acbf524f7c89f4dabec97a30ecb7a",
-      "classHash": "0x463f84c960dfce7da89f3717b916c15f45d80bcffe481d14692500f4bdaeef",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x6c2d7149817d297fc91b4f15679f8586caacac528d961509b5033315427d276",
+      "classHash": "0x6c2d7149817d297fc91b4f15679f8586caacac528d961509b5033315427d276",
+      "updatedAt": "2026-12-03T13:54:46.143Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ScanSurfaceFinish.24jho5nllhsos": {
-    "declaredAt": 1731507321031,
-    "declareTxHash": "0x756636ed1632fd5a4aa0ed2925891898446ee9b3a11b4b7d11deb065a1b9f40",
-    "classHash": "0x20e26ec67ad66795ade274056aa2251354f1b3c9bb74439b9c497e227b6d94f",
+    "declaredAt": 1796306088136,
+    "declareTxHash": "0x7e322f8ac5c94322833cc1ba4364ad2cf2a29903a3404740b433636cc504ba",
+    "classHash": "0x596298374aa665b15962366a3f10f815e3eba7cb4e6906b473cd50236c5d585",
     "baseline": {
-      "acceptedClassHash": "0x20e26ec67ad66795ade274056aa2251354f1b3c9bb74439b9c497e227b6d94f",
-      "classHash": "0x527b9cc7d21295cb64dea1b8d20ffec6947036673f0968db4d34cab07854297",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x596298374aa665b15962366a3f10f815e3eba7cb4e6906b473cd50236c5d585",
+      "classHash": "0x596298374aa665b15962366a3f10f815e3eba7cb4e6906b473cd50236c5d585",
+      "updatedAt": "2026-12-03T13:55:14.699Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ScanSurfaceStart.44s3jqnh4ok56": {
-    "declaredAt": 1731507355397,
-    "declareTxHash": "0x101d7baecd0739b6f9acc9358287a08a3fb5372773fd89da3e24eb8a30765aa",
-    "classHash": "0x308bfedc7426a194b68e9b9b99efc43b9f48d0b21d3340abf617180e77764a6",
+    "declaredAt": 1796306117159,
+    "declareTxHash": "0x2a30de1e3886a9e6f29bb39c42327c3e5df851ce5a7ad2b5a6a79e5d97fddf9",
+    "classHash": "0xce7fcd0dda0f28cbf353682c56df676f13ebec1cba5fc9025002bf4641ec24",
     "baseline": {
-      "acceptedClassHash": "0x308bfedc7426a194b68e9b9b99efc43b9f48d0b21d3340abf617180e77764a6",
-      "classHash": "0x44137f84e1f20484cf684a9033850eb0afa4f3cae4519a5ac792678384cfb91",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0xce7fcd0dda0f28cbf353682c56df676f13ebec1cba5fc9025002bf4641ec24",
+      "classHash": "0xce7fcd0dda0f28cbf353682c56df676f13ebec1cba5fc9025002bf4641ec24",
+      "updatedAt": "2026-12-03T13:55:43.636Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.SeedAsteroids.kc4j2mt5p2jq2": {
-    "declaredAt": 1785481345589,
-    "declareTxHash": "0x5944b29134b89922b6c9a4da47d8fdfe6f2e84cc0b108f366bcc3133658a466",
-    "classHash": "0x1bcd828d9c0d8a0003b0a4ad74a3292ec2038011918c1518c58ef86552e1e9f",
+    "declaredAt": 1796306171818,
+    "declareTxHash": "0x7752ca7c0bc6bb1197c951dbacc2d7e49811ea29bb9c45026904742fc836cd9",
+    "classHash": "0x3f0f3464032a0e3f18494c33a6a0e45e6d5725c624106b0258c7df7b9e30e32",
     "baseline": {
-      "acceptedClassHash": "0x1bcd828d9c0d8a0003b0a4ad74a3292ec2038011918c1518c58ef86552e1e9f",
-      "classHash": "0x1bcd828d9c0d8a0003b0a4ad74a3292ec2038011918c1518c58ef86552e1e9f",
-      "updatedAt": "2026-07-31T07:02:56.366Z",
+      "acceptedClassHash": "0x3f0f3464032a0e3f18494c33a6a0e45e6d5725c624106b0258c7df7b9e30e32",
+      "classHash": "0x3f0f3464032a0e3f18494c33a6a0e45e6d5725c624106b0258c7df7b9e30e32",
+      "updatedAt": "2026-12-03T13:56:37.586Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.SeedCrewmates.1svehstsv70n0": {
-    "declaredAt": 1785481377714,
-    "declareTxHash": "0x732c69f339137c55d100454822bbb0b9c3614d4d1760124c49d6ee47d28432b",
-    "classHash": "0x5ad1b820d0673210256e082543bcfff29dc17fcbfd5a3481eea4e2b1e7e094a",
+    "declaredAt": 1796306199022,
+    "declareTxHash": "0x4b91c416fa91b7e6f9051bcba67fa9641d0d54b13612b23d11196451a6a8d25",
+    "classHash": "0x4340262686db7196be1c17805c4efcc40f27307de9f9d2ae4f93e83cb4073bd",
     "baseline": {
-      "acceptedClassHash": "0x5ad1b820d0673210256e082543bcfff29dc17fcbfd5a3481eea4e2b1e7e094a",
-      "classHash": "0x5ad1b820d0673210256e082543bcfff29dc17fcbfd5a3481eea4e2b1e7e094a",
-      "updatedAt": "2026-07-31T07:03:27.084Z",
+      "acceptedClassHash": "0x4340262686db7196be1c17805c4efcc40f27307de9f9d2ae4f93e83cb4073bd",
+      "classHash": "0x4340262686db7196be1c17805c4efcc40f27307de9f9d2ae4f93e83cb4073bd",
+      "updatedAt": "2026-12-03T13:57:04.173Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.SeedHabitat.12g447krutuh6": {
-    "declaredAt": 1785481446180,
-    "declareTxHash": "0x24632d0d05264dce906be3a801443a27932017d5a118c72df045e173e90ab6",
-    "classHash": "0x5bd409ce86ec6ce6f0a66011a2e5e35ab15691cf81c2433b1b02a68ba4c5f58",
+    "declaredAt": 1796306258347,
+    "declareTxHash": "0x2741772a37c391a3c8b5fdf730899ed42ba8800a21274dbec6e89417014347d",
+    "classHash": "0x49fd79fe19df30e3936d53e2f8a179def7df3774f2fac660a047f9fc546c1ad",
     "baseline": {
-      "acceptedClassHash": "0x5bd409ce86ec6ce6f0a66011a2e5e35ab15691cf81c2433b1b02a68ba4c5f58",
-      "classHash": "0x5bd409ce86ec6ce6f0a66011a2e5e35ab15691cf81c2433b1b02a68ba4c5f58",
-      "updatedAt": "2026-07-31T07:04:36.000Z",
+      "acceptedClassHash": "0x49fd79fe19df30e3936d53e2f8a179def7df3774f2fac660a047f9fc546c1ad",
+      "classHash": "0x49fd79fe19df30e3936d53e2f8a179def7df3774f2fac660a047f9fc546c1ad",
+      "updatedAt": "2026-12-03T13:58:04.528Z",
       "reason": "updated on-chain class hash"
     }
   },
@@ -872,69 +873,69 @@
     "classHash": "0x2bd74e2bdda18003d7064c9a72202a06247d9a95a6d453232d990e0b78ee2ba"
   },
   "influence.DockShip.56ddq68pgi6vg": {
-    "declaredAt": 1790688681828,
-    "declareTxHash": "0x25acf2b80c4bfc697a05a9ddc585174eb8350745272fd746cb315e1b1bacffc",
-    "classHash": "0x5d0a08dfd48d995469456c64d5be06a5fda9ea3680dc37ff427a830cae09424",
+    "declaredAt": 1796377169593,
+    "declareTxHash": "0x4def0ff32bde8eea5df944e2ba4e3c1b59e83b45534a1ec4a7cff43f86783e6",
+    "classHash": "0x47035cb064658a4b5c323b0f995168f3a6edd522165019787f7a94b0cd0e8f9",
     "baseline": {
-      "acceptedClassHash": "0x5d0a08dfd48d995469456c64d5be06a5fda9ea3680dc37ff427a830cae09424",
-      "classHash": "0x5d0a08dfd48d995469456c64d5be06a5fda9ea3680dc37ff427a830cae09424",
-      "updatedAt": "2026-09-29T13:31:51.401Z",
+      "acceptedClassHash": "0x47035cb064658a4b5c323b0f995168f3a6edd522165019787f7a94b0cd0e8f9",
+      "classHash": "0x47035cb064658a4b5c323b0f995168f3a6edd522165019787f7a94b0cd0e8f9",
+      "updatedAt": "2026-12-04T09:39:57.345Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.TransitBetweenFinish.j6u197m3clens": {
-    "declaredAt": 1731507461363,
-    "declareTxHash": "0x789ee5c5ae6a71fe5011a797ab17d38df4ad68504f7ea76471e4f714c74bc60",
-    "classHash": "0x78e011c92b923c7c4ed4cdacebc840ff907963f57191925dc74194c1e29b52b",
+    "declaredAt": 1796306356158,
+    "declareTxHash": "0x6de4c0510d1b12475b3bdb08388d928b0f47d7e82070cb817f63bd09613ea61",
+    "classHash": "0x56bb2f6bc825eddf5081b5efa7594987d11855b86252bc7474a87a21fc471c8",
     "baseline": {
-      "acceptedClassHash": "0x78e011c92b923c7c4ed4cdacebc840ff907963f57191925dc74194c1e29b52b",
-      "classHash": "0x2406a3aa27c5739be53bb1e7748ac1eff212ee3d4df4dfff66b5f822fa0f6ed",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x56bb2f6bc825eddf5081b5efa7594987d11855b86252bc7474a87a21fc471c8",
+      "classHash": "0x56bb2f6bc825eddf5081b5efa7594987d11855b86252bc7474a87a21fc471c8",
+      "updatedAt": "2026-12-03T13:59:41.473Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.TransitBetweenStart.bsvr303utajf6": {
-    "declaredAt": 1792394690875,
-    "declareTxHash": "0x7f9b26673be61ff521a84b22536489f39693d751c129ab8c35f03aff2facdc9",
-    "classHash": "0x5af166a4ee0d1a278d5e765e66d5227e5a7b6bf469584d4ecae526045fc1efc",
+    "declaredAt": 1796377206037,
+    "declareTxHash": "0x58e6a9499422a0bf6ee90819d42ba6bf1b0a114387b79bb2ef1c2dc0c26cd88",
+    "classHash": "0x2080c67d68d91382005d816e0a84061e4ea1d8a5be681d2383055e05e66775d",
     "baseline": {
-      "acceptedClassHash": "0x5af166a4ee0d1a278d5e765e66d5227e5a7b6bf469584d4ecae526045fc1efc",
-      "classHash": "0x5af166a4ee0d1a278d5e765e66d5227e5a7b6bf469584d4ecae526045fc1efc",
-      "updatedAt": "2026-10-19T07:25:19.271Z",
+      "acceptedClassHash": "0x2080c67d68d91382005d816e0a84061e4ea1d8a5be681d2383055e05e66775d",
+      "classHash": "0x2080c67d68d91382005d816e0a84061e4ea1d8a5be681d2383055e05e66775d",
+      "updatedAt": "2026-12-04T09:40:33.651Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.UndockShip.8vb7ev6ori9b2": {
-    "declaredAt": 1790688722044,
-    "declareTxHash": "0x4a302b226ef441884101bb877c4a2b5196234533a14bfd1f24d979882ff376b",
-    "classHash": "0x3100c18f6e9f841783b4179c8dad9d58f8b16678a68594f8a3427293c8e094b",
+    "declaredAt": 1796377242422,
+    "declareTxHash": "0x14ae208dc100f93bff8294bcea06a8690af901304ec7e03b92a02669901edd8",
+    "classHash": "0x7d89a7cae50d83e42ad24f4ac98f1e4e113e629a8aeab51882fdf9914cc49ff",
     "baseline": {
-      "acceptedClassHash": "0x3100c18f6e9f841783b4179c8dad9d58f8b16678a68594f8a3427293c8e094b",
-      "classHash": "0x3100c18f6e9f841783b4179c8dad9d58f8b16678a68594f8a3427293c8e094b",
-      "updatedAt": "2026-09-29T13:32:30.294Z",
+      "acceptedClassHash": "0x7d89a7cae50d83e42ad24f4ac98f1e4e113e629a8aeab51882fdf9914cc49ff",
+      "classHash": "0x7d89a7cae50d83e42ad24f4ac98f1e4e113e629a8aeab51882fdf9914cc49ff",
+      "updatedAt": "2026-12-04T09:41:11.085Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AnnotateEvent.smrrmpp4slcj2": {
-    "declaredAt": 1784202024955,
-    "declareTxHash": "0x268d50c973db211a8cf6c103a425700b94bc8be7303768f31845666fc9ce3ed",
-    "classHash": "0x112a7a977a2b297ca65376f8c9a0c77847e0e9eadb86be0571c0eb6daa19d",
+    "declaredAt": 1796306514362,
+    "declareTxHash": "0x27f22b9f93fd544bd7d4261df55ba732301f992459846ecc10c6270467569ba",
+    "classHash": "0x1d1820f1b8f0dc1300777a0a9e2c484612ea5fa826ecc5756ea0317d07d1d22",
     "baseline": {
-      "acceptedClassHash": "0x112a7a977a2b297ca65376f8c9a0c77847e0e9eadb86be0571c0eb6daa19d",
-      "classHash": "0x112a7a977a2b297ca65376f8c9a0c77847e0e9eadb86be0571c0eb6daa19d",
-      "updatedAt": "2026-07-16T11:40:58.040Z",
+      "acceptedClassHash": "0x1d1820f1b8f0dc1300777a0a9e2c484612ea5fa826ecc5756ea0317d07d1d22",
+      "classHash": "0x1d1820f1b8f0dc1300777a0a9e2c484612ea5fa826ecc5756ea0317d07d1d22",
+      "updatedAt": "2026-12-03T14:02:19.446Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ChangeName.4r2fnomag1aqq": {
-    "declaredAt": 1731507652697,
-    "declareTxHash": "0x12697921122791e06a53e40232c9cc3fd298d5e146b559399cc650634cdad09",
-    "classHash": "0x3e925c79aedab61f7eca5e218880fc016512f8d40d8826a958a75e303979d6d",
+    "declaredAt": 1796306541396,
+    "declareTxHash": "0x2bda9c91dc853e081aa060361cb47c5a7ef53d01b0a426a84592b2fceccaf5",
+    "classHash": "0x6982c01870f557debd919156bf4bbd9eed294b440856a12e0580755888949d5",
     "baseline": {
-      "acceptedClassHash": "0x3e925c79aedab61f7eca5e218880fc016512f8d40d8826a958a75e303979d6d",
-      "classHash": "0x34a08f874fe4d733344fd624750680173371591ee1e26e4a8c0906fd106b9c3",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x6982c01870f557debd919156bf4bbd9eed294b440856a12e0580755888949d5",
+      "classHash": "0x6982c01870f557debd919156bf4bbd9eed294b440856a12e0580755888949d5",
+      "updatedAt": "2026-12-03T14:02:48.216Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ClaimArrivalReward.1rn6ctu07eusa": {
@@ -960,69 +961,69 @@
     }
   },
   "influence.InitializeAsteroid.v62bvhf5m2rq8": {
-    "declaredAt": 1704135843432,
-    "declareTxHash": "0x608bd0c4b8799d37c71c720bd844479bc2914fe0688ada74037d6c1a64c01ba",
-    "classHash": "0x5e202a0d8b7f1534db369131066021dd5244eb576284a0de5054b10522438f2",
+    "declaredAt": 1796306145500,
+    "declareTxHash": "0x1eda8cc322ed1b977d1b9a41a9e489e640af7a0611794a2a518d1689cc4e5b1",
+    "classHash": "0x5a77dd6629a6c003ef12dfb2cae832414235009d93116ea7a4be02a2738516c",
     "baseline": {
-      "acceptedClassHash": "0x5e202a0d8b7f1534db369131066021dd5244eb576284a0de5054b10522438f2",
-      "classHash": "0x79043fe6839ad97be7feb8989c92516a744d0e322c48875582583a7ee9d9ccb",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x5a77dd6629a6c003ef12dfb2cae832414235009d93116ea7a4be02a2738516c",
+      "classHash": "0x5a77dd6629a6c003ef12dfb2cae832414235009d93116ea7a4be02a2738516c",
+      "updatedAt": "2026-12-03T13:56:10.388Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ReadComponent.kc0k4jt81pog2": {
-    "declaredAt": 1784617912400,
-    "declareTxHash": "0x3ac3b87e8f854bfed9b5b216d950a145898641340dff0a2ab45a037f796874e",
-    "classHash": "0x7dd73705ee44766e12e375e5425857dfd3a00979e755468ab52958261943453",
+    "declaredAt": 1796377305604,
+    "declareTxHash": "0xe3b501a130603523fe5a595ca6fddff3d4bcd0039141760fa0a01cae3e5ef2",
+    "classHash": "0x5dc7e6ad392d1c8f067ce9f48eabf699d69e4671dd483d95b74e7d6f2a44ece",
     "baseline": {
-      "acceptedClassHash": "0x7dd73705ee44766e12e375e5425857dfd3a00979e755468ab52958261943453",
-      "classHash": "0x7dd73705ee44766e12e375e5425857dfd3a00979e755468ab52958261943453",
-      "updatedAt": "2026-07-21T07:12:25.149Z",
+      "acceptedClassHash": "0x5dc7e6ad392d1c8f067ce9f48eabf699d69e4671dd483d95b74e7d6f2a44ece",
+      "classHash": "0x5dc7e6ad392d1c8f067ce9f48eabf699d69e4671dd483d95b74e7d6f2a44ece",
+      "updatedAt": "2026-12-04T09:42:13.522Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.WriteComponent.p8ohtkgvff276": {
-    "declaredAt": 1785481523216,
-    "declareTxHash": "0xaf6553c0f712aee5da0129bc9edece2991a464edf2a0cf53cc7896da64764f",
-    "classHash": "0x12602fa8d15f543f85cd3b5fd96420b6aef688d6054ea619d38c999b21af5ea",
+    "declaredAt": 1796377341060,
+    "declareTxHash": "0x1b1916daa41db7c5949b2858051abfaf7aed8e973cb37ab5e46ea84c086f764",
+    "classHash": "0x2ca60a7ee47e37d9045774537937191e2264d8eba14fbd73d30c984a8b74fef",
     "baseline": {
-      "acceptedClassHash": "0x12602fa8d15f543f85cd3b5fd96420b6aef688d6054ea619d38c999b21af5ea",
-      "classHash": "0x12602fa8d15f543f85cd3b5fd96420b6aef688d6054ea619d38c999b21af5ea",
-      "updatedAt": "2026-07-31T07:05:55.370Z",
+      "acceptedClassHash": "0x2ca60a7ee47e37d9045774537937191e2264d8eba14fbd73d30c984a8b74fef",
+      "classHash": "0x2ca60a7ee47e37d9045774537937191e2264d8eba14fbd73d30c984a8b74fef",
+      "updatedAt": "2026-12-04T09:42:51.074Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ResolveRandomEvent.2j3bsqglhcgf0": {
-    "declaredAt": 1718019951465,
-    "declareTxHash": "0x69e55b43f2f6912e23a3fd41fc5d2d23435a1a28db95173644095739f62a917",
-    "classHash": "0x3c8904d062171ab62c1f2e52e2b33299c305626a8f8a253a1544a6ad774121b",
+    "declaredAt": 1796301015435,
+    "declareTxHash": "0x17ed7e0c618ad0718d6b2513cb4c1879c2790bc9e36211064f6fa6505288bce",
+    "classHash": "0x33012743657847c2e1883ae97a920f568cd6d782de58e1c0dcf0ddb90816b68",
     "baseline": {
-      "acceptedClassHash": "0x3c8904d062171ab62c1f2e52e2b33299c305626a8f8a253a1544a6ad774121b",
-      "classHash": "0x21dc3c5b4b35e0936e386eab474eab90597a273e358f60a0e68455dcca9c925",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x33012743657847c2e1883ae97a920f568cd6d782de58e1c0dcf0ddb90816b68",
+      "classHash": "0x33012743657847c2e1883ae97a920f568cd6d782de58e1c0dcf0ddb90816b68",
+      "updatedAt": "2026-12-03T12:30:43.114Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.CheckForRandomEvent.fdmcpl4v3obre": {
-    "declaredAt": 1718019982224,
-    "declareTxHash": "0x4044e49d6ecf2faae68d02ddc0d808b33fe6ae4cad38bb767064113f088747a",
-    "classHash": "0x2ef6b33464314cd9739c5b174235981e03185ae008b2e67d31f1415bf39ae14",
+    "declaredAt": 1796301045748,
+    "declareTxHash": "0x779b53184c46d109665b3f9513930292802f48b8b6282d0b97db1fbb3722741",
+    "classHash": "0x3fae303e5764e86dd833fd137a66f28c3df85b800fbcef72f28075f0576684f",
     "baseline": {
-      "acceptedClassHash": "0x2ef6b33464314cd9739c5b174235981e03185ae008b2e67d31f1415bf39ae14",
-      "classHash": "0x6562c0138c52580a239b487f1b3ab363a30a6ae27dbb910ac0b821ede34e67d",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x3fae303e5764e86dd833fd137a66f28c3df85b800fbcef72f28075f0576684f",
+      "classHash": "0x3fae303e5764e86dd833fd137a66f28c3df85b800fbcef72f28075f0576684f",
+      "updatedAt": "2026-12-03T12:31:11.397Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ConfigureExchange.m6t7k6h7iuluo": {
-    "declaredAt": 1731507683459,
-    "declareTxHash": "0x2fc9e063bfd5009d32a539b0feb88d90ab2f34d74bbc54e30f1c3caa57a8659",
-    "classHash": "0x3d2e6ddec6f9430f4e394947f67d031e5457f59de1a5ae87beba262e90259da",
+    "declaredAt": 1796377274167,
+    "declareTxHash": "0x2ea79814a09507c5c1f77d12287c405192e713002bb1a1219ac98780e289ab7",
+    "classHash": "0x5eec474574bf2e4e04794dbff7e80493dae5837f29a45e7404af8e773a4405d",
     "baseline": {
-      "acceptedClassHash": "0x3d2e6ddec6f9430f4e394947f67d031e5457f59de1a5ae87beba262e90259da",
-      "classHash": "0x490fc980ee79159a41cc873c9f9e221c5ca5e19a4f57592cce170566bd15c20",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x5eec474574bf2e4e04794dbff7e80493dae5837f29a45e7404af8e773a4405d",
+      "classHash": "0x5eec474574bf2e4e04794dbff7e80493dae5837f29a45e7404af8e773a4405d",
+      "updatedAt": "2026-12-04T09:41:39.640Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.Escrow.v8ciaqsdm2kio": {
@@ -1044,57 +1045,57 @@
     }
   },
   "influence.ClaimArrivalReward.i56dn5vgsq9e4": {
-    "declaredAt": 1731507207872,
-    "declareTxHash": "0x189498222dcd918dad100b9853c1cc52951f4d526f5ea355a9132640863761",
-    "classHash": "0x30745ecec32fb5310f425e7fcc6b5b37b6232fddbdd8c904e0cfa066140989b",
+    "declaredAt": 1796301076570,
+    "declareTxHash": "0x2e5d71431b05159ae3a47cb3772fd08c3cb977d20c333ece2dc49caae3b8cf9",
+    "classHash": "0x530f07cd62c2a3d274659a050816233c5400ba8a0454ad0d55ea2791cc0a3d1",
     "baseline": {
-      "acceptedClassHash": "0x30745ecec32fb5310f425e7fcc6b5b37b6232fddbdd8c904e0cfa066140989b",
-      "classHash": "0x23fd849970cdc2a234f1c724222b53ee147ed3ed626919a03b43b1cd92b6921",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x530f07cd62c2a3d274659a050816233c5400ba8a0454ad0d55ea2791cc0a3d1",
+      "classHash": "0x530f07cd62c2a3d274659a050816233c5400ba8a0454ad0d55ea2791cc0a3d1",
+      "updatedAt": "2026-12-03T12:31:42.073Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ClaimPrepareForLaunchReward.lqdl12g7co1vo": {
-    "declaredAt": 1707783269945,
-    "declareTxHash": "0x78e2346d561c56ae3be874aca214e088377b5afe8eb4933234ebb564041f238",
-    "classHash": "0x1c0cd1b8beda84dd177afe261ef6b93b1bfc3422e88b2531a0258ee6f77bb43",
+    "declaredAt": 1796301104116,
+    "declareTxHash": "0x1d87493000bd808e1871e55e4b3f1d27c4f83ae49e9ff3273e9bbfc775b8649",
+    "classHash": "0x278f6c4024cadf7d04712cbd589dd7adad27bbd24c183d38a7c292f91588d14",
     "baseline": {
-      "acceptedClassHash": "0x1c0cd1b8beda84dd177afe261ef6b93b1bfc3422e88b2531a0258ee6f77bb43",
-      "classHash": "0x3b8708cb15848fbcf8013d04bf3e9b55ec87fb848d496d56cf2b272ae30bd96",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x278f6c4024cadf7d04712cbd589dd7adad27bbd24c183d38a7c292f91588d14",
+      "classHash": "0x278f6c4024cadf7d04712cbd589dd7adad27bbd24c183d38a7c292f91588d14",
+      "updatedAt": "2026-12-03T12:32:10.821Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ClaimTestnetSway.nul6qilub78eq": {
-    "declaredAt": 1718869827759,
-    "declareTxHash": "0x5e16ff03c40389fb851be9d1fcd7c20d0eed58034c3a4626b23dc49e9dd9a4f",
-    "classHash": "0x3412b87cb0f87cc4048210b2159525ec0b6f71bf4d421ac31c7f5be723c9af2",
+    "declaredAt": 1796301132419,
+    "declareTxHash": "0x7b82842ae30eefdec597376c20dd843061959cb01ae46d6bba98097d4165223",
+    "classHash": "0x721876883f7fa23f9c4383671cd2e5438bc3555a62679c791fd9d684a918b9e",
     "baseline": {
-      "acceptedClassHash": "0x3412b87cb0f87cc4048210b2159525ec0b6f71bf4d421ac31c7f5be723c9af2",
-      "classHash": "0x4dba361d956a50a8730dba1643d3c538edae9200e69c08c4477cc8552145739",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x721876883f7fa23f9c4383671cd2e5438bc3555a62679c791fd9d684a918b9e",
+      "classHash": "0x721876883f7fa23f9c4383671cd2e5438bc3555a62679c791fd9d684a918b9e",
+      "updatedAt": "2026-12-03T12:32:37.387Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.SeedColony.3nf6qh8cgtfic": {
-    "declaredAt": 1785481410721,
-    "declareTxHash": "0x585cccb616fb12f27a2a8f94bb9d14b3990641b8423d50d11a8923d806f6cbb",
-    "classHash": "0x6123e3dca9589d50f57c4bfe6e223e44f936a441de5f1b63fd79dc69491fad1",
+    "declaredAt": 1796306228451,
+    "declareTxHash": "0x5a09f22f5d20c77fce79c402dd07033db84c438014b7122dd3d5e35c3e7afea",
+    "classHash": "0x273927b56a656741dd9fdb344daa91ad77f498cbc33adf1b6226d1d7f48e72",
     "baseline": {
-      "acceptedClassHash": "0x6123e3dca9589d50f57c4bfe6e223e44f936a441de5f1b63fd79dc69491fad1",
-      "classHash": "0x6123e3dca9589d50f57c4bfe6e223e44f936a441de5f1b63fd79dc69491fad1",
-      "updatedAt": "2026-07-31T07:04:02.830Z",
+      "acceptedClassHash": "0x273927b56a656741dd9fdb344daa91ad77f498cbc33adf1b6226d1d7f48e72",
+      "classHash": "0x273927b56a656741dd9fdb344daa91ad77f498cbc33adf1b6226d1d7f48e72",
+      "updatedAt": "2026-12-03T13:57:34.396Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.SeedOrders.2mm1ah2dc9ofc": {
-    "declaredAt": 1785481479531,
-    "declareTxHash": "0x59b5ced7e61f806e2672ee6807837daec326bfe313264874dc0ba3116882a1a",
-    "classHash": "0x3e6a844856b6a20920161016a3330bb517d4df4b3a9276a641f0b8ec7a5b1b9",
+    "declaredAt": 1796306288862,
+    "declareTxHash": "0x392a9921cfc2319886f339fa93aa9fe6fddb3b342dd15a344fb43e8b9caad08",
+    "classHash": "0xe43eb46a7c0e0a404ec88e11d2fdb2865bbe270d651c4140bddbc022a42ff7",
     "baseline": {
-      "acceptedClassHash": "0x3e6a844856b6a20920161016a3330bb517d4df4b3a9276a641f0b8ec7a5b1b9",
-      "classHash": "0x3e6a844856b6a20920161016a3330bb517d4df4b3a9276a641f0b8ec7a5b1b9",
-      "updatedAt": "2026-07-31T07:05:10.189Z",
+      "acceptedClassHash": "0xe43eb46a7c0e0a404ec88e11d2fdb2865bbe270d651c4140bddbc022a42ff7",
+      "classHash": "0xe43eb46a7c0e0a404ec88e11d2fdb2865bbe270d651c4140bddbc022a42ff7",
+      "updatedAt": "2026-12-03T13:58:36.602Z",
       "reason": "updated on-chain class hash"
     }
   },
@@ -1110,189 +1111,189 @@
     }
   },
   "influence.WhitelistAccount.ak6pjk5hg00vm": {
-    "declaredAt": 1785480715053,
-    "declareTxHash": "0x4dede262d0bc1fb59e7a7cea5d2f3dabb92110369cefd1102d8cbebfdbc958",
-    "classHash": "0x4550161b4711b8470ae457ccd601e571fd4bd3f1e79fc0582710696a0d28e60",
+    "declaredAt": 1796293961460,
+    "declareTxHash": "0x18834db5d149b8b629e6070a08e84ffe851930f096069b918a209ed8b96d276",
+    "classHash": "0x1c3c96636fcabeb1a5835cf7b340ee8aed04195de7323bf4c1c74a1da3817f3",
     "baseline": {
-      "acceptedClassHash": "0x4550161b4711b8470ae457ccd601e571fd4bd3f1e79fc0582710696a0d28e60",
-      "classHash": "0x4550161b4711b8470ae457ccd601e571fd4bd3f1e79fc0582710696a0d28e60",
-      "updatedAt": "2026-07-31T06:52:24.404Z",
+      "acceptedClassHash": "0x1c3c96636fcabeb1a5835cf7b340ee8aed04195de7323bf4c1c74a1da3817f3",
+      "classHash": "0x1c3c96636fcabeb1a5835cf7b340ee8aed04195de7323bf4c1c74a1da3817f3",
+      "updatedAt": "2026-12-03T10:33:06.880Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.RemoveAccountFromWhitelist.ic7249bc95em4": {
-    "declaredAt": 1731505286400,
-    "declareTxHash": "0x3898ea793a911a2485b1de2f3ac4e1bbe014ec607dec823640a01c8f7bd888d",
-    "classHash": "0x663ba84e8a6289b8820047fb96ae7b5ce1c4a1e945a572d8902127afc02fc81",
+    "declaredAt": 1796293876016,
+    "declareTxHash": "0x13b54cada8c8bb83edcc0c1b302d2bce7870457a8cb0d1793f47e5d3cbb4804",
+    "classHash": "0x718b72b3b9841be51eda40db2f2b9f30599b0feb32283e02bb19375040cb4b",
     "baseline": {
-      "acceptedClassHash": "0x663ba84e8a6289b8820047fb96ae7b5ce1c4a1e945a572d8902127afc02fc81",
-      "classHash": "0x8e69c3a36116bbd169de2ed30dc96ad3dcdf6a2ef4d6de9a33e919c4033140",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x718b72b3b9841be51eda40db2f2b9f30599b0feb32283e02bb19375040cb4b",
+      "classHash": "0x718b72b3b9841be51eda40db2f2b9f30599b0feb32283e02bb19375040cb4b",
+      "updatedAt": "2026-12-03T10:31:40.919Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.ResupplyFoodFromExchange.t8befgh2h2rlm": {
-    "declaredAt": 1790688098110,
-    "declareTxHash": "0x4dc9981766fd5a7536ff9ebefea6d7eb52a6e9d4e825bf2ae3e84825dacebd4",
-    "classHash": "0xf521050513541e57a9fbbecb063e59b9af5e4dca9e22e984d8c6258edc603e",
+    "declaredAt": 1796376391992,
+    "declareTxHash": "0x7cd7a2d65726f5670b07fe54e5e57c367c629b16b39c64014d4a0f89eda73e5",
+    "classHash": "0x6de50e02cb1dc8a938654864c955666249fb4436172288a1a018e55fa616d98",
     "baseline": {
-      "acceptedClassHash": "0xf521050513541e57a9fbbecb063e59b9af5e4dca9e22e984d8c6258edc603e",
-      "classHash": "0xf521050513541e57a9fbbecb063e59b9af5e4dca9e22e984d8c6258edc603e",
-      "updatedAt": "2026-09-29T13:22:08.087Z",
+      "acceptedClassHash": "0x6de50e02cb1dc8a938654864c955666249fb4436172288a1a018e55fa616d98",
+      "classHash": "0x6de50e02cb1dc8a938654864c955666249fb4436172288a1a018e55fa616d98",
+      "updatedAt": "2026-12-04T09:27:00.375Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.Abundance.alsc0jfviimim": {
-    "declaredAt": 1715086088422,
-    "declareTxHash": "0x300f92a55e5f41af4aa34e580286e3e709d32e1851049fad222f7d1dacc8a03",
-    "classHash": "0x20e371ab63bb2d0722ff55fa7614ece488657789c0157302d5d2a5998bf4f8",
+    "declaredAt": 1796293201359,
+    "declareTxHash": "0x53ca89b054948bc8c34820346bdb8df26793448ecd7bc830da92122f5e68d57",
+    "classHash": "0x287794661a4d019c72f3a2893f3eede26f6eedc558bb892986184ac9b7bca6a",
     "baseline": {
-      "acceptedClassHash": "0x20e371ab63bb2d0722ff55fa7614ece488657789c0157302d5d2a5998bf4f8",
-      "classHash": "0x44be172b01725db067b0cdeb61258ca1710c54f160996808485132cf6fd4c45",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x287794661a4d019c72f3a2893f3eede26f6eedc558bb892986184ac9b7bca6a",
+      "classHash": "0x287794661a4d019c72f3a2893f3eede26f6eedc558bb892986184ac9b7bca6a",
+      "updatedAt": "2026-12-03T10:20:26.793Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.DumpDelivery.526v3aq3h0sta": {
-    "declaredAt": 1731506016231,
-    "declareTxHash": "0x6bf8b8566e95681102bd11a0aab42e46c4a547985e15d5db585d158203e94f9",
-    "classHash": "0x4b6f4b0520cd48c6142162590659ae491e04c70010f4d0cd2309ee1daf4e8fd",
+    "declaredAt": 1796376499907,
+    "declareTxHash": "0x681bb71ba5bc5adbc2c79a1e6016064a9f2eabf5428f144a93171be629acfd6",
+    "classHash": "0x37760ddf6f2f00eb72d30a32947f712466da4447a577e41acfbe61c7b9ea023",
     "baseline": {
-      "acceptedClassHash": "0x4b6f4b0520cd48c6142162590659ae491e04c70010f4d0cd2309ee1daf4e8fd",
-      "classHash": "0x6994a6ba1fc4c361d3926adf9e2ef0df828421caa4b6e7259128d492d9e090e",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x37760ddf6f2f00eb72d30a32947f712466da4447a577e41acfbe61c7b9ea023",
+      "classHash": "0x37760ddf6f2f00eb72d30a32947f712466da4447a577e41acfbe61c7b9ea023",
+      "updatedAt": "2026-12-04T09:28:46.156Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.GrantAdalians.25ic43dhh3aeu": {
-    "declaredAt": 1785481247946,
-    "declareTxHash": "0x6871c8a26e4766829a734368d8af19ddc2deb0282e3a305c7684a090d0e6526",
-    "classHash": "0xb7858569743714dc6b653f3eb4e6947ecba17ab0dc4df223c7ac5995199f97",
+    "declaredAt": 1796301158901,
+    "declareTxHash": "0x1445ff7be9668019c6b9f40af35b0f805bcf28252e74fc3131cbfa41539c783",
+    "classHash": "0x5821211c75d7934cb14c89eed0054c1cf88f30d1b37d25694769bf7cd490ef2",
     "baseline": {
-      "acceptedClassHash": "0xb7858569743714dc6b653f3eb4e6947ecba17ab0dc4df223c7ac5995199f97",
-      "classHash": "0xb7858569743714dc6b653f3eb4e6947ecba17ab0dc4df223c7ac5995199f97",
-      "updatedAt": "2026-07-31T07:01:17.306Z",
+      "acceptedClassHash": "0x5821211c75d7934cb14c89eed0054c1cf88f30d1b37d25694769bf7cd490ef2",
+      "classHash": "0x5821211c75d7934cb14c89eed0054c1cf88f30d1b37d25694769bf7cd490ef2",
+      "updatedAt": "2026-12-03T12:33:04.019Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.GrantStarterPack.g96d3a51rtic4": {
-    "declaredAt": 1785481312029,
-    "declareTxHash": "0x2a4afbd6d13663467363d580e7f5e0a45e9922ad31e35ebc8637a0a1094bb57",
-    "classHash": "0x5fb77b339dff62a5e0b1c80c1fa56043afff8ec11f74ae2b9c41029cb5c99f3",
+    "declaredAt": 1796301251662,
+    "declareTxHash": "0x27ed8ad11b010ca10f0a5918b383cc6e839feaae611faffb17668e366b16e3c",
+    "classHash": "0x42ebbd5f911db060cd212aff696e5119abd9f40e3e4a8da4e7435b4a3d287ac",
     "baseline": {
-      "acceptedClassHash": "0x5fb77b339dff62a5e0b1c80c1fa56043afff8ec11f74ae2b9c41029cb5c99f3",
-      "classHash": "0x5fb77b339dff62a5e0b1c80c1fa56043afff8ec11f74ae2b9c41029cb5c99f3",
-      "updatedAt": "2026-07-31T07:02:21.790Z",
+      "acceptedClassHash": "0x42ebbd5f911db060cd212aff696e5119abd9f40e3e4a8da4e7435b4a3d287ac",
+      "classHash": "0x42ebbd5f911db060cd212aff696e5119abd9f40e3e4a8da4e7435b4a3d287ac",
+      "updatedAt": "2026-12-03T12:34:38.483Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.DirectMessage.0f8n4nipe1ass": {
-    "declaredAt": 1731507602696,
-    "declareTxHash": "0x7239ea7e1dc8ba44688bc8926c7c67c870a4cb83fc557b7036b0b59cb7ad81c",
-    "classHash": "0x5d658cab74477b0c593af6e21b91d54dbe341488817f4eeace69fb874279474",
+    "declaredAt": 1796306456563,
+    "declareTxHash": "0x172090751f718009b4c8dd51b21e749f696f4fe553c01c8967bec7196b08d7f",
+    "classHash": "0x523f1a43af0e5ae7075d6368c8ca0d37f96c9b6027ec6e45b67427da934749c",
     "baseline": {
-      "acceptedClassHash": "0x5d658cab74477b0c593af6e21b91d54dbe341488817f4eeace69fb874279474",
-      "classHash": "0x618bf5e5b5e1c46a212ec485312c852906219e3e169b4da64335281cda15e7c",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x523f1a43af0e5ae7075d6368c8ca0d37f96c9b6027ec6e45b67427da934749c",
+      "classHash": "0x523f1a43af0e5ae7075d6368c8ca0d37f96c9b6027ec6e45b67427da934749c",
+      "updatedAt": "2026-12-03T14:01:24.190Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.RekeyInbox.q080veqrvi9n2": {
-    "declaredAt": 1731507625851,
-    "declareTxHash": "0x4bbb63b9b151ef1ded3605bf7de82afb82b217903d05db9240f3a387520549a",
-    "classHash": "0xc0d3c79bd57319eda5ad8127ab60189ff44701bccb53a6150ac69c3c7c2ee0",
+    "declaredAt": 1796306485249,
+    "declareTxHash": "0x4e05ecedbf19ddbcdbd62c1ff69bb5889a55aa9cf1c9b3d819de7a0bbd2543e",
+    "classHash": "0x3a38bbd37ca1afbddad57767e8bb5364441585e93c1bed026824a759cad0ee7",
     "baseline": {
-      "acceptedClassHash": "0xc0d3c79bd57319eda5ad8127ab60189ff44701bccb53a6150ac69c3c7c2ee0",
-      "classHash": "0x4bd0b7b52d805ec80f65e0b7a374cb7ce43a83f8b7ad1a77ed1946af5583bf0",
-      "createdAt": "2026-07-16",
-      "reason": "accepted Cairo 2.7 migration baseline"
+      "acceptedClassHash": "0x3a38bbd37ca1afbddad57767e8bb5364441585e93c1bed026824a759cad0ee7",
+      "classHash": "0x3a38bbd37ca1afbddad57767e8bb5364441585e93c1bed026824a759cad0ee7",
+      "updatedAt": "2026-12-03T14:01:52.923Z",
+      "reason": "updated on-chain class hash"
     }
   },
   "influence.TransferPrepaidAgreement.lejqhjn0vtmpg": {
-    "declaredAt": 1785480651302,
-    "declareTxHash": "0x2e9d7638a5563bce027322085ba8c991f489dce3ed47909a9ba4d2ed6883153",
-    "classHash": "0x6b20fdbe9d9ce6e9cbd266163f6708e92261da0f78fcc191b64ed3b73e30dcb",
+    "declaredAt": 1796293903227,
+    "declareTxHash": "0x6f809d5295590afa43b35138721c6673b38c38a3770baafbed1f6ed4591f70f",
+    "classHash": "0x570cac5ebd79be030c956c2d0be484ec282c49a3b4e92ce1d3133a73b7809b3",
     "baseline": {
-      "acceptedClassHash": "0x6b20fdbe9d9ce6e9cbd266163f6708e92261da0f78fcc191b64ed3b73e30dcb",
-      "classHash": "0x6b20fdbe9d9ce6e9cbd266163f6708e92261da0f78fcc191b64ed3b73e30dcb",
-      "updatedAt": "2026-07-31T06:51:21.077Z",
+      "acceptedClassHash": "0x570cac5ebd79be030c956c2d0be484ec282c49a3b4e92ce1d3133a73b7809b3",
+      "classHash": "0x570cac5ebd79be030c956c2d0be484ec282c49a3b4e92ce1d3133a73b7809b3",
+      "updatedAt": "2026-12-03T10:32:09.807Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ConfigurePrepaidAuction.u85eg0l7pmm3s": {
-    "declaredAt": 1784617711899,
-    "declareTxHash": "0x3678f1ee49d0d8fe84ca02121028dd07a7505fbd9dacab15213648293c96c7b",
-    "classHash": "0x356476cd388994abd06e2245689b3eff6d360321a90c5307e9ab94849635c90",
+    "declaredAt": 1796293763725,
+    "declareTxHash": "0x2bcae8dc21a853295ed35cce97c45d923eb2796fb53efdcc11d3fff100e8334",
+    "classHash": "0x51f67063a4ac8b23783e079c98fda25a5ce58e042a021dd078d0b002dd69eeb",
     "baseline": {
-      "acceptedClassHash": "0x356476cd388994abd06e2245689b3eff6d360321a90c5307e9ab94849635c90",
-      "classHash": "0x356476cd388994abd06e2245689b3eff6d360321a90c5307e9ab94849635c90",
-      "updatedAt": "2026-07-21T07:09:03.245Z",
+      "acceptedClassHash": "0x51f67063a4ac8b23783e079c98fda25a5ce58e042a021dd078d0b002dd69eeb",
+      "classHash": "0x51f67063a4ac8b23783e079c98fda25a5ce58e042a021dd078d0b002dd69eeb",
+      "updatedAt": "2026-12-03T10:29:50.516Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.StartPrepaidAgreementAuction.pdlljh9blm4nm": {
-    "declaredAt": 1784617745289,
-    "declareTxHash": "0x4f131c6663845a33573498607facd5d25d164aac1d11b034a49839bc593a711",
-    "classHash": "0x36398a06f6981ffec5c37a4daf559579ed4d732c4685df9a237df67d4a92d75",
+    "declaredAt": 1796293792895,
+    "declareTxHash": "0x26e56288378751bde5d6641ab783d9470b58bf8828554f9be40abf546022062",
+    "classHash": "0x7d6a6797295525396933d572f642d928a7cddb5d6780be3cd784092fa67bb7",
     "baseline": {
-      "acceptedClassHash": "0x36398a06f6981ffec5c37a4daf559579ed4d732c4685df9a237df67d4a92d75",
-      "classHash": "0x36398a06f6981ffec5c37a4daf559579ed4d732c4685df9a237df67d4a92d75",
-      "updatedAt": "2026-07-21T07:09:37.916Z",
+      "acceptedClassHash": "0x7d6a6797295525396933d572f642d928a7cddb5d6780be3cd784092fa67bb7",
+      "classHash": "0x7d6a6797295525396933d572f642d928a7cddb5d6780be3cd784092fa67bb7",
+      "updatedAt": "2026-12-03T10:30:18.714Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.CancelPrepaidAgreementAuction.u5m7vcjm6k3nm": {
-    "declaredAt": 1784617779597,
-    "declareTxHash": "0x120c20ed6b7191db64168792892cbb72f1436f75625658bdcfc12d3f81e3dac",
-    "classHash": "0x4e9c74ff06b4e1fe8a3ce150b26639226ad5bcd66e10c8eff39f63ca2281aa",
+    "declaredAt": 1796293820282,
+    "declareTxHash": "0xfa3e4646add82177468704a49ce659f5ca8e510740f0f608bb8cab355a2e3c",
+    "classHash": "0x6a1c91e12b8f8be9f89002d8e13eb92383cc063c38b7348fbe18e74526e0c31",
     "baseline": {
-      "acceptedClassHash": "0x4e9c74ff06b4e1fe8a3ce150b26639226ad5bcd66e10c8eff39f63ca2281aa",
-      "classHash": "0x4e9c74ff06b4e1fe8a3ce150b26639226ad5bcd66e10c8eff39f63ca2281aa",
-      "updatedAt": "2026-07-21T07:10:11.721Z",
+      "acceptedClassHash": "0x6a1c91e12b8f8be9f89002d8e13eb92383cc063c38b7348fbe18e74526e0c31",
+      "classHash": "0x6a1c91e12b8f8be9f89002d8e13eb92383cc063c38b7348fbe18e74526e0c31",
+      "updatedAt": "2026-12-03T10:30:45.888Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.GrantOffchainStarterPack.n8n8s8vhpo6nm": {
-    "declaredAt": 1788430205075,
-    "declareTxHash": "0x1c986b76287c50f9eacd4cb32f5a97ef6deb2f6c12cfbc400f1e9d4a06cee34",
-    "classHash": "0x6a6f7f1a572574ce3484a7533582d77d7a2672613c7e10603cc1ae06fe588f0",
+    "declaredAt": 1796301222209,
+    "declareTxHash": "0x43ce0f6de0a602d503e12b447609d0154647cf7c673ee2845bb4c15f870b9cc",
+    "classHash": "0x60299c008fcef55eef881e17c5d32b1c9f7e80a070e0fe239279d3f83e133ba",
     "baseline": {
-      "acceptedClassHash": "0x6a6f7f1a572574ce3484a7533582d77d7a2672613c7e10603cc1ae06fe588f0",
-      "classHash": "0x6a6f7f1a572574ce3484a7533582d77d7a2672613c7e10603cc1ae06fe588f0",
-      "updatedAt": "2026-09-03T10:10:36.042Z",
+      "acceptedClassHash": "0x60299c008fcef55eef881e17c5d32b1c9f7e80a070e0fe239279d3f83e133ba",
+      "classHash": "0x60299c008fcef55eef881e17c5d32b1c9f7e80a070e0fe239279d3f83e133ba",
+      "updatedAt": "2026-12-03T12:34:10.070Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.GrantOffchainCrewmate.budre00m5oq1a": {
-    "declaredAt": 1793895540294,
-    "declareTxHash": "0x7906ca1f489a45ad0946be0fd2ed13daffa6e4dfc7ee730c0421fd5212e9cdc",
-    "classHash": "0x6699277a296fae196c72994d66eafc9f4ba2772bb8737c482d563b4566db81c",
+    "declaredAt": 1796301190543,
+    "declareTxHash": "0x2f728abe66a609e7ffabb135a54a42b522c31b3c848a9ed128df302487888f3",
+    "classHash": "0x50fb6c68552488d8f7780232994ed9f1ac877e62911fe41042191b6d3775409",
     "baseline": {
-      "acceptedClassHash": "0x6699277a296fae196c72994d66eafc9f4ba2772bb8737c482d563b4566db81c",
-      "classHash": "0x6699277a296fae196c72994d66eafc9f4ba2772bb8737c482d563b4566db81c",
-      "updatedAt": "2026-11-05T16:19:28.760Z",
+      "acceptedClassHash": "0x50fb6c68552488d8f7780232994ed9f1ac877e62911fe41042191b6d3775409",
+      "classHash": "0x50fb6c68552488d8f7780232994ed9f1ac877e62911fe41042191b6d3775409",
+      "updatedAt": "2026-12-03T12:33:37.696Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.RegisterMissionCampaign.tgndd6cbhnhcm": {
-    "declaredAt": 1790063964230,
-    "declareTxHash": "0x6f8771b6022317af7853187fffa880ea0023a1dacbad9388000fac5ce3d1eb9",
-    "classHash": "0x41504cc4349c79fbe5f96b87ded6c29c782ff825b12251f2c1c1b1596982f80",
+    "declaredAt": 1796293988103,
+    "declareTxHash": "0x52a56047df855d04cd97ae37879b75b0d6456b233993a446958fe1be21a3ecb",
+    "classHash": "0x4131160700da7926243ed136538cf2d81e90001b779140ea8afb2541462b007",
     "baseline": {
-      "acceptedClassHash": "0x41504cc4349c79fbe5f96b87ded6c29c782ff825b12251f2c1c1b1596982f80",
-      "classHash": "0x41504cc4349c79fbe5f96b87ded6c29c782ff825b12251f2c1c1b1596982f80",
-      "updatedAt": "2026-09-22T07:59:54.696Z",
+      "acceptedClassHash": "0x4131160700da7926243ed136538cf2d81e90001b779140ea8afb2541462b007",
+      "classHash": "0x4131160700da7926243ed136538cf2d81e90001b779140ea8afb2541462b007",
+      "updatedAt": "2026-12-03T10:33:35.551Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.AcceptMission.ndk60immleba6": {
-    "declaredAt": 1792661796082,
-    "declareTxHash": "0x4fe6988ed208287d64e86c552056a941b97cc46b66cba59772e3ed658d1dd54",
-    "classHash": "0x3f7cae49bd1ac824a661179adf7313c2433e7606fa49c6309e3760d35435247",
+    "declaredAt": 1796294017167,
+    "declareTxHash": "0x18cf4dd0a53ff8515e4af40aa0e269761ce3a5a3a50ac2f38908cc91231d1f0",
+    "classHash": "0x51e6cd80e7a758b200942f88c43a5936bc2a32f630c726a9b1828c45ac0af87",
     "baseline": {
-      "acceptedClassHash": "0x3f7cae49bd1ac824a661179adf7313c2433e7606fa49c6309e3760d35435247",
-      "classHash": "0x3f7cae49bd1ac824a661179adf7313c2433e7606fa49c6309e3760d35435247",
-      "updatedAt": "2026-10-22T09:37:02.580Z",
+      "acceptedClassHash": "0x51e6cd80e7a758b200942f88c43a5936bc2a32f630c726a9b1828c45ac0af87",
+      "classHash": "0x51e6cd80e7a758b200942f88c43a5936bc2a32f630c726a9b1828c45ac0af87",
+      "updatedAt": "2026-12-03T10:34:02.449Z",
       "reason": "updated on-chain class hash"
     }
   },
@@ -1308,100 +1309,353 @@
     }
   },
   "influence.MissionValidate.1lg94skmgnsbc": {
-    "declaredAt": 1792661916668,
-    "declareTxHash": "0x64711fd1d113562ed4e0a2b6cfef32d4bffdb2d8c7a37e5fd889ea8b425d73f",
-    "classHash": "0x6de91427e2535f4a06a7673b51100eb428756d7f702619e183ea095919f1869",
+    "declaredAt": 1796294132857,
+    "declareTxHash": "0x5bde799c0b407b01435222b249f877b1fb7161c4ab6f5f0ec298180389d3f9d",
+    "classHash": "0x6e20caf8c2332c6deae2b655094ae852c742ea243ee6dddf7af7c7c01174d33",
     "baseline": {
-      "acceptedClassHash": "0x6de91427e2535f4a06a7673b51100eb428756d7f702619e183ea095919f1869",
-      "classHash": "0x6de91427e2535f4a06a7673b51100eb428756d7f702619e183ea095919f1869",
-      "updatedAt": "2026-10-22T09:39:02.762Z",
+      "acceptedClassHash": "0x6e20caf8c2332c6deae2b655094ae852c742ea243ee6dddf7af7c7c01174d33",
+      "classHash": "0x6e20caf8c2332c6deae2b655094ae852c742ea243ee6dddf7af7c7c01174d33",
+      "updatedAt": "2026-12-03T10:35:59.834Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ClaimMissionReward.iba1mpah9c2fe": {
-    "declaredAt": 1792661944459,
-    "declareTxHash": "0x748e162839f326c7b0162eb5193eb5e4f7348d9a865532d82a677d9da489c39",
-    "classHash": "0x3bb03f1942419628c76767ded22bcb18143b89977e1fbb47278db686657be5b",
+    "declaredAt": 1796294161450,
+    "declareTxHash": "0x2d856e78ba48ab6d32850528f6585245a5f4c00426c300c0b0bce269d72653c",
+    "classHash": "0x2860aad7ecdc859724f354b7c6c11f0e079a8c2569d7439b20a12f837e85369",
     "baseline": {
-      "acceptedClassHash": "0x3bb03f1942419628c76767ded22bcb18143b89977e1fbb47278db686657be5b",
-      "classHash": "0x3bb03f1942419628c76767ded22bcb18143b89977e1fbb47278db686657be5b",
-      "updatedAt": "2026-10-22T09:39:30.072Z",
+      "acceptedClassHash": "0x2860aad7ecdc859724f354b7c6c11f0e079a8c2569d7439b20a12f837e85369",
+      "classHash": "0x2860aad7ecdc859724f354b7c6c11f0e079a8c2569d7439b20a12f837e85369",
+      "updatedAt": "2026-12-03T10:36:28.448Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ReadMissionState.i3vai5bn6re4m": {
-    "declaredAt": 1792661971364,
-    "declareTxHash": "0x13a0660e65a3ef77c87353a9d2d9df0945d1e32778751b1aec17eae04279081",
-    "classHash": "0x3a826cd382d5211a8bbd7ce818ab676dbf759b4036cd36e5a437faccdd9175",
+    "declaredAt": 1796294189713,
+    "declareTxHash": "0x286ff57e2f0726d85d4e5de379b847c5d03a7aceeb5feaa1cbb670939e3e0a1",
+    "classHash": "0x307a434518bdf1ac4270825b711fc00909ca15a3855292e034a815e4dcef5ba",
     "baseline": {
-      "acceptedClassHash": "0x3a826cd382d5211a8bbd7ce818ab676dbf759b4036cd36e5a437faccdd9175",
-      "classHash": "0x3a826cd382d5211a8bbd7ce818ab676dbf759b4036cd36e5a437faccdd9175",
-      "updatedAt": "2026-10-22T09:39:59.190Z",
+      "acceptedClassHash": "0x307a434518bdf1ac4270825b711fc00909ca15a3855292e034a815e4dcef5ba",
+      "classHash": "0x307a434518bdf1ac4270825b711fc00909ca15a3855292e034a815e4dcef5ba",
+      "updatedAt": "2026-12-03T10:36:55.238Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ConfigureStarterMissions.bm1jg9c15bj58": {
-    "declaredAt": 1790078790698,
-    "declareTxHash": "0x6e52a080c1febd4c80894b45905cca63b4be1c765e25aac9a083ada2cbcfbb6",
-    "classHash": "0x1277c5735bfde8ccb7add06fbc92559a0f8e84c7c3e106f311f78a816fc12a2",
+    "declaredAt": 1796294216427,
+    "declareTxHash": "0x49c1df99491adb90806bb5c8115cde3b517666a59ec89ada595dfeab6f77c76",
+    "classHash": "0x14010b9188312f7734fdc4e133a3b449fb47fd5b105ec419103b33fc9ce67a",
     "baseline": {
-      "acceptedClassHash": "0x1277c5735bfde8ccb7add06fbc92559a0f8e84c7c3e106f311f78a816fc12a2",
-      "classHash": "0x1277c5735bfde8ccb7add06fbc92559a0f8e84c7c3e106f311f78a816fc12a2",
-      "updatedAt": "2026-09-22T12:07:00.172Z",
+      "acceptedClassHash": "0x14010b9188312f7734fdc4e133a3b449fb47fd5b105ec419103b33fc9ce67a",
+      "classHash": "0x14010b9188312f7734fdc4e133a3b449fb47fd5b105ec419103b33fc9ce67a",
+      "updatedAt": "2026-12-03T10:37:23.897Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.StarterMissionCampaign.6ipmt8au9sauq": {
-    "declaredAt": 1792661734487,
-    "declareTxHash": "0x3494bf2cb7a85de130e42cdba25c88fe167d28d3f44e57722eb2838da047a58",
-    "classHash": "0xc15a6543bdeb54dc5bc555a3357923c0d917909f1dad779cb82626de8c51ce"
+    "declaredAt": 1796292083333,
+    "declareTxHash": "0x603b9fceb366e7cbfc953af62c668045e3b44ea944a4c7ab8792f580538c41",
+    "classHash": "0x12701095ab33dd88b7c1dcefb6588486cf29555a695c1504fe37f56ee77ce53"
   },
   "influence.ColonizationMissionCampaign.kvp4eclvfni3q": {
-    "declaredAt": 1792661760422,
-    "declareTxHash": "0x95ef151a6a7ea1dc38e1a8c95a4e86f51fefbb5de8fa25be1043e981c43750",
-    "classHash": "0x5e4efb70fc48b73167ad57f20d079b76717a0a1ce1e5916134aa58da1a2ca0a"
+    "declaredAt": 1796292108628,
+    "declareTxHash": "0x23e59ec18b5d919819ae28dd5a50e823399df29d4be8ee9dfa2959d7e17480b",
+    "classHash": "0x252375e4b022d150675bc52aec05bff67b9920f7ad91a3dc8e872542e976b60"
   },
   "influence.MissionObserver.ko2ln7ksv30j0": {
-    "declaredAt": 1792661829004,
-    "declareTxHash": "0x1aeb359c11da6af841a374e9e07d0ac2657926b6cb0cd9f8e5b40fe2510e078",
-    "classHash": "0x74bf8991731421653bbf6fe454c9f82ab6ad3341ffb3135127a46cf30cc0f1",
+    "declaredAt": 1796294049831,
+    "declareTxHash": "0x5dc57d2ab5173b66e8c23d5cac5564e8e665288838d75b0988afffa5f3133ac",
+    "classHash": "0x58af985bc533dcd069c6ff648a562c1a3b5e7026351ee036104db93c4f4b2f6",
     "baseline": {
-      "acceptedClassHash": "0x74bf8991731421653bbf6fe454c9f82ab6ad3341ffb3135127a46cf30cc0f1",
-      "classHash": "0x74bf8991731421653bbf6fe454c9f82ab6ad3341ffb3135127a46cf30cc0f1",
-      "updatedAt": "2026-10-22T09:37:38.446Z",
+      "acceptedClassHash": "0x58af985bc533dcd069c6ff648a562c1a3b5e7026351ee036104db93c4f4b2f6",
+      "classHash": "0x58af985bc533dcd069c6ff648a562c1a3b5e7026351ee036104db93c4f4b2f6",
+      "updatedAt": "2026-12-03T10:34:37.923Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.MigrateStarterObserver.jvrr3ujunudok": {
-    "declaredAt": 1792661860092,
-    "declareTxHash": "0x3dff3e22876bae11baf3b39c422db660fcbf96e37d5f5e82d70cd8874fbc5bf",
-    "classHash": "0x172cc057affa442dcb9a755098ebc9277c7ead7388f4346893d97183b5a7bb2",
+    "declaredAt": 1796294079302,
+    "declareTxHash": "0x51ad5cdf36d7a3e01d504a8a2bb506e26c057d715e32d50271362e5bbec98cd",
+    "classHash": "0x5948c2ac6dfbb6d5d59a9338fd0ac26b87592f0479a947dbdb69e70cb0e820d",
     "baseline": {
-      "acceptedClassHash": "0x172cc057affa442dcb9a755098ebc9277c7ead7388f4346893d97183b5a7bb2",
-      "classHash": "0x172cc057affa442dcb9a755098ebc9277c7ead7388f4346893d97183b5a7bb2",
-      "updatedAt": "2026-10-22T09:38:06.467Z",
+      "acceptedClassHash": "0x5948c2ac6dfbb6d5d59a9338fd0ac26b87592f0479a947dbdb69e70cb0e820d",
+      "classHash": "0x5948c2ac6dfbb6d5d59a9338fd0ac26b87592f0479a947dbdb69e70cb0e820d",
+      "updatedAt": "2026-12-03T10:35:04.824Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.UpgradeMissionCampaign.n9784q5kjv1j4": {
-    "declaredAt": 1792661887767,
-    "declareTxHash": "0x58ee5caa6434aed2bc8551af777c8c950aa3ab18201d2c96ede583b7ca85570",
-    "classHash": "0x6b2195229db4e09b6a9975fc983bb36627a668263eeec60bdb3044b45b0097d",
+    "declaredAt": 1796294106028,
+    "declareTxHash": "0x1a33298b48dcec0ce1ede90673fbe0a7aa3a033d9bdce6f9c2df11159dbd93f",
+    "classHash": "0x21ca18b5d750b0e88989be267ad07a8b71e47c37784d3615039e1c8ad5b2500",
     "baseline": {
-      "acceptedClassHash": "0x6b2195229db4e09b6a9975fc983bb36627a668263eeec60bdb3044b45b0097d",
-      "classHash": "0x6b2195229db4e09b6a9975fc983bb36627a668263eeec60bdb3044b45b0097d",
-      "updatedAt": "2026-10-22T09:38:35.228Z",
+      "acceptedClassHash": "0x21ca18b5d750b0e88989be267ad07a8b71e47c37784d3615039e1c8ad5b2500",
+      "classHash": "0x21ca18b5d750b0e88989be267ad07a8b71e47c37784d3615039e1c8ad5b2500",
+      "updatedAt": "2026-12-03T10:35:31.501Z",
       "reason": "updated on-chain class hash"
     }
   },
   "influence.ConfigureColonizationMissions.p2qjba90egv1u": {
-    "declaredAt": 1792662000816,
-    "declareTxHash": "0x25d4cac0f74cef4ccbad6a0e2b937d2571e299ddece7c5724668282f1ccc52e",
-    "classHash": "0x4896b4610c6cf1848b6675908882d13d565f5af73a30874f9280ee87b0a7c3a",
+    "declaredAt": 1796294245214,
+    "declareTxHash": "0xcfb92e9acca188609cf397255c22ceeac4f24e5e344998729fe42462229689",
+    "classHash": "0x78d38f156f4b85080ec00998f4e02954d8ebfdac059d3b6c9c88e3e9d71a25a",
     "baseline": {
-      "acceptedClassHash": "0x4896b4610c6cf1848b6675908882d13d565f5af73a30874f9280ee87b0a7c3a",
-      "classHash": "0x4896b4610c6cf1848b6675908882d13d565f5af73a30874f9280ee87b0a7c3a",
-      "updatedAt": "2026-10-22T09:40:26.919Z",
+      "acceptedClassHash": "0x78d38f156f4b85080ec00998f4e02954d8ebfdac059d3b6c9c88e3e9d71a25a",
+      "classHash": "0x78d38f156f4b85080ec00998f4e02954d8ebfdac059d3b6c9c88e3e9d71a25a",
+      "updatedAt": "2026-12-03T10:37:50.813Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ConfigureProspecting.bii4n034d08gi": {
+    "declaredAt": 1796292864794,
+    "declareTxHash": "0x54c0defd342188a8dfd1506485c5e2c4404f0a4aef1a8fca4f8eede7138be19",
+    "classHash": "0x44474ceb3223ffefdf13fdedbe7d7e216fdc3d8256593af108c6d53f38013b8",
+    "baseline": {
+      "acceptedClassHash": "0x44474ceb3223ffefdf13fdedbe7d7e216fdc3d8256593af108c6d53f38013b8",
+      "classHash": "0x44474ceb3223ffefdf13fdedbe7d7e216fdc3d8256593af108c6d53f38013b8",
+      "updatedAt": "2026-12-03T10:14:50.785Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ProspectingStart.v7cktlitovf7i": {
+    "declaredAt": 1796292894563,
+    "declareTxHash": "0xfdd5a7622afb802e0af9517aaa66fb387d55b6f737680e803462551ee8d0f7",
+    "classHash": "0x977edeaf58187ece84e3a39db1cf48415ffa983db6c828a8691e28bc8fc306",
+    "baseline": {
+      "acceptedClassHash": "0x977edeaf58187ece84e3a39db1cf48415ffa983db6c828a8691e28bc8fc306",
+      "classHash": "0x977edeaf58187ece84e3a39db1cf48415ffa983db6c828a8691e28bc8fc306",
+      "updatedAt": "2026-12-03T10:15:21.022Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ProspectingSample.2b05cicaf609s": {
+    "declaredAt": 1796375910558,
+    "declareTxHash": "0x130c1cef5018ea338d680d7e0cc71d929f8f621f567b8787731648c83baec0f",
+    "classHash": "0x5b881725729235f190bc7d0ae2f671e0bc343819e5e0ee13437a8ebe976b06c",
+    "baseline": {
+      "acceptedClassHash": "0x5b881725729235f190bc7d0ae2f671e0bc343819e5e0ee13437a8ebe976b06c",
+      "classHash": "0x5b881725729235f190bc7d0ae2f671e0bc343819e5e0ee13437a8ebe976b06c",
+      "updatedAt": "2026-12-04T09:19:01.715Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ProspectingFinalize.j9li0mq3d0ij6": {
+    "declaredAt": 1796292964708,
+    "declareTxHash": "0x11b70b23d2aa7321fe78eab6fa98cf8c9a2d70fcae8a0ffdf47fce745ac3141",
+    "classHash": "0x36b826c877d2f11b95d7c93cdcaf771dc1279bc5444acafcb7a7eae9a7113a0",
+    "baseline": {
+      "acceptedClassHash": "0x36b826c877d2f11b95d7c93cdcaf771dc1279bc5444acafcb7a7eae9a7113a0",
+      "classHash": "0x36b826c877d2f11b95d7c93cdcaf771dc1279bc5444acafcb7a7eae9a7113a0",
+      "updatedAt": "2026-12-03T10:16:30.007Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ProspectingAbandon.h56mkf3ig202m": {
+    "declaredAt": 1796292992049,
+    "declareTxHash": "0x61a890d3c4a4672f292b8ee09db03b345ac8a1330504952d4dac7c76d10781c",
+    "classHash": "0x6921007a4a262a351a49087777adaaef8d600e526b4f7383db17df6a1916faa",
+    "baseline": {
+      "acceptedClassHash": "0x6921007a4a262a351a49087777adaaef8d600e526b4f7383db17df6a1916faa",
+      "classHash": "0x6921007a4a262a351a49087777adaaef8d600e526b4f7383db17df6a1916faa",
+      "updatedAt": "2026-12-03T10:16:58.255Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ReadProspectingCampaign.pl6ql844m5b4c": {
+    "declaredAt": 1796293019550,
+    "declareTxHash": "0xcb49345885ff98d9d44324056d306abcd99b170d22aed926601e317ed17ba3",
+    "classHash": "0x5896970f2fcd3f2e073eaf768490a4c11a202b937b63e897f3632e16bcdf08e",
+    "baseline": {
+      "acceptedClassHash": "0x5896970f2fcd3f2e073eaf768490a4c11a202b937b63e897f3632e16bcdf08e",
+      "classHash": "0x5896970f2fcd3f2e073eaf768490a4c11a202b937b63e897f3632e16bcdf08e",
+      "updatedAt": "2026-12-03T10:17:25.137Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ReadProspectingSample.vj0uf6ph6iima": {
+    "declaredAt": 1796293046303,
+    "declareTxHash": "0x7b8893c393847b8581c3965988a8d0304b90664d70cc401708d02e151c35336",
+    "classHash": "0x393264e0aededc264047f3b3e7bcca5a8b59dd00b535016fe099042700b1e2e",
+    "baseline": {
+      "acceptedClassHash": "0x393264e0aededc264047f3b3e7bcca5a8b59dd00b535016fe099042700b1e2e",
+      "classHash": "0x393264e0aededc264047f3b3e7bcca5a8b59dd00b535016fe099042700b1e2e",
+      "updatedAt": "2026-12-03T10:17:52.323Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ReadProspectingRandomness.10mtnu8ugp1gq": {
+    "declaredAt": 1796293074073,
+    "declareTxHash": "0x3561ddcd73fc989461c09303e4b37f49ee89c1c0519d79bc3554da1fbae319a",
+    "classHash": "0x7e607a20982cb89f124ae4a5c04cecd6bb3c738e3e55f28232dd194b649e244",
+    "baseline": {
+      "acceptedClassHash": "0x7e607a20982cb89f124ae4a5c04cecd6bb3c738e3e55f28232dd194b649e244",
+      "classHash": "0x7e607a20982cb89f124ae4a5c04cecd6bb3c738e3e55f28232dd194b649e244",
+      "updatedAt": "2026-12-03T10:18:19.105Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ReadProspectingOrigin.fd1pu7qarc04q": {
+    "declaredAt": 1796293100339,
+    "declareTxHash": "0x29203759d22feb96dfbac2128914047c719fad8c2512c44ff7976b6d6d92800",
+    "classHash": "0x1e927165eeffdfd2a26f25657498fabe3196f211b0cfcae0bc04dc4e48465c9",
+    "baseline": {
+      "acceptedClassHash": "0x1e927165eeffdfd2a26f25657498fabe3196f211b0cfcae0bc04dc4e48465c9",
+      "classHash": "0x1e927165eeffdfd2a26f25657498fabe3196f211b0cfcae0bc04dc4e48465c9",
+      "updatedAt": "2026-12-03T10:18:45.613Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.PreviewProspectingSample.co6qhngvs6h1m": {
+    "declaredAt": 1796293129530,
+    "declareTxHash": "0x7c6dc89d0691757150726b9190523c94227706a5bf1f2c20c2ea936d15c0bb7",
+    "classHash": "0x3b93def8d87963eae297ba8128d15d9fb613e922dae67659c930d92ffa49318",
+    "baseline": {
+      "acceptedClassHash": "0x3b93def8d87963eae297ba8128d15d9fb613e922dae67659c930d92ffa49318",
+      "classHash": "0x3b93def8d87963eae297ba8128d15d9fb613e922dae67659c930d92ffa49318",
+      "updatedAt": "2026-12-03T10:19:16.016Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.BaselineExtractResourceStart.or47bcnug9ni6": {
+    "declaredAt": 1796375952971,
+    "declareTxHash": "0x221c4f7546e0fa3630baa6cbf296cee41e1ccc0fba5e99b699b113ee81a378a",
+    "classHash": "0x46b296c7fb6c31cc3f84c45f4980b6e8bf330ad559720c28b850d47fe661b26",
+    "baseline": {
+      "acceptedClassHash": "0x46b296c7fb6c31cc3f84c45f4980b6e8bf330ad559720c28b850d47fe661b26",
+      "classHash": "0x46b296c7fb6c31cc3f84c45f4980b6e8bf330ad559720c28b850d47fe661b26",
+      "updatedAt": "2026-12-04T09:19:42.192Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.TypeComponent.mkrcfau3jnc20": {
+    "declaredAt": 1796375988769,
+    "declareTxHash": "0x3c1e145642c8d5c2440f462a50f752e8fc0003b5bc3c791ec595a90a8e7330f",
+    "classHash": "0x51202e78b2c44b450b8258f7c85714514fcb8c1e076965dc442f60bbf9a032b",
+    "baseline": {
+      "acceptedClassHash": "0x51202e78b2c44b450b8258f7c85714514fcb8c1e076965dc442f60bbf9a032b",
+      "classHash": "0x51202e78b2c44b450b8258f7c85714514fcb8c1e076965dc442f60bbf9a032b",
+      "updatedAt": "2026-12-04T09:20:16.112Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ConfigureInventory.gqspv929fbceg": {
+    "declaredAt": 1796293263610,
+    "declareTxHash": "0x723f699f28472c0d4f96d85b79d12a6ba56238eb8ea61c0f3d023f312d1f79e",
+    "classHash": "0x75bbe3c128774a87a9c0fc693b87d1e5d12a69848e2e120bf1431f55619cd14",
+    "baseline": {
+      "acceptedClassHash": "0x75bbe3c128774a87a9c0fc693b87d1e5d12a69848e2e120bf1431f55619cd14",
+      "classHash": "0x75bbe3c128774a87a9c0fc693b87d1e5d12a69848e2e120bf1431f55619cd14",
+      "updatedAt": "2026-12-03T10:21:30.517Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.BeginLogistics.i3g78eqndoo1q": {
+    "declaredAt": 1796293291791,
+    "declareTxHash": "0x4b48ebb87ae3c4a430a87dca6dff7ddb2326f24b4ce490e6cda89e4f66639c6",
+    "classHash": "0x28fca8877863a09bc17e43944ccc9166490ef2a572b42ccee35b20ce666e464",
+    "baseline": {
+      "acceptedClassHash": "0x28fca8877863a09bc17e43944ccc9166490ef2a572b42ccee35b20ce666e464",
+      "classHash": "0x28fca8877863a09bc17e43944ccc9166490ef2a572b42ccee35b20ce666e464",
+      "updatedAt": "2026-12-03T10:21:59.603Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.EndLogistics.mrqkputlhfa3k": {
+    "declaredAt": 1796293320922,
+    "declareTxHash": "0xefc5a2e1de0e63149ab6b50cb2f8443bf162dee5be9705e95d650855386c6e",
+    "classHash": "0x375a7dc58d64837948ecf520c8326dab562f9c4f5c136e58e52f639471aafd2",
+    "baseline": {
+      "acceptedClassHash": "0x375a7dc58d64837948ecf520c8326dab562f9c4f5c136e58e52f639471aafd2",
+      "classHash": "0x375a7dc58d64837948ecf520c8326dab562f9c4f5c136e58e52f639471aafd2",
+      "updatedAt": "2026-12-03T10:22:25.642Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.PreviewLogistics.01i0p6qr1fshi": {
+    "declaredAt": 1796376020557,
+    "declareTxHash": "0x5351f93f44ff5fb51fe448a4ad392ba79f2a82baed5d2e14292994eb74c2b91",
+    "classHash": "0x6d2764390f67b22b08ff5c28628a1809ba295bb71404b4a47a2646384e00497",
+    "baseline": {
+      "acceptedClassHash": "0x6d2764390f67b22b08ff5c28628a1809ba295bb71404b4a47a2646384e00497",
+      "classHash": "0x6d2764390f67b22b08ff5c28628a1809ba295bb71404b4a47a2646384e00497",
+      "updatedAt": "2026-12-04T09:20:46.910Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ReadInventoryConfiguration.o1kbo35nmgei8": {
+    "declaredAt": 1796293381514,
+    "declareTxHash": "0x44dea5018ff5c9ce50ea3fe5bb9b3cfc77b4a58fc9ff43ed14bdf2971e53704",
+    "classHash": "0xb668471c463f2670730ffdf8e711f6df3f5ef5d4f7277affb22ffb0675dad3",
+    "baseline": {
+      "acceptedClassHash": "0xb668471c463f2670730ffdf8e711f6df3f5ef5d4f7277affb22ffb0675dad3",
+      "classHash": "0xb668471c463f2670730ffdf8e711f6df3f5ef5d4f7277affb22ffb0675dad3",
+      "updatedAt": "2026-12-03T10:23:26.566Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ReadLogisticsAccounting.2jm1sn1ra2gds": {
+    "declaredAt": 1796293407789,
+    "declareTxHash": "0x1c0f3ef50537bf93618ef8a361bad93814d06b5d5a9831d32505d49e7631a6c",
+    "classHash": "0x10b444adf8099f50b5e268513606701c1d60244119cd04cdf962b23e61d2210",
+    "baseline": {
+      "acceptedClassHash": "0x10b444adf8099f50b5e268513606701c1d60244119cd04cdf962b23e61d2210",
+      "classHash": "0x10b444adf8099f50b5e268513606701c1d60244119cd04cdf962b23e61d2210",
+      "updatedAt": "2026-12-03T10:23:53.349Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ModuleInstallStart.5g8thj47jo9eg": {
+    "declaredAt": 1796376057726,
+    "declareTxHash": "0x2c71daa3afe17f89545cf5acfebabadca1c1c6344618d0f4270bd089ccad45d",
+    "classHash": "0x2dc2febe369536558b6fc5f90ffd90671bafb718c2fe0d8661aacb29cd1aefc",
+    "baseline": {
+      "acceptedClassHash": "0x2dc2febe369536558b6fc5f90ffd90671bafb718c2fe0d8661aacb29cd1aefc",
+      "classHash": "0x2dc2febe369536558b6fc5f90ffd90671bafb718c2fe0d8661aacb29cd1aefc",
+      "updatedAt": "2026-12-04T09:21:25.423Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ModuleInstallFinish.o0lbo4k5no00m": {
+    "declaredAt": 1796376089382,
+    "declareTxHash": "0x5060e6c5ca57f4287a89d70ee60ae271d95613b44f15ea3a39c36debdaed29",
+    "classHash": "0x475aa441b2dd15635f601157a771ef36a4e2166ab59bde23a41edb6a0307121",
+    "baseline": {
+      "acceptedClassHash": "0x475aa441b2dd15635f601157a771ef36a4e2166ab59bde23a41edb6a0307121",
+      "classHash": "0x475aa441b2dd15635f601157a771ef36a4e2166ab59bde23a41edb6a0307121",
+      "updatedAt": "2026-12-04T09:21:55.969Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ModuleInstallCancel.g7gfhgs45rme8": {
+    "declaredAt": 1796376124811,
+    "declareTxHash": "0x310014cad42bbe78ca373d0f40513bee5d1667cd29260bcc5fd55cbf4a2fd9c",
+    "classHash": "0x7b3b28c64e974dbd77f2e87fe8f669fcc02790029f79e9009c09d38076f6601",
+    "baseline": {
+      "acceptedClassHash": "0x7b3b28c64e974dbd77f2e87fe8f669fcc02790029f79e9009c09d38076f6601",
+      "classHash": "0x7b3b28c64e974dbd77f2e87fe8f669fcc02790029f79e9009c09d38076f6601",
+      "updatedAt": "2026-12-04T09:22:32.952Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ModuleDismantle.juihiku52abo6": {
+    "declaredAt": 1796376164236,
+    "declareTxHash": "0x639396759483a1b54eefc1fa8d0f171613de05568e556a137ac3a10e7120311",
+    "classHash": "0x325e6f60808749c4c207b26b85e49f3c726bd2529b3b483c659179052157dcc",
+    "baseline": {
+      "acceptedClassHash": "0x325e6f60808749c4c207b26b85e49f3c726bd2529b3b483c659179052157dcc",
+      "classHash": "0x325e6f60808749c4c207b26b85e49f3c726bd2529b3b483c659179052157dcc",
+      "updatedAt": "2026-12-04T09:23:24.925Z",
+      "reason": "updated on-chain class hash"
+    }
+  },
+  "influence.ReadBuildingModules.j1em3ltsu3pia": {
+    "declaredAt": 1796376206772,
+    "declareTxHash": "0x7f1c8787c922537b1f1accc14086ca264849a23662af19e2dc586f24a7de6ac",
+    "classHash": "0x29b1d38be0e86bcee9f70691857addc0d0268633709be5c7153748dd30bc54",
+    "baseline": {
+      "acceptedClassHash": "0x29b1d38be0e86bcee9f70691857addc0d0268633709be5c7153748dd30bc54",
+      "classHash": "0x29b1d38be0e86bcee9f70691857addc0d0268633709be5c7153748dd30bc54",
+      "updatedAt": "2026-12-04T09:23:53.102Z",
       "reason": "updated on-chain class hash"
     }
   }

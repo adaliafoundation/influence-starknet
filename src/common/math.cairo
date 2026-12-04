@@ -1,4 +1,4 @@
-use integer::{u64_safe_divmod, u64_as_non_zero, u128_safe_divmod, u128_as_non_zero};
+use integer::{u64_safe_divmod, u128_safe_divmod};
 use traits::{Into, TryInto};
 
 trait RoundedDivTrait<T> {
@@ -9,7 +9,7 @@ trait RoundedDivTrait<T> {
 
 impl U128RoundedDivImpl of RoundedDivTrait<u128> {
     fn div_ceil(self: u128, other: u128) -> u128 {
-        let (div, rem) = u128_safe_divmod(self, u128_as_non_zero(other));
+        let (div, rem) = u128_safe_divmod(self, other.try_into().unwrap());
         if rem == 0 { return div; }
         return div + 1;
     }
@@ -19,7 +19,7 @@ impl U128RoundedDivImpl of RoundedDivTrait<u128> {
     }
 
     fn div_round(self: u128, other: u128) -> u128 {
-        let (div, rem) = u128_safe_divmod(self, u128_as_non_zero(other));
+        let (div, rem) = u128_safe_divmod(self, other.try_into().unwrap());
         if rem * 2 >= other { return div + 1; }
         return div;
     }
@@ -27,7 +27,7 @@ impl U128RoundedDivImpl of RoundedDivTrait<u128> {
 
 impl U64RoundedDivImpl of RoundedDivTrait<u64> {
     fn div_ceil(self: u64, other: u64) -> u64 {
-        let (div, rem) = u64_safe_divmod(self, u64_as_non_zero(other));
+        let (div, rem) = u64_safe_divmod(self, other.try_into().unwrap());
         if rem == 0 { return div; }
         return div + 1;
     }
@@ -37,7 +37,7 @@ impl U64RoundedDivImpl of RoundedDivTrait<u64> {
     }
 
     fn div_round(self: u64, other: u64) -> u64 {
-        let (div, rem) = u64_safe_divmod(self, u64_as_non_zero(other));
+        let (div, rem) = u64_safe_divmod(self, other.try_into().unwrap());
         if rem * 2 >= other { return div + 1; }
         return div;
     }
@@ -126,7 +126,7 @@ fn exp2(exp: u64) -> felt252 {
 
 #[cfg(test)]
 mod tests {
-    use integer::{u64_safe_divmod, u64_as_non_zero, u128_safe_divmod, u128_as_non_zero};
+    use integer::{u64_safe_divmod, u128_safe_divmod};
     use traits::{Into, TryInto};
     use super::{RoundedDivTrait, U128RoundedDivImpl, U64RoundedDivImpl};
 

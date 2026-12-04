@@ -1,12 +1,15 @@
 #[starknet::contract]
 mod ReceiveDelivery {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{Array, ArrayTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
     use traits::Into;
 
     use influence::components;
-    use influence::common::{crew::CrewDetailsTrait, inventory};
+    use influence::common::{crew::CrewDetailsTrait, inventory, logistics};
     use influence::components::{Inventory, InventoryTrait,
         delivery::{statuses as delivery_statuses, Delivery}};
     use influence::config::errors;
@@ -43,20 +46,25 @@ mod ReceiveDelivery {
             .expect(errors::DELIVERY_NOT_FOUND);
 
         // Ensure the delivery is not finished and can be finished
-        assert(delivery_data.status == delivery_statuses::SENT, errors::INCORRECT_STATUS);
+        assert(delivery_data.status == delivery_statuses::SENT || delivery_data.status == delivery_statuses::RETURNING, errors::INCORRECT_STATUS);
         assert(delivery_data.finish_time <= context.now, errors::DELIVERY_IN_PROGRESS);
 
         // TODO: check that building / ship is operational
 
         // Remove reserved space in destination inventory
+        let returning = delivery_data.status == delivery_statuses::RETURNING;
+        let destination = if returning { delivery_data.origin } else { delivery_data.dest };
+        let destination_slot = if returning { delivery_data.origin_slot } else { delivery_data.dest_slot };
         let mut dest_keys: Array<felt252> = Default::default();
-        dest_keys.append(delivery_data.dest.into());
-        dest_keys.append(delivery_data.dest_slot.into());
+        dest_keys.append(destination.into());
+        dest_keys.append(destination_slot.into());
 
         let mut dest_inv: Inventory = components::get::<Inventory>(dest_keys.span())
             .expect(errors::INVENTORY_NOT_FOUND);
 
-        inventory::unreserve(ref dest_inv, delivery_data.contents);
+        if logistics::new_delivery(delivery) {
+            logistics::settle(destination, destination_slot, delivery_data.contents);
+        } else { inventory::unreserve(ref dest_inv, delivery_data.contents); }
 
         // Add contents to destination inventory
         // Ignore efficiency since we're just swapping reserved space for actual space
@@ -71,8 +79,8 @@ mod ReceiveDelivery {
             origin: delivery_data.origin,
             origin_slot: delivery_data.origin_slot,
             products: delivery_data.contents,
-            dest: delivery_data.dest,
-            dest_slot: delivery_data.dest_slot,
+            dest: destination,
+            dest_slot: destination_slot,
             delivery: delivery,
             caller_crew: caller_crew,
             caller: context.caller

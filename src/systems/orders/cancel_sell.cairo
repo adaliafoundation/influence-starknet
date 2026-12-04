@@ -1,12 +1,15 @@
 #[starknet::contract]
 mod CancelSellOrder {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use option::OptionTrait;
     use starknet::contract_address::ContractAddress;
     use traits::{Into, TryInto};
 
     use influence::{components, config};
-    use influence::common::{crew::CrewDetailsTrait, inventory, position};
+    use influence::common::{logistics, crew::CrewDetailsTrait, inventory, position};
     use influence::components::{Building, BuildingTrait, Celestial, Control, ControlTrait, Exchange,
         modifier_type::types as modifier_types,
         delivery::{statuses as delivery_statuses, Delivery},
@@ -89,12 +92,26 @@ mod CancelSellOrder {
         let ast = components::get::<Celestial>(EntityTrait::new(entities::ASTEROID, exchange_ast).path())
             .expect(errors::CELESTIAL_NOT_FOUND);
 
-        let finish_time = position::hopper_travel_time(exchange_lot, dest_lot, ast.radius, eff, dist_eff) + context.now;
+        let mut finish_time = position::hopper_travel_time(exchange_lot, dest_lot, ast.radius, eff, dist_eff) + context.now;
 
         // Create delivery to return the goods
         let mut products: Array<InventoryItem> = Default::default();
         products.append(InventoryItemTrait::new(product, order_data.amount));
         let delivery = EntityTrait::new(entities::DELIVERY, next_id('Delivery'));
+        if logistics::enabled() {
+            if logistics::is_order_v2(order_path) {
+                finish_time += cmp::max(context.now, order_data.valid_time) - context.now;
+            }
+            let path = array![storage.into(), storage_slot.into()].span();
+            let mut inv = components::get::<influence::components::Inventory>(path).expect(errors::INVENTORY_NOT_FOUND);
+            if logistics::is_order_v2(order_path) { logistics::release_escrow(path, products.span()); }
+            else {
+                inventory::unreserve(ref inv, products.span());
+                components::set::<influence::components::Inventory>(path, inv);
+            }
+            finish_time += logistics::incoming(storage, storage_slot,
+                inv, products.span(), logistics::context(caller_crew, context.now));
+        }
         components::set::<Delivery>(delivery.path(), Delivery {
             status: delivery_statuses::SENT,
             origin: exchange,

@@ -1,12 +1,15 @@
 #[starknet::contract]
 mod ExtractResourceFinish {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{Array, ArrayTrait};
     use option::OptionTrait;
     use starknet::ContractAddress;
     use traits::{Into, TryInto};
 
     use influence::components;
-    use influence::common::{inventory, math::RoundedDivTrait, position, random, crew::CrewDetailsTrait};
+    use influence::common::{inventory, math::RoundedDivTrait, position, random, crew::CrewDetailsTrait, logistics};
     use influence::components::{Building, BuildingTrait, Celestial, Inventory, InventoryTrait, Location, Ship,
         ShipTrait,
         extractor, extractor::{statuses as extractor_statuses, Extractor, ExtractorTrait}};
@@ -78,7 +81,9 @@ mod ExtractResourceFinish {
         // Remove reservation and add items to the inventory
         let mut items: Array<InventoryItem> = Default::default();
         items.append(InventoryItemTrait::new(resource, yield));
-        inventory::unreserve(ref destination_data, items.span());
+        if components::inventory_accounting_v2('Extractor', extractor_path.span()) {
+            logistics::settle(destination, destination_slot, items.span());
+        } else { inventory::unreserve(ref destination_data, items.span()); }
         inventory::add_unchecked(ref destination_data, items.span());
         components::set::<Inventory>(destination_path.span(), destination_data);
 

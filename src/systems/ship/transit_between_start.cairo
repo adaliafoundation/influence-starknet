@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod TransitBetweenStart {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use cmp::max;
     use option::OptionTrait;
@@ -210,6 +213,11 @@ mod TransitBetweenStart {
 
         let wet_mass = ship_config.hull_mass + prop_inventory.mass + cargo_mass;
 
+        influence::common::logistics::assert_flight_ready(prop_path.span(), prop_inventory, caller_crew, context.now);
+        if let Option::Some(cargo) = components::get::<Inventory>(cargo_path.span()) {
+            influence::common::logistics::assert_flight_ready(cargo_path.span(), cargo, caller_crew, context.now);
+        }
+
         // Validate no reservations / deliveries to ship cargo
         assert(prop_inventory.reserved_mass == 0 && cargo_reserved_mass == 0, errors::DELIVERY_IN_PROGRESS);
 
@@ -224,6 +232,9 @@ mod TransitBetweenStart {
         assert(prop_required <= prop_inventory.amount_of(product_types::HYDROGEN_PROPELLANT), errors::INSUFFICIENT_AMOUNT);
         let mut to_remove: Array<InventoryItem> = Default::default();
         to_remove.append(InventoryItemTrait::new(product_types::HYDROGEN_PROPELLANT, prop_required));
+        let handling = influence::common::logistics::outgoing(prop_path.span(), prop_inventory,
+            to_remove.span(), caller_crew, context.now);
+        assert(handling == 0, 'departure handling pending');
         inventory::remove(ref prop_inventory, to_remove.span());
         components::set::<Inventory>(prop_path.span(), prop_inventory);
 

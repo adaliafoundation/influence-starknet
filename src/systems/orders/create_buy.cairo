@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod CreateBuyOrder {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, SpanTrait};
     use cmp::max;
     use option::OptionTrait;
@@ -7,14 +10,14 @@ mod CreateBuyOrder {
     use traits::{Into, TryInto};
 
     use influence::{components, config, contracts};
-    use influence::common::{crew::CrewDetailsTrait, inventory, position};
+    use influence::common::{logistics, crew::CrewDetailsTrait, inventory, position};
     use influence::components::{Building, BuildingTrait, Celestial, Control, ControlTrait, Crew, CrewTrait, Exchange,
-        Inventory, Location, Ship, ShipTrait,
+        Inventory, InventoryTrait, InventoryTypeTrait, Location, Ship, ShipTrait,
         modifier_type::types as modifier_types,
         order::{statuses as order_statuses, types as order_types, Order}};
     use influence::config::{entities, errors, permissions};
     use influence::systems::orders::helpers::{adjusted_fee, required_deposit, order_path};
-    use influence::types::{SpanTraitExt, Context, Entity, EntityTrait, InventoryItem, InventoryItemTrait};
+    use influence::types::{SpanTraitExt, Context, Entity, EntityTrait, InventoryItem, InventoryItemTrait, InventoryContentsTrait};
 
     use influence::entities::next_id;
 
@@ -38,6 +41,7 @@ mod CreateBuyOrder {
     #[event]
     #[derive(Copy, Drop, starknet::Event)]
     enum Event {
+        InventoryAccountingMarked: influence::components::InventoryAccountingMarked,
         BuyOrderCreated: BuyOrderCreated
     }
 
@@ -109,12 +113,18 @@ mod CreateBuyOrder {
 
         let mut destination_data = components::get::<Inventory>(destination_path.span())
             .expect(errors::INVENTORY_NOT_FOUND);
+        destination_data.assert_ready();
+        let storage_config = InventoryTypeTrait::by_type(destination_data.inventory_type);
+        assert(storage_config.products.len() == 0 || storage_config.products.amount_of(product) != 0,
+            errors::PRODUCT_NOT_ALLOWED);
 
         let mut products: Array<InventoryItem> = Default::default();
         products.append(InventoryItemTrait::new(product, amount));
         let mass_eff = crew_details.bonus(modifier_types::INVENTORY_MASS_CAPACITY, context.now);
         let volume_eff = crew_details.bonus(modifier_types::INVENTORY_VOLUME_CAPACITY, context.now);
-        inventory::reserve(ref destination_data, products.span(), mass_eff, volume_eff);
+        if !influence::common::logistics::enabled() {
+            inventory::reserve(ref destination_data, products.span(), mass_eff, volume_eff);
+        }
         components::set::<Inventory>(destination_path.span(), destination_data);
 
         // Calculate surface transfer time for valid at
@@ -154,6 +164,13 @@ mod CreateBuyOrder {
             caller_crew, exchange, order_types::LIMIT_BUY, product, price, storage, storage_slot
         );
 
+        if logistics::enabled() {
+            if let Option::Some(previous) = components::get::<Order>(order_path) {
+                assert(previous.status != order_statuses::OPEN, 'cancel existing buy order');
+            }
+        }
+        logistics::mark_order(order_path);
+        logistics::open_buy_order(destination_path.span());
         components::set::<Order>(order_path, Order {
             status: order_statuses::OPEN,
             amount: amount,

@@ -1,5 +1,8 @@
 #[starknet::contract]
 mod ExchangeCrew {
+    #[external(v0)]
+    fn inventory_version(self: @ContractState) -> u64 { 2 }
+
     use array::{ArrayTrait, Span, SpanTrait};
     use cmp::max;
     use option::OptionTrait;
@@ -41,6 +44,7 @@ mod ExchangeCrew {
     ) {
         // Get first crew, which must be pre-existing
         let mut crew1_details = CrewDetailsTrait::new(crew1);
+        influence::common::food_resupply::assert_arrived(crew1, context.now);
         let mut crew1_data = crew1_details.component;
         let crew1_delegated = crew1_data.delegated_to == context.caller;
 
@@ -54,6 +58,7 @@ mod ExchangeCrew {
         };
 
         let mut crew2_details = CrewDetailsTrait::new(crew2);
+        influence::common::food_resupply::assert_arrived(crew2, context.now);
         let mut crew2_data = crew2_details.component;
 
         let location2 = components::get::<Location>(crew2.path()).expect(errors::LOCATION_NOT_FOUND);

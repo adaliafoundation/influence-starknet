@@ -34,6 +34,7 @@ mod types {
     const CARGO_LARGE: u64 = 17;
     const TANK_FARM_SITE: u64 = 18;
     const TANK_FARM_PRIMARY: u64 = 19;
+    const MODULE_MATERIALS: u64 = 20;
 }
 
 // Component ----------------------------------------------------------------------------------------------------------
