@@ -3,7 +3,6 @@ use influence::components::ComponentTrait;
 #[derive(Copy, Drop, Serde, starknet::Store)]
 struct BuildingModule {
     module_type: u64,
-    recipe_version: u64,
     virtual: bool
 }
 

@@ -22,6 +22,7 @@ fn setup() -> (Entity, Entity, Entity) {
     mocks::constants();
     config::set('INVENTORY_V2_ENABLED', 1);
     config::set('BUILDING_MODULES_ENABLED', 1);
+    influence::test::module_config::seed();
     let asteroid = mocks::asteroid();
     let crew = mocks::delegated_crew(1, 'PLAYER');
     let habitat = mocks::public_habitat(crew, 1);
@@ -60,7 +61,7 @@ fn setup() -> (Entity, Entity, Entity) {
 }
 
 fn supply(warehouse: Entity, module_type: u64) -> Span<SourceAllocation> {
-    let recipe = catalog::recipe(module_type, 1);
+    let recipe = catalog::recipe(module_type);
     for item in recipe
         .inputs {
             components::set::<
@@ -75,7 +76,7 @@ fn supply(warehouse: Entity, module_type: u64) -> Span<SourceAllocation> {
 }
 
 fn paid(module_type: u64) -> BuildingModule {
-    BuildingModule { module_type, recipe_version: 1, virtual: false }
+    BuildingModule { module_type, virtual: false }
 }
 
 #[test]
@@ -136,7 +137,7 @@ fn building_modules_install_finish_transfer_and_paid_recovery() {
     assert(
         components::get::<ModuleInstallation>(building.path()).is_none(), 'installation retained'
     );
-    let items = lifecycle::recovered(building_modules::module_at(building, 2), FixedTrait::ONE());
+    let items = lifecycle::recovered(building, 2, false, FixedTrait::ONE());
     assert(items.amount_of(213) == 8, 'computer loss rounding');
     assert(items.amount_of(149) == 2, 'vessel loss rounding');
 }
@@ -253,15 +254,17 @@ fn building_modules_storage_capacity_restores_and_cross_storage_is_separate() {
 }
 
 #[test]
-#[available_gas(2000000)]
+#[available_gas(50000000)]
 fn building_modules_recovery_uses_q32_before_per_ingredient_rounding() {
-    let module = paid(306);
+    let (crew, building, warehouse) = setup();
+    let sources = supply(warehouse, 306);
+    lifecycle::start(building, 2, 306, sources, crew, mocks::context('PLAYER'));
     assert(
-        lifecycle::recovered(BuildingModule { virtual: true, ..module }, FixedTrait::ONE())
+        lifecycle::recovered(building, 2, true, FixedTrait::ONE())
             .len() == 0,
         'virtual recovery'
     );
-    let recovered = lifecycle::recovered(module, FixedTrait::new(ONE * 5 / 4, false));
+    let recovered = lifecycle::recovered(building, 2, false, FixedTrait::new(ONE * 5 / 4, false));
     assert(recovered.amount_of(213) == 8, 'bonus recovery rounding');
     assert(recovered.amount_of(149) == 2, 'atomic recovery rounding');
 }
@@ -550,4 +553,53 @@ fn building_modules_eight_source_supply_debits_all_and_uses_parallel_arrivals() 
     assert(timing.travel_delay == 0 && timing.ready_delay == maximum, 'arrivals not parallel');
     let approval = components::get::<LogisticsApproval>(array!['Active'].span()).unwrap();
     assert(approval.delay == total && total > maximum, 'approval lost aggregate delay');
+}
+
+#[test]
+#[available_gas(150000000)]
+fn building_modules_paid_inventory_survives_recipe_changes() {
+    let (crew, building, warehouse) = setup();
+    let sources = supply(warehouse, 306);
+    let install = lifecycle::start(building, 2, 306, sources, crew, mocks::context('PLAYER'));
+    let path = array![building.into(), building_modules::materials_slot(2).into()].span();
+    let paid = components::get::<Inventory>(path).unwrap();
+    assert(paid.status == 0 && paid.contents.amount_of(213) == 11, 'materials not locked');
+    let mut recipe = components::get::<components::ProcessType>(array![10306].span()).unwrap();
+    recipe.inputs = array![InventoryItemTrait::new(1, 999)].span();
+    components::set::<components::ProcessType>(array![10306].span(), recipe);
+    starknet::testing::set_block_timestamp(install.finish_time);
+    lifecycle::finish(building, install.operation_id, crew, mocks::context('PLAYER'));
+    assert(components::get::<Inventory>(path).unwrap().contents.amount_of(213) == 11, 'finish lost materials');
+    let returned = lifecycle::recovered(building, 2, false, FixedTrait::ONE());
+    assert(returned.amount_of(213) == 8 && returned.amount_of(1) == 0, 'recovery used new recipe');
+    let cleared = components::get::<Inventory>(path).unwrap();
+    assert(cleared.status == 0 && cleared.contents.is_empty() && cleared.mass == 0, 'recovery did not clear');
+}
+
+#[test]
+#[available_gas(150000000)]
+fn building_modules_cancel_uses_locked_materials_after_recipe_edit() {
+    let (crew, building, warehouse) = setup();
+    let sources = supply(warehouse, 306);
+    let install = lifecycle::start(building, 2, 306, sources, crew, mocks::context('PLAYER'));
+    let mut recipe = components::get::<components::ProcessType>(array![10306].span()).unwrap();
+    recipe.inputs = array![InventoryItemTrait::new(1, 999)].span();
+    components::set::<components::ProcessType>(array![10306].span(), recipe);
+    let delivery = lifecycle::cancel(building, install.operation_id, warehouse, 2, crew, mocks::context('PLAYER'));
+    let returned = components::get::<Delivery>(delivery.path()).unwrap();
+    assert(returned.contents.amount_of(213) == 8 && returned.contents.amount_of(1) == 0, 'cancel used new recipe');
+    assert(building_modules::materials(building, 2).is_empty(), 'cancel kept paid materials');
+}
+
+#[test]
+#[available_gas(150000000)]
+#[should_panic(expected: ('E6040: inventory unavailable',))]
+fn building_modules_locked_materials_cannot_supply_another_installation() {
+    let (crew, building, warehouse) = setup();
+    let sources = supply(warehouse, 306);
+    lifecycle::start(building, 2, 306, sources, crew, mocks::context('PLAYER'));
+    components::set::<components::BuildingType>(array![3].span(), components::BuildingType { process_type: 302, site_slot: 1, site_type: 3 });
+    let paid = array![SourceAllocation { inventory: building, slot: building_modules::materials_slot(2), items: catalog::recipe(306).inputs }].span();
+    let mut details = CrewDetailsTrait::new(crew);
+    influence::common::source_allocations::consume(paid, catalog::recipe(306).inputs, warehouse, ref details, 0);
 }

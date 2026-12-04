@@ -196,6 +196,13 @@ mod ModuleDismantle {
     }
 }
 
+#[derive(Copy, Drop, Serde)]
+struct ModuleSlot {
+    module_type: u64,
+    virtual: bool,
+    materials: Span<influence::types::InventoryItem>
+}
+
 #[starknet::contract]
 mod ReadBuildingModules {
     use influence::{components, common::building_modules};
@@ -206,7 +213,7 @@ mod ReadBuildingModules {
     #[external(v0)]
     fn run(
         self: @ContractState, building: Entity, context: Context
-    ) -> (bool, Span<BuildingModule>, Option<ModuleInstallation>) {
+    ) -> (bool, Span<super::ModuleSlot>, Option<ModuleInstallation>) {
         let enabled = building_modules::enabled();
         let mut modules = array![];
         let mut slot = 1;
@@ -214,7 +221,11 @@ mod ReadBuildingModules {
             if slot > building_modules::catalog::slots(building_modules::building_type(building)) {
                 break;
             }
-            modules.append(building_modules::module_at(building, slot));
+            let module = building_modules::module_at(building, slot);
+            modules.append(super::ModuleSlot {
+                module_type: module.module_type, virtual: module.virtual,
+                materials: building_modules::materials(building, slot)
+            });
             slot += 1;
         };
         (enabled, modules.span(), components::get::<ModuleInstallation>(building.path()))

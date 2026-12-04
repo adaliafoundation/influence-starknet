@@ -5,7 +5,6 @@ struct ModuleInstallation {
     operation_id: u64,
     slot: u64,
     module_type: u64,
-    recipe_version: u64,
     finish_time: u64,
     arrival_time: u64,
     asteroid: u64,

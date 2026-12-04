@@ -38,7 +38,7 @@ const testnetConfig = {
     symbol: shortString.encodeShortString('INFSHP'),
     admin: '{CALLER}'
   }},
-  Sway: { isContract: true, constructorArgs: {
+  Sway: { isContract: true, skipUpdateAll: true, constructorArgs: {
     name: shortString.encodeShortString('Standard Weighted Adalian Yield'),
     symbol: shortString.encodeShortString('SWAY'),
     decimals: 6n,

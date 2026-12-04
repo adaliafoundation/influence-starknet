@@ -55,6 +55,15 @@ test('prospecting, modules, multi-source production and inventory accounting int
   const remove = (id, slot, destination = 7) => sdkCall('ModuleDismantle', {
     building: entity(5, id), slot, destination: entity(5, destination), destination_slot: 2, caller_crew: crew
   });
+  const configurations = [system('WriteComponent', [felt('InventoryType'), 1, 20, 4, 1125899906842623n, 1125899906842623n, 0, 0])];
+  for (const [type, recipe] of Object.entries(BuildingModule.TYPES)) {
+    configurations.push(system('WriteComponent', [felt('ModuleType'), 1, BuildingModule.getTypeId(type), 4,
+      recipe.hostType, BuildingModule.KINDS[recipe.kind], recipe.max, recipe.processType]));
+    const inputs = Object.entries(recipe.inputs).flatMap(([product, amount]) => [Number(product), amount]);
+    const data = [recipe.installationTime, 0, 0, 0, inputs.length / 2, ...inputs, 0];
+    configurations.push(system('WriteComponent', [felt('ProcessType'), 1, recipe.processType, data.length, ...data]));
+  }
+  await invoke(admin, configurations);
   for (const id of [5, 8, 12, 13]) await write('ModifierType', [id], [1, 0, 0, 0, 0, 0, 0]);
   for (const id of [1, 2, 3, 175]) await write('ProductType', [id], [1, 1]);
   await write('InventoryType', [10], [1000, 1000, 0, 0]);

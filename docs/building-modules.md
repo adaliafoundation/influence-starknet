@@ -1,16 +1,16 @@
 # Building modules: contract integration
 
-Implemented on `prospecting`, with activation disabled by default. This is a contract implementation and integration bundle, not a deployment approval. The recipe catalog is the finalized `modules-v1-calibrated-2026-11-26` catalog; its immutable on-chain version is `1`.
+Implemented on `prospecting`, with activation disabled by default. This is a contract implementation and integration bundle, not a deployment approval. Module types are configurable `ModuleType` components referencing `ProcessType` recipes. The SDK supplies the calibrated defaults; no historical recipe catalog is maintained.
 
 ## State and lifecycle
 
 - `BuildingModules[building]`: layout version and monotonically increasing installation nonce. A persisted empty layout is distinct from an uninitialized legacy building.
-- `BuildingModule[building, expansionSlot]`: numeric module type, immutable recipe version, virtual/paid provenance.
-- `ModuleInstallation[building]`: operation ID, expansion slot, module type/version, finish time, last inbound arrival, and origin asteroid/lot. Only one installation may be pending per building.
+- `BuildingModule[building, expansionSlot]`: numeric module type and virtual/paid provenance.
+- `ModuleInstallation[building]`: operation ID, expansion slot, module type, finish time, last inbound arrival, and origin asteroid/lot. Only one installation may be pending per building.
 
 Operational and under-construction buildings without a layout receive implicit restoration modules. First mutation materializes those grants. New construction writes an empty layout before changing the building status. Ownership changes do not reset the layout; dismantling all modules never regrants them. Virtual modules occupy normal slots and recover nothing. Starter-funded construction does not create paid module credit.
 
-`ModuleInstallStart(building, slot, module_type, sources, caller_crew)` consumes the exact recipe atomically. `ModuleInstallFinish(building, operation_id, caller_crew)` installs after the recorded finish time. The current controller may finish or cancel an installation after a transfer. Recipe version 1 must remain immutable; later tuning requires a new version.
+`ModuleInstallStart(building, slot, module_type, sources, caller_crew)` consumes the exact recipe atomically. `ModuleInstallFinish(building, operation_id, caller_crew)` installs after the recorded finish time. The current controller may finish or cancel an installation after a transfer. Installation reads the current configured recipe and stores the exact paid materials in a locked `Inventory` at `[building, 16 + expansionSlot]`. These reserved slots (17–21) are separate from construction and operational storage. Inventory type 20 (`MODULE_MATERIALS`) is nonmodifiable. The inventory remains unavailable during installation and after completion; it cannot supply production or receive ordinary transfers. Cancellation and dismantling read those stored contents, apply recovery loss and clear the inventory. Recipe edits do not change paid recovery. Free restoration modules have no paid material inventory.
 
 `ModuleInstallCancel(building, operation_id, destination, destination_slot, caller_crew)` clears the pending installation immediately and creates a normal sent Delivery for recovered goods. Its departure is the later of cancellation and the last inbound arrival. Cancellation never refunds crew time. `ModuleDismantle(building, slot, destination, destination_slot, caller_crew)` removes an installed module immediately, with normal crew travel and recovery handling. Virtual removal accepts a zero destination because no delivery is created.
 
@@ -28,7 +28,7 @@ Production installation/removal requires all jobs to be settled, including jobs 
 
 Storage removal requires no outstanding incoming/escrow/order/handling obligations and enough remaining mass and volume capacity, using the acting crew's bonuses. The last cross-storage compartment must be empty. Warehouse and tank modules use separate inventory slots and retain their original product masks. Civic removal checks population, dock occupancy/handling, or allowed-product count; owners must resolve these constraints first.
 
-Whole-building demolition requires all modules removed and no pending installation, then retains existing building recovery rules. New construction uses the reduced catalog inputs and times. Planned sites must have surplus goods withdrawn before construction starts; shared construction-site product ceilings are not reduced underneath existing deliveries.
+Whole-building demolition requires all modules removed and no pending installation, then retains existing building recovery rules. New construction uses the current configured `ProcessType` inputs and times; it no longer overrides them with compiled recipes. Planned sites must have surplus goods withdrawn before construction starts; shared construction-site product ceilings are not reduced underneath existing deliveries.
 
 ## Shared source-array ABI
 
@@ -50,7 +50,7 @@ The implemented bounds are eight source inventories and twelve products per sour
 
 ## Reading and exporting
 
-`ReadBuildingModules` returns the enabled flag, effective slots (including implicit virtual grants), and optional pending installation. Array index zero corresponds to expansion slot one. When disabled, the slots are a preview rather than active capabilities. Generic component readers expose persisted state; `TypeComponent` includes all three new component types.
+`ReadBuildingModules` returns the enabled flag, effective slots (including implicit virtual grants and each slot’s stored material contents), and optional pending installation. The SDK attaches those materials to installed and pending records for recovery quotes. Array index zero corresponds to expansion slot one. When disabled, the slots are a preview rather than active capabilities. Generic component readers expose persisted state; `TypeComponent` includes all three new component types.
 
 Numeric IDs are listed in `bin/lib/buildingModuleIds.json`. They follow `buildingType * 100 + kind`, with capacity=1, efficiency=2, line=3, assembly line=4, dry dock=5, changeover=6, traffic control=7 and communal facilities=8.
 
@@ -117,3 +117,34 @@ The runtime uses current gameplay artifacts from `target/dev`; only its administ
 3. Re-run the complete prospecting campaign on a runtime supporting its block-hash randomness path; verify target-network execution limits for maximum source counts and deployment account batching.
 4. Rehearse coordinated cutover with the client/indexer, existing jobs, planned sites, constructing buildings and paid/virtual modules. After paid modules exist, disabling the flag is not a safe general rollback: it changes capacities and equipment availability. Use a corrective upgrade instead.
 5. Enable `BUILDING_MODULES_ENABLED=1` only after coordinated registration and integration checks, with Inventory V2 already active. No deployment or activation was performed.
+
+
+## Configurable recipes and paid inventories (2026-12-03)
+
+The module artifact bundle is version 2. `BuildingModule` and `ModuleInstallation` no longer contain `recipe_version`; the updated reader ABI includes material contents. This coordinated replacement is intended before building-module activation, while no paid module installations exist. Do not apply it to an active deployment without an explicit state migration.
+
+`updateConfigs --type modules` publishes all 22 `ModuleType` definitions (host, kind, copy limit, process type). `updateConfigs --type processes` publishes their installation recipes and the ten reduced building construction recipes. Module recipe process IDs are 10000 plus the numeric module ID; they have processor type zero and no outputs, so they cannot be run as ordinary manufacturing jobs. `updateConfigs --type inventories` publishes the locked material inventory type. Construction-site inventory masks retain their existing product ceilings so previously supplied goods and deliveries remain valid.
+
+Changes required across repositories:
+
+1. **influence-starknet:** rebuild and re-export the coordinated artifacts, deploy changed implementations, then publish module, process and inventory configuration while gameplay remains paused. Do not repeat deployment of unchanged NFT/token contracts. SWAY stays excluded from bulk updates.
+2. **SDK:** import the new compiled bindings, publish `2.9.0-rc.7` with the configurable defaults and inventory-backed recovery helpers.
+3. **influence-server:** install the new SDK, deploy the module schema/decoder updates. Existing generic inventory indexing handles locked material inventories; no new collection is needed.
+4. **influence-client:** install the new SDK, deploy reader/recovery-preview and training-ledger updates. Recovery destination filtering uses the stored recovered products rather than today's recipe.
+
+After publishing the SDK, install it in all three consumers:
+
+```sh
+npm install @influenceth/sdk@2.9.0-rc.7
+```
+
+Run the following configuration updates from influence-starknet after registering the new systems:
+
+```sh
+for config_type in modules processes inventories; do
+  npm run manager -- updateConfigs --network sepolia --account "$DEPLOY_ACCOUNT" --type "$config_type" || break
+done
+npm run manager -- combineAbis --network sepolia
+```
+
+Review every configuration log before proceeding. Deploy matching server/client code before activation. Existing campaign-pointer upgrades, `ConfigureProspecting`, the atomic `ConfigureInventory` cutover, and finally `BUILDING_MODULES_ENABLED` are still separate steps. No deployment or activation was performed as part of this source change.

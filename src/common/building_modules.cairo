@@ -24,7 +24,7 @@ fn building_type(building: Entity) -> u64 {
 }
 
 fn empty_module() -> BuildingModule {
-    BuildingModule { module_type: 0, recipe_version: 0, virtual: false }
+    BuildingModule { module_type: 0, virtual: false }
 }
 
 fn module_at(building: Entity, slot: u64) -> BuildingModule {
@@ -36,7 +36,7 @@ fn module_at(building: Entity, slot: u64) -> BuildingModule {
     let data = components::get::<Building>(building.path()).expect('building not found');
     let (module_type, count) = catalog::restoration(data.building_type);
     if (data.status == 2 || data.status == 3) && slot > 0 && slot <= count {
-        BuildingModule { module_type, recipe_version: 1, virtual: true }
+        BuildingModule { module_type, virtual: true }
     } else {
         empty_module()
     }
@@ -114,7 +114,7 @@ fn assert_can_install(building: Entity, slot: u64, module_type: u64) {
     let host = building_type(building);
     assert(slot > 0 && slot <= catalog::slots(host), 'invalid module slot');
     assert(module_at(building, slot).module_type == 0, 'module slot occupied');
-    let recipe = catalog::recipe(module_type, 1);
+    let recipe = catalog::module_type(module_type);
     let storage = (host == 1 || host == 10) && (recipe.host == 1 || recipe.host == 10);
     assert(host == recipe.host || storage, 'incompatible module');
     assert(count(building, module_type) < recipe.max, 'module limit exceeded');
@@ -155,7 +155,7 @@ fn active_slot(building: Entity, slot: u64, kind: u64) -> bool {
     }
     let module = module_at(building, slot - 1);
     module.module_type != 0
-        && catalog::recipe(module.module_type, module.recipe_version).kind == kind
+        && catalog::module_type(module.module_type).kind == kind
 }
 
 fn assert_production_ready(building: Entity, slot: u64, kind: u64) {
@@ -277,7 +277,7 @@ fn crowding_threshold(building: Entity, cap: u64) -> u64 {
 }
 
 fn activate_equipment(building: Entity, module: BuildingModule, slot: u64) {
-    let recipe = catalog::recipe(module.module_type, module.recipe_version);
+    let recipe = catalog::module_type(module.module_type);
     let path = array![building.into(), (slot + 1).into()].span();
     if recipe.kind == 3 && recipe.host == 2 {
         components::set::<Extractor>(path, ExtractorTrait::new(1));
@@ -313,7 +313,7 @@ fn activate_equipment(building: Entity, module: BuildingModule, slot: u64) {
 fn assert_removal_fits(
     building: Entity, module: BuildingModule, slot: u64, crew: Entity, now: u64
 ) {
-    let recipe = catalog::recipe(module.module_type, module.recipe_version);
+    let recipe = catalog::module_type(module.module_type);
     if production_building(building) {
         assert_settled(building, now);
         let path = array![building.into(), (slot + 1).into()].span();
@@ -364,4 +364,17 @@ fn assert_removal_fits(
         let station = components::get::<Station>(building.path()).expect('station missing');
         assert(station.population <= civic_capacity(building, 1000), 'remaining habitat too small');
     }
+}
+
+// Reserved building inventory slots, separate from operational storage and construction sites.
+const MATERIALS_SLOT_OFFSET: u64 = 16;
+
+fn materials_slot(slot: u64) -> u64 {
+    assert(slot > 0 && slot <= 5, 'invalid module slot');
+    MATERIALS_SLOT_OFFSET + slot
+}
+
+fn materials(building: Entity, slot: u64) -> Span<influence::types::InventoryItem> {
+    let path = array![building.into(), materials_slot(slot).into()].span();
+    if let Option::Some(data) = components::get::<Inventory>(path) { data.contents } else { array![].span() }
 }

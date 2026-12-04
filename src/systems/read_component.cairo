@@ -18,7 +18,10 @@ mod ReadComponent {
     fn run(self: @ContractState, name: felt252, path: Span<felt252>, context: Context) -> Span<felt252> {
         let mut res: Array<felt252> = Default::default();
 
-        if name == 'BuildingModules' {
+        if name == 'ModuleType' {
+            let value = components::get::<components::ModuleType>(path).expect('module type not found');
+            Serde::<components::ModuleType>::serialize(@value, ref res);
+        } else if name == 'BuildingModules' {
             let value = components::get::<components::BuildingModules>(path).expect('module component not found');
             Serde::<components::BuildingModules>::serialize(@value, ref res);
         } else if name == 'BuildingModule' {

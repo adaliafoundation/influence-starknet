@@ -21,5 +21,6 @@ mod prospecting;
 mod inventory_v2;
 
 mod building_modules;
+mod module_config;
 
 mod feature_interactions;

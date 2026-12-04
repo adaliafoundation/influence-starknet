@@ -22,7 +22,6 @@ fn clear_installation(building: Entity) {
             operation_id: 0,
             slot: 0,
             module_type: 0,
-            recipe_version: 0,
             finish_time: 0,
             arrival_time: 0,
             asteroid: 0,
@@ -87,10 +86,18 @@ fn start(
     if production_building(building) {
         assert_settled(building, context.now);
     }
-    let recipe = catalog::recipe(module_type, 1);
+    let recipe = catalog::recipe(module_type);
     let supplied = source_allocations::consume(
         sources, recipe.inputs, building, ref crew, context.now
     );
+    let material_path = array![building.into(), super::materials_slot(slot).into()].span();
+    if let Option::Some(previous) = components::get::<Inventory>(material_path) {
+        previous.assert_empty();
+    }
+    let mut materials = InventoryTrait::new(influence::components::inventory_type::types::MODULE_MATERIALS);
+    inventory::add_unchecked(ref materials, recipe.inputs);
+    materials.disable();
+    components::set::<Inventory>(material_path, materials);
     let crew_travel = travel(building, ref crew, context.now);
     let bonus = crew.bonus(modifiers::CONSTRUCTION_TIME, context.now);
     let (work, _) = influence::systems::production::helpers::time(
@@ -104,7 +111,6 @@ fn start(
         operation_id: layout.nonce,
         slot,
         module_type,
-        recipe_version: 1,
         finish_time: start + ready + work,
         arrival_time: start + supplied.ready_delay,
         asteroid,
@@ -129,7 +135,7 @@ fn finish(
     );
     super::assert_can_install(building, install.slot, install.module_type);
     let module = BuildingModule {
-        module_type: install.module_type, recipe_version: install.recipe_version, virtual: false
+        module_type: install.module_type, virtual: false
     };
     components::set::<BuildingModule>(array![building.into(), install.slot.into()].span(), module);
     super::activate_equipment(building, module, install.slot);
@@ -137,26 +143,30 @@ fn finish(
     install
 }
 
-fn recovered(module: BuildingModule, bonus: Fixed) -> Span<InventoryItem> {
-    let recipe = catalog::recipe(module.module_type, module.recipe_version);
+fn recovered(building: Entity, slot: u64, virtual: bool, bonus: Fixed) -> Span<InventoryItem> {
     let mut items = array![];
-    if module.virtual {
+    if virtual {
         return items.span();
     }
     assert(!bonus.sign && bonus.mag != 0, 'invalid recovery bonus');
     let loss = FixedTrait::new(ONE / 4, false) / bonus;
     assert(loss.mag <= ONE, 'recovery loss exceeds payment');
-    for input in recipe
-        .inputs {
-            let amount: u64 = (FixedTrait::new_unscaled(*input.amount, false) * loss)
-                .ceil()
-                .try_into()
-                .unwrap();
-            let amount = *input.amount - amount;
-            if amount > 0 {
-                items.append(InventoryItemTrait::new(*input.product, amount));
-            }
-        };
+    let path = array![building.into(), super::materials_slot(slot).into()].span();
+    let paid = components::get::<Inventory>(path).expect('module materials missing');
+    assert(paid.status == 0, 'module materials unlocked');
+    for input in paid.contents {
+        let amount: u64 = (FixedTrait::new_unscaled(*input.amount, false) * loss)
+            .ceil()
+            .try_into()
+            .unwrap();
+        let amount = *input.amount - amount;
+        if amount > 0 {
+            items.append(InventoryItemTrait::new(*input.product, amount));
+        }
+    };
+    let mut cleared = InventoryTrait::new(influence::components::inventory_type::types::MODULE_MATERIALS);
+    cleared.disable();
+    components::set::<Inventory>(path, cleared);
     items.span()
 }
 
@@ -226,12 +236,7 @@ fn cancel(
         .expect('no module installation');
     assert(install.operation_id == operation_id, 'wrong installation operation');
     let bonus = crew.bonus(modifiers::DECONSTRUCTION_YIELD, context.now);
-    let items = recovered(
-        BuildingModule {
-            module_type: install.module_type, recipe_version: install.recipe_version, virtual: false
-        },
-        bonus
-    );
+    let items = recovered(building, install.slot, false, bonus);
     let (delivery, _) = recover(
         building,
         install.asteroid,
@@ -269,7 +274,7 @@ fn dismantle(
     >(array![building.into(), slot.into()].span(), super::empty_module());
     super::assert_removal_fits(building, module, slot, caller, context.now);
     let bonus = crew.bonus(modifiers::DECONSTRUCTION_YIELD, context.now);
-    let items = recovered(module, bonus);
+    let items = recovered(building, slot, module.virtual, bonus);
     let (asteroid, lot) = building.to_position();
     let (delivery, handling) = recover(
         building,

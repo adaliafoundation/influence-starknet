@@ -12,6 +12,11 @@ mod TypeComponent {
     struct Storage {}
 
     #[external(v0)]
+    fn getModuleType(self: @ContractState, path: Span<felt252>) -> components::ModuleType {
+        components::get::<components::ModuleType>(path).expect('module type not found')
+    }
+
+    #[external(v0)]
     fn getBuildingModules(self: @ContractState, path: Span<felt252>) -> components::BuildingModules {
         components::get::<components::BuildingModules>(path).expect('component not found')
     }

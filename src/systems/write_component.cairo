@@ -25,7 +25,10 @@ mod WriteComponent {
         // Check the caller is the admin
         assert(context.is_admin(), 'only admin can write');
 
-        if name == 'BuildingModules' {
+        if name == 'ModuleType' {
+            let value = Serde::<components::ModuleType>::deserialize(ref data).unwrap();
+            components::set::<components::ModuleType>(path, value);
+        } else if name == 'BuildingModules' {
             let value = Serde::<components::BuildingModules>::deserialize(ref data).unwrap();
             components::set::<components::BuildingModules>(path, value);
         } else if name == 'BuildingModule' {

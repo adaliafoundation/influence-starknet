@@ -27,9 +27,9 @@ for (const name of names) {
   };
 }
 const manifest = {
-  version: 1, deployment: 'undeployed', activationReady: false,
+  version: 2, deployment: 'undeployed', activationReady: false,
   enabledConstant: 'BUILDING_MODULES_ENABLED', requiresInventoryVersion: 2,
-  recipeVersion: 1, sdkRecipeVersion: 'modules-v1-calibrated-2026-11-26',
+  configuration: { moduleType: 'ModuleType', recipeType: 'ProcessType', materialsInventoryType: 20, materialsSlotOffset: 16 },
   layoutVersion: 1, maxSourcesCandidate: 8, maxInputsPerSource: 12,
   moduleIds, contracts
 };

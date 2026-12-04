@@ -67,14 +67,11 @@ mod ConstructionStart {
         let mut inv_data = components::get::<Inventory>(site_path.span()).expect(errors::INVENTORY_NOT_FOUND);
 
         // Check that enough materials are present, or consume a starter-pack building entitlement.
-        let mut process_config = ProcessTypeTrait::by_type(config.process_type);
+        let process_config = ProcessTypeTrait::by_type(config.process_type);
         if influence::common::building_modules::enabled() {
             influence::common::logistics::assert_unencumbered(site_path.span(), context.now);
-            let (inputs, setup) = influence::common::building_modules::catalog::construction(building_data.building_type);
-            process_config.inputs = inputs;
-            process_config.setup_time = setup;
             for item in inv_data.contents {
-                assert(*item.amount <= inputs.amount_of(*item.product), 'withdraw surplus site goods');
+                assert(*item.amount <= process_config.inputs.amount_of(*item.product), 'withdraw surplus site goods');
             };
             influence::common::building_modules::start_new_building(building);
         }

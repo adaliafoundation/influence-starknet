@@ -14,6 +14,7 @@ fn mining_case(mode: u64, efficiency_modules: u64) {
     let f = prospecting::setup();
     config::set('INVENTORY_V2_ENABLED', 1);
     config::set('BUILDING_MODULES_ENABLED', 1);
+    influence::test::module_config::seed();
     if mode == 0 || mode == 1 { config::set('PROSPECTING_ENABLED', 0); }
     let deposit = prospecting::legacy_claim(f, 1);
     if mode == 1 || mode == 2 {
@@ -24,7 +25,7 @@ fn mining_case(mode: u64, efficiency_modules: u64) {
     loop {
         if slot > efficiency_modules { break; }
         components::set::<BuildingModule>(array![f.extractor.into(), slot.into()].span(), BuildingModule {
-            module_type: 202, recipe_version: 1, virtual: false
+            module_type: 202, virtual: false
         });
         slot += 1;
     };

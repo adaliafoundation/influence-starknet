@@ -1,5 +1,6 @@
 import ibis from '@influenceth/ibis';
 import updateBuildings from '../lib/updateBuildings.js';
+import updateModuleTypes from '../lib/updateModuleTypes.js';
 import updateConstants from '../lib/updateConstants.js';
 import updateDocks from '../lib/updateDocks.js';
 import updateDryDocks from '../lib/updateDryDocks.js';
@@ -20,6 +21,9 @@ const updateConfigs = async (network, account, type) => {
   switch (type) {
     case 'constants':
       await updateConstants(dispatcher, account);
+      break;
+    case 'modules':
+      await updateModuleTypes(dispatcher, account);
       break;
     case 'buildings':
       await updateBuildings(dispatcher, account);
@@ -55,6 +59,7 @@ const updateConfigs = async (network, account, type) => {
       await updateStations(dispatcher, account);
       break;
     case 'all':
+      await updateModuleTypes(dispatcher, account);
       await updateConstants(dispatcher, account);
       await updateBuildings(dispatcher, account);
       await updateDocks(dispatcher, account);

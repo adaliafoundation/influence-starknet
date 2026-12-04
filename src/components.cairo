@@ -17,6 +17,7 @@ mod building;
 mod building_modules;
 mod building_module;
 mod module_installation;
+mod module_type;
 mod building_type;
 mod celestial;
 mod claim;
@@ -69,6 +70,7 @@ use agreements::prepaid_auction::{
 use agreements::whitelist::{WhitelistAgreement, WhitelistAgreementTrait};
 
 // Types and configs
+use module_type::ModuleType;
 use building_type::{BuildingType, BuildingTypeTrait};
 use dock_type::{DockType, DockTypeTrait};
 use dry_dock_type::{DryDockType, DryDockTypeTrait};

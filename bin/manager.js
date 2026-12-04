@@ -136,23 +136,14 @@ export const updateAll = async ({ network, account, skipBuild, maxFee, tip, dryR
     options = buildTxOptions({ maxFee, tip, dryRun, ignoreBaseline });
     await updateDispatcher(network, resolvedAccount, options);
     const config = new ContractConfig(network);
-    const contracts = config.getContracts();
-    const systems = config.getSystems();
+    const names = [...config.getClasses(), ...config.getContracts(), ...config.getSystems()];
 
-    for (const name of config.getClasses()) {
-      await updateClass(name, network, resolvedAccount, options);
-    }
-
-    for (const name of contracts) {
-      await updateContract(name, network, resolvedAccount, options);
-    }
-
-    for (const name of systems) {
+    for (const name of names) {
       if (config.config[name].skipUpdateAll) {
-        console.log(`System ${name} excluded from updateAll; use update --name ${name} to update explicitly`);
+        console.log(`${name} excluded from updateAll; use update --name ${name} to update explicitly`);
         continue;
       }
-      await updateSystem(name, network, resolvedAccount, options);
+      await updateByName(name, network, resolvedAccount, options);
     }
   } catch (error) {
     console.error(error);

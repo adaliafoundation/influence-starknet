@@ -491,6 +491,7 @@ mod tests {
         if multi_source {
             influence::config::set('INVENTORY_V2_ENABLED', 1);
             influence::config::set('BUILDING_MODULES_ENABLED', 1);
+    influence::test::module_config::seed();
             mocks::modifier_type(modifier_types::INVENTORY_MASS_CAPACITY);
             mocks::modifier_type(modifier_types::INVENTORY_VOLUME_CAPACITY);
             let second = mocks::public_warehouse(crew, 5);
@@ -514,7 +515,7 @@ mod tests {
                 influence::common::source_allocations::SourceAllocation { inventory: second, slot: 2, items: second_items.span() }
             ].span();
             influence::common::building_modules::initialize(shipyard);
-            let module = influence::components::BuildingModule { module_type: 605, recipe_version: 1, virtual: false };
+            let module = influence::components::BuildingModule { module_type: 605, virtual: false };
             components::set::<influence::components::BuildingModule>(array![shipyard.into(), 2].span(), module);
             influence::common::building_modules::activate_equipment(shipyard, module, 2);
         }
